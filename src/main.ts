@@ -16,7 +16,8 @@ import { I18nKey, Lang, normalizeLang, t } from "./i18n";
 import { livePreviewExtension, resetScanCache } from "./livePreview";
 import { configureTriggers, findInline, lineContexts, maskNonText, parseCodeBlock, parseLine } from "./parser";
 import { makeReadingModeProcessor } from "./readingMode";
-import { renderPlayer, RenderHost } from "./render";
+import { currentDeezerTheme, refreshInlineLinks, renderPlayer, RenderHost, retintDeezerPlayers } from "./render";
+import { sanitizeCache } from "./cache";
 import { Resolver } from "./resolver";
 import { formatDuration, isSearchable } from "./search";
 import { Candidate, getService, SERVICE_IDS, ServiceId } from "./services";
@@ -45,14 +46,19 @@ export default class TextToMediaPlugin extends Plugin implements RenderHost {
 	private codeBlocks = new Set<string>();
 	/** The player the user last clicked or focused (for commands in reading view). */
 	private lastUsed: Target | null = null;
+	/** The object the resolver reads and writes; kept across reloads of data.json. */
+	private cacheStore: PluginData["resolveCache"] = {};
+	private deezerTheme: "dark" | "light" = "light";
 
 	async onload() {
 		await this.loadPluginData();
+		this.cacheStore = this.data.resolveCache;
 		this.resolver = new Resolver(
 			() => this.settings,
-			this.data.resolveCache,
+			this.cacheStore,
 			() => this.persist(),
 			this.manifest.version,
+			() => this.refreshInlineLinksSoon(),
 		);
 
 		this.addSettingTab(new TextToMediaSettingTab(this.app, this));
@@ -66,6 +72,10 @@ export default class TextToMediaPlugin extends Plugin implements RenderHost {
 
 		// Code block form: ```music / ```niconico / ...
 		this.registerCodeBlocks();
+
+		// Deezer players carry the theme in their URL: follow Obsidian's light/dark switch.
+		this.deezerTheme = currentDeezerTheme(this.settings);
+		this.registerEvent(this.app.workspace.on("css-change", () => this.followTheme()));
 
 		const lang = this.uiLang();
 		this.addCommand({
@@ -97,6 +107,36 @@ export default class TextToMediaPlugin extends Plugin implements RenderHost {
 
 	onunload() {
 		void this.resolver?.flush();
+	}
+
+	/** data.json changed on disk (Obsidian Sync, another device): take it over. */
+	async onExternalSettingsChange() {
+		await this.loadPluginData();
+		this.resolver.replaceCache(this.data.resolveCache);
+		this.data.resolveCache = this.cacheStore;
+		this.registerCodeBlocks();
+		this.refreshViews();
+	}
+
+	/** Every document root that may hold players or links (main window and pop-outs). */
+	private eachViewRoot(fn: (root: HTMLElement) => void) {
+		this.app.workspace.iterateAllLeaves((leaf) => {
+			if (leaf.view instanceof MarkdownView) fn(leaf.view.containerEl);
+		});
+	}
+
+	/** In-sentence links only read the cache: point them at a result pinned just now. */
+	private refreshInlineLinksSoon = debounce(
+		() => this.eachViewRoot((root) => refreshInlineLinks(root, this)),
+		300,
+		true,
+	);
+
+	private followTheme() {
+		const theme = currentDeezerTheme(this.settings);
+		if (theme === this.deezerTheme) return;
+		this.deezerTheme = theme;
+		this.eachViewRoot((root) => retintDeezerPlayers(root, theme));
 	}
 
 	// ---- RenderHost ----
@@ -237,11 +277,7 @@ export default class TextToMediaPlugin extends Plugin implements RenderHost {
 		if (!["auto", "dark", "light"].includes(s.deezerTheme)) s.deezerTheme = DEFAULT_SETTINGS.deezerTheme;
 		s.triggers = sanitizeOverrides(s.triggers);
 		configureTriggers(s.triggers);
-		const cache = raw.resolveCache;
-		this.data = {
-			settings: s,
-			resolveCache: cache && typeof cache === "object" && !Array.isArray(cache) ? cache : {},
-		};
+		this.data = { settings: s, resolveCache: sanitizeCache(raw.resolveCache) };
 	}
 
 	private async persist() {
@@ -262,6 +298,7 @@ export default class TextToMediaPlugin extends Plugin implements RenderHost {
 
 	/** Re-render Live Preview widgets and reading views. */
 	refreshViews() {
+		this.deezerTheme = currentDeezerTheme(this.settings);
 		this.generation++;
 		resetScanCache();
 		// A new StateField instance is created from scratch in every editor,

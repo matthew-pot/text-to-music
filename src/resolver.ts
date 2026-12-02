@@ -22,21 +22,15 @@ import {
 	SearchableService,
 	shortUrlKey,
 } from "./search";
+import { isResolved, isShortUrl } from "./cache";
 import type { Candidate, ServiceId } from "./services";
-import type { CacheValue, ResolvedEntry, ShortUrlEntry, TextToMediaSettings } from "./settings";
+import type { CacheValue, ResolvedEntry, TextToMediaSettings } from "./settings";
 
 const MIN_INTERVAL_MS = 1000;
 /** Saves are debounced: many players may resolve at once when a note opens. */
 const SAVE_DELAY_MS = 1000;
 
 type Failure = { kind: "none" } | { kind: "error"; error: Error };
-
-function isResolved(v: CacheValue | undefined): v is ResolvedEntry {
-	return !!v && typeof v === "object" && "pick" in v;
-}
-function isShortUrl(v: CacheValue | undefined): v is ShortUrlEntry {
-	return !!v && typeof v === "object" && "target" in v;
-}
 
 class RequestQueue {
 	private tail: Promise<unknown> = Promise.resolve();
@@ -66,7 +60,15 @@ export class Resolver {
 		private cache: Record<string, CacheValue>,
 		private save: () => Promise<void>,
 		private version: string,
+		/** Called when a new result is pinned (not for the user's own choice). */
+		private onPinned: () => void = () => {},
 	) {}
+
+	/** Replaces the whole cache, e.g. after data.json changed on disk (sync). */
+	replaceCache(next: Record<string, CacheValue>): void {
+		for (const k of Object.keys(this.cache)) delete this.cache[k];
+		Object.assign(this.cache, next);
+	}
 
 	// ---- cache reads (never touch the network) ----
 
@@ -126,6 +128,7 @@ export class Resolver {
 				};
 				this.cache[key] = entry;
 				this.saveSoon();
+			this.onPinned();
 				return entry;
 			} catch (e) {
 				this.failures.set(key, { kind: "error", error: e instanceof Error ? e : new Error(String(e)) });
@@ -153,6 +156,7 @@ export class Resolver {
 				manual: isResolved(old) ? old.manual : false,
 			};
 			this.saveSoon();
+			this.onPinned();
 		}
 		return candidates;
 	}
@@ -193,6 +197,7 @@ export class Resolver {
 				const entry: ResolvedEntry = { pick, candidates: [pick], resolvedAt: new Date().toISOString(), manual: false };
 				this.cache[key] = entry;
 				this.saveSoon();
+			this.onPinned();
 				return entry;
 			} catch (e) {
 				this.failures.set(key, { kind: "error", error: e instanceof Error ? e : new Error(String(e)) });
@@ -230,6 +235,7 @@ export class Resolver {
 				}
 				this.cache[key] = { target, resolvedAt: new Date().toISOString() };
 				this.saveSoon();
+			this.onPinned();
 				return target;
 			} catch (e) {
 				this.failures.set(key, { kind: "error", error: e instanceof Error ? e : new Error(String(e)) });

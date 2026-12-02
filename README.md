@@ -106,6 +106,12 @@ The top hit is not always the one you want (covers, the most-viewed video…). P
 - **Triggers:** change the trigger names per service (comma-separated, case-insensitive). Duplicates across services are rejected; a reset button restores the defaults.
 - **Saved results:** how many results are saved, with a button to clear them.
 
+## Known limitations
+
+- **Bilibili:** the embedded player sometimes shows Bilibili's "sorry, this video cannot be played" clip instead of the video. Bilibili's own servers answer the player with HTTP 412 (risk control) for some networks and apps; the plugin cannot change that. The link under the player opens the video on bilibili.com.
+- **Apple Music** plays 30-second previews unless you are signed in inside the player.
+- Players need the network; offline and in PDF exports the link under the player is what remains.
+
 ## Privacy
 
 Each time a player is resolved, the search words are sent to the selected service (Apple/iTunes, Deezer, niconico, Rutube). Bilibili words are only put into a link. No API keys and no other servers are used. Saved results live in the plugin's `data.json` in your vault. The players themselves are loaded from each service's site, which applies its own privacy policy.

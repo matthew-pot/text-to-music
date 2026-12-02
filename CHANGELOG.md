@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1
+
+Fixes found by testing inside Obsidian 1.15 (desktop).
+
+- In-sentence links (`@music(Lemon)`) now switch from the search page to the saved result as soon as a player for the same words finishes searching. Before, they kept pointing at the search page until the note was re-rendered.
+- Deezer players follow Obsidian's light/dark theme when it is switched, without reloading the other players.
+- Changes to `data.json` made outside the app (Obsidian Sync, another device) are picked up without a restart.
+- Saved results are checked when they are loaded: damaged entries, and entries whose player address is not one of the five supported services, are ignored instead of breaking the note.
+- README: Bilibili's player may refuse to play (see *Known limitations*).
+
 ## 0.1.0
 
 First release.

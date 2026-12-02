@@ -9,7 +9,7 @@ import { I18nKey, Lang, t } from "./i18n";
 import type { InlineDirective, MediaDirective } from "./parser";
 import type { Resolver } from "./resolver";
 import { isSearchable } from "./search";
-import { getService, Media, MediaKind, playerUrl, searchPageUrl, ServiceId } from "./services";
+import { getService, Media, MediaKind, playerUrl, searchPageUrl, ServiceId, SERVICES } from "./services";
 import { MUSIC_HEIGHT, parseSize, playerSize, SizeSpec } from "./size";
 import type { TextToMediaSettings } from "./settings";
 import { extractStartTime } from "./startTime";
@@ -334,29 +334,80 @@ export function renderPlayer(parent: HTMLElement, d: MediaDirective, host: Rende
  * reads naturally. Never searches (spec §3.2): the link goes to the pinned
  * result if there is one, otherwise to the search page.
  */
-export function renderInlineLink(d: InlineDirective, host: RenderHost): HTMLElement {
+/** Where an in-sentence link points and what its tooltip says, from the cache only. */
+function inlineTarget(d: { service: ServiceId; query: string }, host: RenderHost): {
+	href: string;
+	label: string;
+	service: ServiceId;
+} {
 	const s = host.settings;
 	const lang = host.linkLang();
 	const p = plan(d, host);
-	let href: string;
-	let label: string;
 	if (p.media) {
-		href = p.media.url;
-		label = linkText(lang, p.media.service, p.media.title ?? p.media.id, p.media.artist);
-	} else {
-		const c = p.c;
-		if (c.type === "words") href = searchPageUrl(c.service, c.query, s.appleCountry);
-		else if (c.type === "appleId") href = `https://music.apple.com/${s.appleCountry}/song/${c.id}`;
-		else if (c.type === "media") href = c.media.url;
-		else href = c.url;
-		label = t(lang, "link.withService", { text: d.query, service: serviceName(lang, p.service) });
+		return {
+			href: p.media.url,
+			label: linkText(lang, p.media.service, p.media.title ?? p.media.id, p.media.artist),
+			service: p.service,
+		};
 	}
+	const c = p.c;
+	let href: string;
+	if (c.type === "words") href = searchPageUrl(c.service, c.query, s.appleCountry);
+	else if (c.type === "appleId") href = `https://music.apple.com/${s.appleCountry}/song/${c.id}`;
+	else if (c.type === "media") href = c.media.url;
+	else href = c.url;
+	return {
+		href,
+		label: t(lang, "link.withService", { text: d.query, service: serviceName(lang, p.service) }),
+		service: p.service,
+	};
+}
+
+export function renderInlineLink(d: InlineDirective, host: RenderHost): HTMLElement {
+	const target = inlineTarget(d, host);
 	const a = createEl("a", {
 		cls: "external-link ttmd-inline-link",
-		href,
-		attr: { target: "_blank", rel: "noopener noreferrer", title: label, "aria-label": label },
+		href: target.href,
+		attr: { target: "_blank", rel: "noopener noreferrer", title: target.label, "aria-label": target.label },
 	});
-	setIcon(a.createSpan({ cls: "ttmd-inline-icon" }), getService(p.service).icon);
+	a.dataset.ttmdService = d.service;
+	a.dataset.ttmdQuery = d.query;
+	setIcon(a.createSpan({ cls: "ttmd-inline-icon" }), getService(target.service).icon);
 	a.createSpan({ text: d.query });
 	return a;
+}
+
+/**
+ * Points the in-sentence links under `root` at the current cache. Called
+ * after a search pins a result, so links written for the same words stop
+ * pointing at the search page without re-rendering the whole note.
+ */
+export function refreshInlineLinks(root: ParentNode, host: RenderHost): void {
+	for (const a of Array.from(root.querySelectorAll<HTMLAnchorElement>("a.ttmd-inline-link"))) {
+		const service = a.dataset.ttmdService as ServiceId | undefined;
+		const query = a.dataset.ttmdQuery;
+		if (!service || query === undefined || !(service in SERVICES)) continue;
+		const target = inlineTarget({ service, query }, host);
+		if (a.getAttribute("href") === target.href) continue;
+		a.setAttribute("href", target.href);
+		a.setAttribute("title", target.label);
+		a.setAttribute("aria-label", target.label);
+	}
+}
+
+/**
+ * Switches the Deezer players under `root` to the given theme (their URL
+ * carries it), leaving every other player untouched.
+ */
+export function retintDeezerPlayers(root: ParentNode, theme: "dark" | "light"): void {
+	for (const f of Array.from(root.querySelectorAll<HTMLIFrameElement>("iframe.ttmd-iframe"))) {
+		const src = f.getAttribute("src") ?? "";
+		const next = src.replace(/^(https:\/\/widget\.deezer\.com\/widget\/)(?:dark|light)\//, `$1${theme}/`);
+		if (next !== src) f.setAttribute("src", next);
+	}
+}
+
+/** The Deezer theme in effect: the setting, or Obsidian's light/dark theme. */
+export function currentDeezerTheme(s: TextToMediaSettings): "dark" | "light" {
+	return deezerTheme(s);
 }
