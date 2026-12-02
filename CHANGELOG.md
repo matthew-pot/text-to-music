@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- The Apple Music country or region list names three stores the way Apple does: **China mainland** (中国大陆 / 中國大陸 / 中国大陸; was "China"), **Hong Kong** and **Macau** (were "Hong Kong SAR China" and "Macao SAR China" or the like). Other names still come from the system.
+- README: "China mainland" in English and "中国大陸" in Japanese, as Apple writes them.
+
 ## 0.4.0
 
 - **Apple Music country or region** is now chosen from a list of every country and region with an Apple Music store, shown by name in Obsidian's language. The first entry, **Auto**, shows which store it currently picks.

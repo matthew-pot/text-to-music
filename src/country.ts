@@ -68,8 +68,70 @@ export const APPLE_MUSIC_COUNTRIES: readonly string[] = [
 	"vn", "vu", "xk", "ye", "za", "zm", "zw",
 ];
 
+/**
+ * Names that follow Apple's own wording instead of the system's: "China
+ * mainland" for the Mainland China store, and the short names Apple uses for
+ * Hong Kong and Macau (the system gives "Hong Kong SAR China" and similar).
+ * Keyed by interface language; a language not listed falls back to English.
+ */
+const APPLE_NAMES: Record<string, Record<string, string>> = {
+	cn: {
+		en: "China mainland",
+		de: "China (Festland)",
+		es: "China continental",
+		fr: "Chine continentale",
+		id: "Tiongkok Daratan",
+		it: "Cina continentale",
+		ja: "中国大陸",
+		ko: "중국 본토",
+		"pt-BR": "China continental",
+		ru: "Материковый Китай",
+		tr: "Çin anakarası",
+		uk: "Материковий Китай",
+		vi: "Trung Quốc đại lục",
+		zh: "中国大陆",
+		"zh-TW": "中國大陸",
+	},
+	hk: {
+		en: "Hong Kong",
+		de: "Hongkong",
+		es: "Hong Kong",
+		fr: "Hong Kong",
+		id: "Hong Kong",
+		it: "Hong Kong",
+		ja: "香港",
+		ko: "홍콩",
+		"pt-BR": "Hong Kong",
+		ru: "Гонконг",
+		tr: "Hong Kong",
+		uk: "Гонконг",
+		vi: "Hồng Kông",
+		zh: "香港",
+		"zh-TW": "香港",
+	},
+	mo: {
+		en: "Macau",
+		de: "Macau",
+		es: "Macao",
+		fr: "Macao",
+		id: "Makau",
+		it: "Macao",
+		ja: "マカオ",
+		ko: "마카오",
+		"pt-BR": "Macau",
+		ru: "Макао",
+		tr: "Makao",
+		uk: "Макао",
+		vi: "Ma Cao",
+		zh: "澳门",
+		"zh-TW": "澳門",
+	},
+};
+
 /** Name of a country or region in the given language ("gb" → "United Kingdom" / "イギリス"). */
 export function countryName(code: string, lang: string): string {
+	const apple = APPLE_NAMES[code.toLowerCase()];
+	if (apple) return apple[lang] ?? apple.en;
 	try {
 		return new Intl.DisplayNames([lang, "en"], { type: "region" }).of(code.toUpperCase()) ?? code.toUpperCase();
 	} catch {
