@@ -4,7 +4,8 @@
  * trigger editor as Text to Map.
  */
 
-import { App, PluginSettingTab, SettingDefinitionItem } from "obsidian";
+import { App, getLanguage, PluginSettingTab, SettingDefinitionItem } from "obsidian";
+import { countryForLanguage } from "./country";
 import { I18nKey, LANG_NAMES, SUPPORTED_LANGS, t } from "./i18n";
 import type TextToMusicPlugin from "./main";
 import { getService, ServiceId } from "./services";
@@ -78,8 +79,8 @@ export class TextToMusicSettingTab extends PluginSettingTab {
 				break;
 			case "appleCountry": {
 				const cc = String(value).trim().toLowerCase();
-				// Invalid input is shown by `validate` and never stored.
-				if (!COUNTRY_RE.test(cc)) return;
+				// Invalid input is shown by `validate` and never stored. Empty: follow the language.
+				if (cc !== "" && !COUNTRY_RE.test(cc)) return;
 				s.appleCountry = cc;
 				break;
 			}
@@ -97,6 +98,7 @@ export class TextToMusicSettingTab extends PluginSettingTab {
 		const lang = p.uiLang();
 		const tr = (k: I18nKey, v?: Record<string, string | number>) => t(lang, k, v);
 
+		const autoCountry = countryForLanguage(getLanguage());
 		const langOptions: Record<string, string> = { auto: tr("option.auto") };
 		for (const l of SUPPORTED_LANGS) langOptions[l] = LANG_NAMES[l];
 
@@ -140,13 +142,15 @@ export class TextToMusicSettingTab extends PluginSettingTab {
 				items: [
 					{
 						name: tr("settings.appleCountry.name"),
-						desc: tr("settings.appleCountry.desc"),
+						desc: tr("settings.appleCountry.desc", { country: autoCountry }),
 						control: {
 							type: "text",
 							key: "appleCountry",
-							placeholder: DEFAULT_SETTINGS.appleCountry,
-							validate: (v: string) =>
-								COUNTRY_RE.test(v.trim().toLowerCase()) ? undefined : tr("error.country"),
+							placeholder: autoCountry,
+							validate: (v: string) => {
+								const cc = v.trim().toLowerCase();
+								return cc === "" || COUNTRY_RE.test(cc) ? undefined : tr("error.country");
+							},
 						},
 					},
 					{

@@ -19,6 +19,8 @@ export interface RenderHost {
 	resolver: Resolver;
 	uiLang(): Lang;
 	linkLang(): Lang;
+	/** The Apple Music country in effect (the setting, or the one for Obsidian's language). */
+	appleCountry(): string;
 	/** Remembers the player the user last interacted with (for commands). */
 	notePlayerUsed(service: ServiceId, query: string): void;
 }
@@ -88,7 +90,7 @@ function plan(d: { service: ServiceId; query: string }, host: RenderHost): {
 	media: Media | null;
 } {
 	const r = host.resolver;
-	const cc = host.settings.appleCountry;
+	const cc = host.appleCountry();
 	const c = classify(d.service, d.query, cc);
 	switch (c.type) {
 		case "media":
@@ -265,7 +267,7 @@ export function renderPlayer(parent: HTMLElement, d: MediaDirective, host: Rende
 		if (spec.unrecognized) notes.createDiv({ cls: "ttmu-note", text: t(ui, "error.optionsUnreadable") });
 	} else if (c.type === "appleId") {
 		showPending("apple", "song", false);
-		setLink(linkText(lang, "apple", c.id), `https://music.apple.com/${s.appleCountry}/song/${c.id}`);
+		setLink(linkText(lang, "apple", c.id), `https://music.apple.com/${host.appleCountry()}/song/${c.id}`);
 		writeNotes("apple");
 		lazily(() => {
 			showPending("apple", "song", true);
@@ -277,7 +279,7 @@ export function renderPlayer(parent: HTMLElement, d: MediaDirective, host: Rende
 			host.resolver.resolveShortUrl(c.service, c.url, force).then(
 				(target) => {
 					const u = target ? asUrl(target) : null;
-					const r = u ? classifyUrl(u, s.appleCountry) : null;
+					const r = u ? classifyUrl(u, host.appleCountry()) : null;
 					if (r?.type === "media") {
 						// A start time in the resolved URL counts too; the options win.
 						showMedia(r.media, optionStart ?? r.startSec);
@@ -292,7 +294,7 @@ export function renderPlayer(parent: HTMLElement, d: MediaDirective, host: Rende
 		lazily(() => run(false));
 	} else if (c.type === "words") {
 		const service = c.service;
-		const searchUrl = searchPageUrl(service, c.query, s.appleCountry);
+		const searchUrl = searchPageUrl(service, c.query, host.appleCountry());
 		if (!isSearchable(service)) {
 			// Bilibili: words only become a link to the search page.
 			setLink(t(lang, "link.searchOn", { query: c.query, service: serviceName(lang, service) }), searchUrl);
@@ -340,7 +342,6 @@ function inlineTarget(d: { service: ServiceId; query: string }, host: RenderHost
 	label: string;
 	service: ServiceId;
 } {
-	const s = host.settings;
 	const lang = host.linkLang();
 	const p = plan(d, host);
 	if (p.media) {
@@ -352,8 +353,8 @@ function inlineTarget(d: { service: ServiceId; query: string }, host: RenderHost
 	}
 	const c = p.c;
 	let href: string;
-	if (c.type === "words") href = searchPageUrl(c.service, c.query, s.appleCountry);
-	else if (c.type === "appleId") href = `https://music.apple.com/${s.appleCountry}/song/${c.id}`;
+	if (c.type === "words") href = searchPageUrl(c.service, c.query, host.appleCountry());
+	else if (c.type === "appleId") href = `https://music.apple.com/${host.appleCountry()}/song/${c.id}`;
 	else if (c.type === "media") href = c.media.url;
 	else href = c.url;
 	return {

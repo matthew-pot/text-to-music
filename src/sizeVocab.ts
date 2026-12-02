@@ -1,5 +1,5 @@
 /**
- * Vocabulary for the natural-language size spec (`@niconico 初音ミク | 大きく`).
+ * Vocabulary for the natural-language size spec (`@niconico Bad Apple!! | large`).
  *
  * Every language's words are accepted regardless of Obsidian's UI language,
  * so that the same note renders at the same size on every device.

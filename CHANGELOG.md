@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- **Apple Music country follows Obsidian's language** when the setting is left empty (the new default): English → `us`, Japanese → `jp`, Brazilian Portuguese → `br`, Traditional Chinese → `tw`, and so on. A region in the language code wins (`en-GB` → `gb`). Before, the default was always `jp`.
+- A `jp` saved by an earlier version is treated as the old default and switched to the automatic setting. To keep the Japanese store under another language, enter `jp` again.
+- The README no longer uses Japanese-language examples; size and start-time words in other languages are described in a note instead.
+
 ## 0.2.1
 
 - The examples in the settings and the README now use songs and videos known worldwide (`@music Queen Bohemian Rhapsody`, `@niconico Bad Apple!!`).

@@ -11,7 +11,7 @@ export interface TextToMusicSettings {
 	/** `@cmd(words)` inside sentences (link only). */
 	inlineEnabled: boolean;
 	linkLang: "auto" | Lang;
-	/** ISO 3166-1 alpha-2, lower case: the Apple Music storefront. */
+	/** ISO 3166-1 alpha-2, lower case: the Apple Music storefront. Empty: follow Obsidian's language. */
 	appleCountry: string;
 	deezerTheme: DeezerTheme;
 	rutubeAllowAdult: boolean;
@@ -24,7 +24,7 @@ export const DEFAULT_SETTINGS: TextToMusicSettings = {
 	showLink: true,
 	inlineEnabled: true,
 	linkLang: "auto",
-	appleCountry: "jp",
+	appleCountry: "",
 	deezerTheme: "auto",
 	rutubeAllowAdult: false,
 	triggers: {},
@@ -56,4 +56,6 @@ export interface PluginData {
 	settings: TextToMusicSettings;
 	/** key: see cacheKey() / shortUrlKey() in search.ts */
 	resolveCache: Record<string, CacheValue>;
+	/** Format of this file. Missing in files written before 0.3.0. */
+	version?: number;
 }

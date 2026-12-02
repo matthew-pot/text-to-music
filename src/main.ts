@@ -12,6 +12,7 @@ import {
 	SuggestModal,
 } from "obsidian";
 import { classify } from "./classify";
+import { effectiveCountry } from "./country";
 import { I18nKey, Lang, normalizeLang, t } from "./i18n";
 import { livePreviewExtension, resetScanCache } from "./livePreview";
 import { configureTriggers, findInline, lineContexts, maskNonText, parseCodeBlock, parseLine } from "./parser";
@@ -24,6 +25,9 @@ import { Candidate, getService, SERVICE_IDS, ServiceId } from "./services";
 import { COUNTRY_RE, DEFAULT_SETTINGS, PluginData, TextToMusicSettings } from "./settings";
 import { TextToMusicSettingTab } from "./settingsTab";
 import { effectiveTriggers, sanitizeOverrides, TRIGGER_TARGETS } from "./triggers";
+
+/** Format of data.json (see PluginData.version). */
+const DATA_VERSION = 2;
 
 /** Plugin ID used up to 0.1.1, when the plugin was called "Text to Media". */
 const OLD_PLUGIN_ID = "text-to-media";
@@ -57,7 +61,7 @@ export default class TextToMusicPlugin extends Plugin implements RenderHost {
 		await this.loadPluginData();
 		this.cacheStore = this.data.resolveCache;
 		this.resolver = new Resolver(
-			() => this.settings,
+			() => ({ ...this.settings, appleCountry: this.appleCountry() }),
 			this.cacheStore,
 			() => this.persist(),
 			this.manifest.version,
@@ -153,6 +157,10 @@ export default class TextToMusicPlugin extends Plugin implements RenderHost {
 		return this.settings.linkLang === "auto" ? this.uiLang() : this.settings.linkLang;
 	}
 
+	appleCountry(): string {
+		return effectiveCountry(this.settings.appleCountry, getLanguage());
+	}
+
 	notePlayerUsed(service: ServiceId, query: string): void {
 		this.lastUsed = { service, query };
 	}
@@ -189,7 +197,7 @@ export default class TextToMusicPlugin extends Plugin implements RenderHost {
 			new Notice(t(ui, "notice.noDirective"));
 			return;
 		}
-		const c = classify(target.service, target.query, this.settings.appleCountry);
+		const c = classify(target.service, target.query, this.appleCountry());
 		if (c.type !== "words") {
 			new Notice(t(ui, "notice.notSearch"));
 			return;
@@ -270,9 +278,12 @@ export default class TextToMusicPlugin extends Plugin implements RenderHost {
 		const raw = ((await this.loadData()) ?? (await this.dataFromOldId()) ?? {}) as Partial<PluginData>;
 		this.settings = Object.assign({}, DEFAULT_SETTINGS, raw.settings ?? {});
 		const s = this.settings;
-		if (typeof s.appleCountry !== "string" || !COUNTRY_RE.test(s.appleCountry)) {
+		if (typeof s.appleCountry !== "string" || (s.appleCountry !== "" && !COUNTRY_RE.test(s.appleCountry))) {
 			s.appleCountry = DEFAULT_SETTINGS.appleCountry;
 		}
+		// Before 0.3.0 the default was a fixed "jp", written into data.json on the
+		// first save. Treat it as the new default: follow Obsidian's language.
+		if ((raw.version ?? 1) < DATA_VERSION && s.appleCountry === "jp") s.appleCountry = "";
 		if (typeof s.videoHeight !== "number" || !Number.isFinite(s.videoHeight)) {
 			s.videoHeight = DEFAULT_SETTINGS.videoHeight;
 		}
@@ -280,7 +291,7 @@ export default class TextToMusicPlugin extends Plugin implements RenderHost {
 		if (!["auto", "dark", "light"].includes(s.deezerTheme)) s.deezerTheme = DEFAULT_SETTINGS.deezerTheme;
 		s.triggers = sanitizeOverrides(s.triggers);
 		configureTriggers(s.triggers);
-		this.data = { settings: s, resolveCache: sanitizeCache(raw.resolveCache) };
+		this.data = { settings: s, resolveCache: sanitizeCache(raw.resolveCache), version: DATA_VERSION };
 	}
 
 	/**

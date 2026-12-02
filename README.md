@@ -35,7 +35,7 @@ Download `main.js`, `manifest.json` and `styles.css` from [Releases](https://git
 - A URL always plays on its own service, whatever the trigger: `@music https://www.deezer.com/track/4091937401` shows Deezer.
 - IDs are only recognised for the trigger's own service. `@music 1999` (fewer than 7 digits) is searched as words; add a word to search for a long number (`@music 1999 Prince`).
 - Short links (`nico.ms/…`, `b23.tv/…`, `link.deezer.com/…`) are followed once and the result is saved.
-- Apple Music uses the store of the country set in the settings (default `jp`). Without a signed-in session, Apple Music may play 30-second previews.
+- Apple Music uses the store of the country set in the settings. By default it follows Obsidian's language (English → `us`, Japanese → `jp`, Brazilian Portuguese → `br`, …). Without a signed-in session, Apple Music may play 30-second previews.
 - niconico's search index is rebuilt once a day, so videos posted in the last 24 hours cannot be found yet.
 
 ## Usage
@@ -65,10 +65,10 @@ Put the words in brackets after the trigger to use it in the middle of a sentenc
 
 ```markdown
 Listen to @music(Queen Bohemian Rhapsody) while reading.
-今日は@niconico（Bad Apple!!）を見た。
+I watched @niconico(Bad Apple!!) last night.
 ```
 
-- Half-width `( )` and full-width `（ ）` brackets both work, and spaces between the trigger and the bracket are allowed: `@music (Bohemian Rhapsody)`.
+- Full-width brackets `（ ）`, used in Chinese and Japanese text, work as well, and spaces between the trigger and the bracket are allowed: `@music (Bohemian Rhapsody)`.
 - Because of that, a line that starts with `@music (` is always the in-sentence form: `@music (They Long to Be) Close to You` links only “They Long to Be”. Reword such a title (`@music Carpenters Close to You`).
 - Ignored right after letters, digits, `.` `/` `@` and similar (e-mail addresses, URLs), inside code, math and links, and when written as `\@music(…)`.
 - Turn it off with *Commands inside sentences* in the settings.
@@ -79,9 +79,11 @@ Add `|` after the title and write the options in plain words. Words from any sup
 
 | Option | Examples |
 | --- | --- |
-| Size | `small`, `large`, `extra large`, `小さい`, `大きい`, `特大` |
-| Height / width | `height 400`, `400`, `width 60%`, `width 600px`, `width half`, `幅半分` |
-| Start time (video only) | `from 1:30`, `start 90`, `at 1m30s`, `1分30秒から`, `从1分30秒`, `с 1:30` |
+| Size | `small`, `large`, `extra large` |
+| Height / width | `height 400`, `400`, `width 60%`, `width 600px`, `width half` |
+| Start time (video only) | `from 1:30`, `start 90`, `at 1m30s`, `from 1h2m` |
+
+Size words also work in Japanese and Chinese, and start times in Japanese, Chinese and Russian, so notes written in those languages need no English.
 
 - Video players (niconico, Rutube, Bilibili) use the *Video player height* setting (360px) by default; small 200px, large 500px, extra large 800px.
 - Music players have fixed heights per kind (Apple Music song 175px, album/playlist 450px; Deezer track 150px, album/playlist 380px). The width options apply; an explicit `height N` overrides the height.
@@ -104,7 +106,7 @@ The top hit is not always the one you want (covers, the most-viewed video…). P
 ## Settings
 
 - **Display:** video player height, link under players, commands inside sentences, link text language.
-- **Services:** Apple Music country, Deezer player theme (auto follows Obsidian's theme), Rutube adult videos.
+- **Services:** Apple Music country (leave empty to follow Obsidian's language), Deezer player theme (auto follows Obsidian's theme), Rutube adult videos.
 - **Triggers:** change the trigger names per service (comma-separated, case-insensitive). Duplicates across services are rejected; a reset button restores the defaults.
 - **Saved results:** how many results are saved, with a button to clear them.
 
