@@ -64,3 +64,54 @@ export function sanitizeCache(raw: unknown): Record<string, CacheValue> {
 	}
 	return out;
 }
+
+const SEP = "\u0000";
+
+/** Words of an Apple Music key written before 0.5.0 (`apple␀<words>␀<country>`), or null. */
+function oldAppleWords(key: string): string | null {
+	const parts = key.split(SEP);
+	return parts.length === 3 && parts[0] === "apple" && /^[a-z]{2}$/.test(parts[2]) ? parts[1] : null;
+}
+
+/** Store of a pinned Apple Music result, from its player address. */
+function storeOf(e: ResolvedEntry): string | null {
+	return /^https:\/\/embed\.music\.apple\.com\/([a-z]{2})\//.exec(e.pick.embedUrl)?.[1] ?? null;
+}
+
+/**
+ * Moves Apple Music results saved per country (before 0.5.0, or by a device
+ * still running an older version) to the shared key. When the same words were
+ * saved for several countries, one is kept: a result the user chose, then one
+ * from `preferCountry` (this device's store), then the newest.
+ */
+export function mergeCountryKeys(cache: Record<string, CacheValue>, preferCountry: string): Record<string, CacheValue> {
+	const out: Record<string, CacheValue> = {};
+	const groups = new Map<string, ResolvedEntry[]>();
+	for (const [key, v] of Object.entries(cache)) {
+		const words = oldAppleWords(key);
+		if (words === null || !isResolved(v)) {
+			out[key] = v;
+			continue;
+		}
+		const shared = `apple${SEP}${words}${SEP}`;
+		const list = groups.get(shared) ?? [];
+		list.push(v);
+		groups.set(shared, list);
+	}
+	const rank = (e: ResolvedEntry): [number, number, string] => [
+		e.manual ? 1 : 0,
+		storeOf(e) === preferCountry ? 1 : 0,
+		e.resolvedAt,
+	];
+	for (const [key, list] of groups) {
+		const existing = out[key];
+		if (isResolved(existing)) list.push(existing);
+		list.sort((a, b) => {
+			const [am, ap, at] = rank(a);
+			const [bm, bp, bt] = rank(b);
+			return bm - am || bp - ap || (bt > at ? 1 : bt < at ? -1 : 0);
+		});
+		out[key] = list[0];
+	}
+	return out;
+}

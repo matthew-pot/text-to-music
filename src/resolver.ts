@@ -77,7 +77,7 @@ export class Resolver {
 
 	/** The pinned result for these words (or Apple Music ID), if any. */
 	entry(service: ServiceId, query: string): ResolvedEntry | null {
-		const v = this.cache[cacheKey(service, query, this.getSettings().appleCountry)];
+		const v = this.cache[cacheKey(service, query)];
 		return isResolved(v) ? v : null;
 	}
 
@@ -108,8 +108,7 @@ export class Resolver {
 	 */
 	resolveWords(service: ServiceId, query: string, force = false): Promise<ResolvedEntry | null> {
 		if (!isSearchable(service)) return Promise.resolve(null);
-		const s = this.getSettings();
-		const key = cacheKey(service, query, s.appleCountry);
+		const key = cacheKey(service, query);
 		const hit = this.cache[key];
 		if (isResolved(hit)) return Promise.resolve(hit);
 		if (force) this.failures.delete(key);
@@ -147,7 +146,7 @@ export class Resolver {
 	 */
 	async research(service: ServiceId, query: string): Promise<Candidate[]> {
 		if (!isSearchable(service)) return [];
-		const key = cacheKey(service, query, this.getSettings().appleCountry);
+		const key = cacheKey(service, query);
 		const candidates = await this.search(service, query);
 		this.failures.delete(key);
 		const old = this.cache[key];
@@ -166,7 +165,7 @@ export class Resolver {
 
 	/** Pins a result chosen by the user. */
 	async choose(service: ServiceId, query: string, pick: Candidate, candidates: Candidate[]): Promise<void> {
-		const key = cacheKey(service, query, this.getSettings().appleCountry);
+		const key = cacheKey(service, query);
 		this.cache[key] = { pick, candidates, resolvedAt: new Date().toISOString(), manual: true };
 		this.failures.delete(key);
 		await this.flush();
@@ -180,7 +179,7 @@ export class Resolver {
 	resolveAppleId(id: string): Promise<ResolvedEntry> {
 		const s = this.getSettings();
 		const cc = s.appleCountry;
-		const key = cacheKey("apple", id, cc);
+		const key = cacheKey("apple", id);
 		const fallback = (): ResolvedEntry => {
 			const pick = appleIdFallback(id, cc);
 			return { pick, candidates: [pick], resolvedAt: new Date().toISOString(), manual: false };

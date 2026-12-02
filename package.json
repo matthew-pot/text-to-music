@@ -1,6 +1,6 @@
 {
   "name": "text-to-music",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Obsidian plugin: write a song or video title after @music, @niconico, @rutube… and play it from streaming and video sites.",
   "main": "main.js",
   "private": true,

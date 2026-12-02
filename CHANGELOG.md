@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- **Saved results are shared by all devices.** Apple Music results used to be saved per store, so the same vault opened on devices with different languages searched again on each and could show different songs. A result is now saved once and used everywhere, and a result chosen on one device appears on the others. To search this device's store instead, run *Search again for this line*.
+- Results saved per store by earlier versions are merged on the first start: a result you chose wins, then the one from this device's store, then the newest. The merge is saved at once, and is repeated whenever a device still on an older version writes per-store results.
+
 ## 0.4.1
 
 - The Apple Music country or region list names three stores the way Apple does: **China mainland** (中国大陆 / 中國大陸 / 中国大陸; was "China"), **Hong Kong** and **Macau** (were "Hong Kong SAR China" and "Macao SAR China" or the like). Other names still come from the system.

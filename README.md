@@ -125,6 +125,10 @@ Apple's search does not cover the South Korea and China mainland stores. For tho
 >
 > 關於中國大陸與台灣：在中國大陸的設定下借用台灣商店進行搜尋，純屬技術上的變通辦法，不含任何政治意圖。
 
+### Saved results are shared by all devices
+
+A result is searched once, saved, and then used by every device that syncs the vault, whatever its language or Apple Music store. A note therefore shows the same player everywhere, and a result you choose on one device appears on the others. A player found in another country's store still plays its preview; to search this device's store instead, run **Search again for this line** and pick a result.
+
 ### Choosing a different result
 
 The top hit is not always the one you want (covers, the most-viewed video…). Put the cursor on the line (or click the player in Reading view) and run **Choose a different result**. Up to 10 results from the original search are listed; pick one and it is saved for that line. **Search again for this line** refreshes the list first.

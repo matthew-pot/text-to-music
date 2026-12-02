@@ -18,7 +18,7 @@ import { livePreviewExtension, resetScanCache } from "./livePreview";
 import { configureTriggers, findInline, lineContexts, maskNonText, parseCodeBlock, parseLine } from "./parser";
 import { makeReadingModeProcessor } from "./readingMode";
 import { currentDeezerTheme, refreshInlineLinks, renderPlayer, RenderHost, retintDeezerPlayers } from "./render";
-import { sanitizeCache } from "./cache";
+import { mergeCountryKeys, sanitizeCache } from "./cache";
 import { Resolver } from "./resolver";
 import { formatDuration, isSearchable } from "./search";
 import { Candidate, getService, SERVICE_IDS, ServiceId } from "./services";
@@ -27,7 +27,7 @@ import { TextToMusicSettingTab } from "./settingsTab";
 import { effectiveTriggers, sanitizeOverrides, TRIGGER_TARGETS } from "./triggers";
 
 /** Format of data.json (see PluginData.version). */
-const DATA_VERSION = 2;
+const DATA_VERSION = 3;
 
 /** Plugin ID used up to 0.1.1, when the plugin was called "Text to Media". */
 const OLD_PLUGIN_ID = "text-to-media";
@@ -291,7 +291,15 @@ export default class TextToMusicPlugin extends Plugin implements RenderHost {
 		if (!["auto", "dark", "light"].includes(s.deezerTheme)) s.deezerTheme = DEFAULT_SETTINGS.deezerTheme;
 		s.triggers = sanitizeOverrides(s.triggers);
 		configureTriggers(s.triggers);
-		this.data = { settings: s, resolveCache: sanitizeCache(raw.resolveCache), version: DATA_VERSION };
+		// Results are shared by all devices (0.5.0). Run on every load, since a
+		// synced device with an older version may still write per-country keys.
+		const loaded = sanitizeCache(raw.resolveCache);
+		const resolveCache = mergeCountryKeys(loaded, this.appleCountry());
+		this.data = { settings: s, resolveCache, version: DATA_VERSION };
+		// Save the merge at once, so that every device sees the same choice.
+		if ((raw.version ?? 1) < DATA_VERSION || Object.keys(resolveCache).length !== Object.keys(loaded).length) {
+			await this.persist();
+		}
 	}
 
 	/**

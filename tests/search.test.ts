@@ -74,8 +74,8 @@ void test("lookup", () => {
 });
 
 void test("cache keys", () => {
-	assert.equal(cacheKey("apple", " ＬＥＭＯＮ  x ", "jp"), "apple\u0000LEMON x\u0000jp");
-	assert.equal(cacheKey("deezer", "Lemon", "jp"), "deezer\u0000Lemon\u0000");
+	assert.equal(cacheKey("apple", " ＬＥＭＯＮ  x "), "apple\u0000LEMON x\u0000", "no country: shared by all devices");
+	assert.equal(cacheKey("deezer", "Lemon"), "deezer\u0000Lemon\u0000");
 });
 
 void test("search pages and durations", () => {

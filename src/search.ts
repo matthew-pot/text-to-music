@@ -200,11 +200,16 @@ export function parseAppleLookup(json: unknown, appleCountry: string): Candidate
 	};
 }
 
-/** Cache key (spec §7.1): service, normalised words, variant (Apple country). */
-export function cacheKey(service: ServiceId, query: string, appleCountry: string): string {
+/**
+ * Cache key: service and normalised words. The variant part (spec §7.1) is
+ * always empty: since 0.5.0 a pinned result is shared by every device, so a
+ * synced note shows the same player whatever language or Apple Music country
+ * each device uses. Keys written by earlier versions carried the Apple Music
+ * country; see mergeCountryKeys() in cache.ts.
+ */
+export function cacheKey(service: ServiceId, query: string): string {
 	const normalized = query.normalize("NFKC").trim().replace(/\s+/g, " ");
-	const variant = service === "apple" ? appleCountry : "";
-	return `${service}\u0000${normalized}\u0000${variant}`;
+	return `${service}\u0000${normalized}\u0000`;
 }
 
 export function shortUrlKey(url: string): string {
