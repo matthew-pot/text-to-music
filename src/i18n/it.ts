@@ -48,7 +48,7 @@ const it: Strings = {
 	"settings.rutubeAdult.name": "Consenti video per adulti da Rutube",
 	"settings.rutubeAdult.desc": "Se disattivato, i video contrassegnati per adulti vengono saltati nella scelta del primo risultato.",
 	"settings.triggers.about.name": "Come funzionano gli attivatori",
-	"settings.triggers.about.desc": "A inizio riga scrivi @, l’attivatore e il titolo per mostrare un lettore: @{apple} Queen Bohemian Rhapsody. In una frase, metti le parole tra parentesi per ottenere un link: @{apple}(Bohemian Rhapsody). Separa con virgole più attivatori per lo stesso servizio. Maiuscole e minuscole sono equivalenti.",
+	"settings.triggers.about.desc": "A inizio riga scrivi @, l’attivatore e il titolo per mostrare un lettore: @{apple} Bohemian Rhapsody. In una frase, metti le parole tra parentesi per ottenere un link: @{apple}(Bohemian Rhapsody). Separa con virgole più attivatori per lo stesso servizio. Maiuscole e minuscole sono equivalenti.",
 	"settings.trigger.kind.search": "Cerca le parole e riproduce il primo risultato",
 	"settings.trigger.kind.link": "Riproduce ID e URL; le parole diventano un link di ricerca",
 	"settings.trigger.desc": "{kind}. Predefinito: {value}",

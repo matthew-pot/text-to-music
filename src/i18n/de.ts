@@ -48,7 +48,7 @@ const de: Strings = {
 	"settings.rutubeAdult.name": "Videos für Erwachsene von Rutube erlauben",
 	"settings.rutubeAdult.desc": "Wenn aus, werden als nicht jugendfrei markierte Videos bei der Wahl des besten Treffers übersprungen.",
 	"settings.triggers.about.name": "So funktionieren Auslöser",
-	"settings.triggers.about.desc": "Schreibe am Zeilenanfang @, den Auslöser und den Titel, um einen Player anzuzeigen: @{apple} Queen Bohemian Rhapsody. Mitten im Satz ergeben Wörter in Klammern einen Link: @{apple}(Bohemian Rhapsody). Mehrere Auslöser für denselben Dienst mit Kommas trennen. Groß- und Kleinschreibung wird nicht unterschieden.",
+	"settings.triggers.about.desc": "Schreibe am Zeilenanfang @, den Auslöser und den Titel, um einen Player anzuzeigen: @{apple} Bohemian Rhapsody. Mitten im Satz ergeben Wörter in Klammern einen Link: @{apple}(Bohemian Rhapsody). Mehrere Auslöser für denselben Dienst mit Kommas trennen. Groß- und Kleinschreibung wird nicht unterschieden.",
 	"settings.trigger.kind.search": "Sucht die Wörter und spielt den besten Treffer ab",
 	"settings.trigger.kind.link": "Spielt IDs und URLs ab; Wörter werden zum Suchlink",
 	"settings.trigger.desc": "{kind}. Standard: {value}",

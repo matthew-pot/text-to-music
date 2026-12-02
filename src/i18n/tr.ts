@@ -48,7 +48,7 @@ const tr: Strings = {
 	"settings.rutubeAdult.name": "Rutube yetişkin videolarına izin ver",
 	"settings.rutubeAdult.desc": "Kapalıyken yetişkin olarak işaretlenen videolar en üst sonuç seçilirken atlanır.",
 	"settings.triggers.about.name": "Tetikleyiciler nasıl çalışır",
-	"settings.triggers.about.desc": "Oynatıcı göstermek için satır başına @, tetikleyiciyi ve başlığı yazın: @{apple} Queen Bohemian Rhapsody. Cümle içinde kelimeleri parantez içine alarak bağlantı elde edin: @{apple}(Bohemian Rhapsody). Aynı hizmet için birden çok tetikleyiciyi virgülle ayırın. Büyük ve küçük harf aynı kabul edilir.",
+	"settings.triggers.about.desc": "Oynatıcı göstermek için satır başına @, tetikleyiciyi ve başlığı yazın: @{apple} Bohemian Rhapsody. Cümle içinde kelimeleri parantez içine alarak bağlantı elde edin: @{apple}(Bohemian Rhapsody). Aynı hizmet için birden çok tetikleyiciyi virgülle ayırın. Büyük ve küçük harf aynı kabul edilir.",
 	"settings.trigger.kind.search": "Kelimeleri arar ve en üst sonucu oynatır",
 	"settings.trigger.kind.link": "Kimlik ve URL'leri oynatır; kelimeler arama bağlantısı olur",
 	"settings.trigger.desc": "{kind}. Varsayılan: {value}",

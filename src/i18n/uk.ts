@@ -48,7 +48,7 @@ const uk: Strings = {
 	"settings.rutubeAdult.name": "Дозволити відео 18+ з Rutube",
 	"settings.rutubeAdult.desc": "Якщо вимкнено, відео з позначкою 18+ пропускаються під час вибору першого результату.",
 	"settings.triggers.about.name": "Як працюють тригери",
-	"settings.triggers.about.desc": "На початку рядка напишіть @, тригер і назву, щоб показати плеєр: @{apple} Queen Bohemian Rhapsody. Усередині речення візьміть слова в дужки, щоб отримати посилання: @{apple}(Bohemian Rhapsody). Кілька тригерів одного сервісу розділяйте комами. Регістр літер не враховується.",
+	"settings.triggers.about.desc": "На початку рядка напишіть @, тригер і назву, щоб показати плеєр: @{apple} Bohemian Rhapsody. Усередині речення візьміть слова в дужки, щоб отримати посилання: @{apple}(Bohemian Rhapsody). Кілька тригерів одного сервісу розділяйте комами. Регістр літер не враховується.",
 	"settings.trigger.kind.search": "Шукає слова й відтворює перший результат",
 	"settings.trigger.kind.link": "Відтворює ID та URL; слова стають посиланням на пошук",
 	"settings.trigger.desc": "{kind}. Типово: {value}",

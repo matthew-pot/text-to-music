@@ -48,7 +48,7 @@ const ptBR: Strings = {
 	"settings.rutubeAdult.name": "Permitir vídeos adultos do Rutube",
 	"settings.rutubeAdult.desc": "Quando desativado, vídeos marcados como adultos são ignorados na escolha do primeiro resultado.",
 	"settings.triggers.about.name": "Como os gatilhos funcionam",
-	"settings.triggers.about.desc": "No início de uma linha, escreva @, o gatilho e o título para mostrar um player: @{apple} Queen Bohemian Rhapsody. Dentro de uma frase, coloque as palavras entre parênteses para obter um link: @{apple}(Bohemian Rhapsody). Separe com vírgulas vários gatilhos do mesmo serviço. Maiúsculas e minúsculas são tratadas da mesma forma.",
+	"settings.triggers.about.desc": "No início de uma linha, escreva @, o gatilho e o título para mostrar um player: @{apple} Bohemian Rhapsody. Dentro de uma frase, coloque as palavras entre parênteses para obter um link: @{apple}(Bohemian Rhapsody). Separe com vírgulas vários gatilhos do mesmo serviço. Maiúsculas e minúsculas são tratadas da mesma forma.",
 	"settings.trigger.kind.search": "Pesquisa as palavras e reproduz o primeiro resultado",
 	"settings.trigger.kind.link": "Reproduz IDs e URLs; palavras viram um link de pesquisa",
 	"settings.trigger.desc": "{kind}. Padrão: {value}",

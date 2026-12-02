@@ -51,7 +51,7 @@ const ko: Strings = {
 	"settings.rutubeAdult.name": "Rutube 성인 동영상 허용",
 	"settings.rutubeAdult.desc": "끄면 성인용으로 표시된 동영상은 최상위 결과로 선택하지 않습니다.",
 	"settings.triggers.about.name": "트리거 사용법",
-	"settings.triggers.about.desc": "줄 맨 앞에 @, 트리거, 제목을 쓰면 플레이어가 표시됩니다: @{apple} Queen Bohemian Rhapsody. 문장 안에서는 단어를 괄호로 감싸면 링크가 됩니다: @{apple}(Bohemian Rhapsody). 같은 서비스의 트리거 여러 개는 쉼표로 구분합니다. 대문자와 소문자는 구분하지 않습니다.",
+	"settings.triggers.about.desc": "줄 맨 앞에 @, 트리거, 제목을 쓰면 플레이어가 표시됩니다: @{apple} Bohemian Rhapsody. 문장 안에서는 단어를 괄호로 감싸면 링크가 됩니다: @{apple}(Bohemian Rhapsody). 같은 서비스의 트리거 여러 개는 쉼표로 구분합니다. 대문자와 소문자는 구분하지 않습니다.",
 	"settings.trigger.kind.search": "단어를 검색해 최상위 결과를 재생",
 	"settings.trigger.kind.link": "ID와 URL은 재생, 단어는 검색 링크",
 	"settings.trigger.desc": "{kind}. 기본값: {value}",

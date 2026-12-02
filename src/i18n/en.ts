@@ -59,7 +59,7 @@ const en = {
 	"settings.rutubeAdult.name": "Allow adult videos from Rutube",
 	"settings.rutubeAdult.desc": "When off, videos marked as adult are skipped when the top result is picked.",
 	"settings.triggers.about.name": "How triggers work",
-	"settings.triggers.about.desc": "At the start of a line, write @, the trigger and the title to show a player: @{apple} Queen Bohemian Rhapsody. Inside a sentence, put the words in brackets to get a link: @{apple}(Bohemian Rhapsody). Separate several triggers for the same service with commas. Upper and lower case are treated the same.",
+	"settings.triggers.about.desc": "At the start of a line, write @, the trigger and the title to show a player: @{apple} Bohemian Rhapsody. Inside a sentence, put the words in brackets to get a link: @{apple}(Bohemian Rhapsody). Separate several triggers for the same service with commas. Upper and lower case are treated the same.",
 	"settings.trigger.kind.search": "Searches the words and plays the top result",
 	"settings.trigger.kind.link": "Plays IDs and URLs; words become a search link",
 	"settings.trigger.desc": "{kind}. Default: {value}",

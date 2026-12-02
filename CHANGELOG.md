@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.2
+
+- Examples in the settings and the README: titles that are distinctive on their own are written without the artist (`@music Bohemian Rhapsody`, `@youtube Despacito`), and the README's opening examples show a different song for each service.
+
 ## 0.7.1
 
 - Fixes the scorecard warning "Uses document.createElement instead of Obsidian's createEl helpers": the page preview's `<webview>` is now created with `createEl()`, fully set up before it is put in the page, so it still uses its own separate session. No change in behaviour.

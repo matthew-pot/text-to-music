@@ -196,7 +196,7 @@ export function findDirectives(lines: readonly string[], contexts = lineContexts
 }
 
 // ---------------------------------------------------------------------------
-// In-sentence commands: `@music(Queen Bohemian Rhapsody)` / `@niconico（sm9）` /
+// In-sentence commands: `@music(Bohemian Rhapsody)` / `@niconico（sm9）` /
 // `@music (Bohemian Rhapsody)` (spaces before the bracket are allowed)
 
 export interface InlineDirective {

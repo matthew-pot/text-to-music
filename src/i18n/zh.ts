@@ -52,7 +52,7 @@ const zh: Strings = {
 	"settings.rutubeAdult.name": "允许 Rutube 的成人视频",
 	"settings.rutubeAdult.desc": "关闭时，选择首个结果会跳过标记为成人内容的视频。",
 	"settings.triggers.about.name": "触发词用法",
-	"settings.triggers.about.desc": "在行首写 @、触发词和标题即可显示播放器：@{apple} Queen Bohemian Rhapsody。在句子中，把文字放在括号里即可得到链接：@{apple}(Bohemian Rhapsody)。同一服务的多个触发词用逗号分隔。不区分大小写。",
+	"settings.triggers.about.desc": "在行首写 @、触发词和标题即可显示播放器：@{apple} Bohemian Rhapsody。在句子中，把文字放在括号里即可得到链接：@{apple}(Bohemian Rhapsody)。同一服务的多个触发词用逗号分隔。不区分大小写。",
 	"settings.trigger.kind.search": "搜索文字并播放首个结果",
 	"settings.trigger.kind.link": "播放 ID 和网址；文字变为搜索链接",
 	"settings.trigger.desc": "{kind}。默认：{value}",

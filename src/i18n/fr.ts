@@ -48,7 +48,7 @@ const fr: Strings = {
 	"settings.rutubeAdult.name": "Autoriser les vidéos pour adultes de Rutube",
 	"settings.rutubeAdult.desc": "Si désactivé, les vidéos marquées pour adultes sont ignorées lors du choix du premier résultat.",
 	"settings.triggers.about.name": "Fonctionnement des déclencheurs",
-	"settings.triggers.about.desc": "En début de ligne, écrivez @, le déclencheur et le titre pour afficher un lecteur : @{apple} Queen Bohemian Rhapsody. Dans une phrase, mettez les mots entre parenthèses pour obtenir un lien : @{apple}(Bohemian Rhapsody). Séparez par des virgules plusieurs déclencheurs pour le même service. Les majuscules et minuscules ne sont pas distinguées.",
+	"settings.triggers.about.desc": "En début de ligne, écrivez @, le déclencheur et le titre pour afficher un lecteur : @{apple} Bohemian Rhapsody. Dans une phrase, mettez les mots entre parenthèses pour obtenir un lien : @{apple}(Bohemian Rhapsody). Séparez par des virgules plusieurs déclencheurs pour le même service. Les majuscules et minuscules ne sont pas distinguées.",
 	"settings.trigger.kind.search": "Recherche les mots et lit le premier résultat",
 	"settings.trigger.kind.link": "Lit les identifiants et URL ; les mots deviennent un lien de recherche",
 	"settings.trigger.desc": "{kind}. Par défaut : {value}",

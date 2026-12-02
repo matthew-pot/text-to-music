@@ -48,7 +48,7 @@ const id: Strings = {
 	"settings.rutubeAdult.name": "Izinkan video dewasa dari Rutube",
 	"settings.rutubeAdult.desc": "Jika nonaktif, video yang ditandai dewasa dilewati saat memilih hasil teratas.",
 	"settings.triggers.about.name": "Cara kerja pemicu",
-	"settings.triggers.about.desc": "Di awal baris, tulis @, pemicu, dan judul untuk menampilkan pemutar: @{apple} Queen Bohemian Rhapsody. Di dalam kalimat, tulis kata dalam tanda kurung untuk mendapatkan tautan: @{apple}(Bohemian Rhapsody). Pisahkan beberapa pemicu untuk layanan yang sama dengan koma. Huruf besar dan kecil dianggap sama.",
+	"settings.triggers.about.desc": "Di awal baris, tulis @, pemicu, dan judul untuk menampilkan pemutar: @{apple} Bohemian Rhapsody. Di dalam kalimat, tulis kata dalam tanda kurung untuk mendapatkan tautan: @{apple}(Bohemian Rhapsody). Pisahkan beberapa pemicu untuk layanan yang sama dengan koma. Huruf besar dan kecil dianggap sama.",
 	"settings.trigger.kind.search": "Mencari kata dan memutar hasil teratas",
 	"settings.trigger.kind.link": "Memutar ID dan URL; kata menjadi tautan pencarian",
 	"settings.trigger.desc": "{kind}. Bawaan: {value}",

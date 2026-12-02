@@ -48,7 +48,7 @@ const vi: Strings = {
 	"settings.rutubeAdult.name": "Cho phép video người lớn từ Rutube",
 	"settings.rutubeAdult.desc": "Khi tắt, video được đánh dấu dành cho người lớn sẽ bị bỏ qua khi chọn kết quả đầu tiên.",
 	"settings.triggers.about.name": "Cách dùng từ kích hoạt",
-	"settings.triggers.about.desc": "Ở đầu dòng, viết @, từ kích hoạt và tên bài để hiện trình phát: @{apple} Queen Bohemian Rhapsody. Trong câu, đặt từ khóa trong ngoặc để có liên kết: @{apple}(Bohemian Rhapsody). Ngăn cách nhiều từ kích hoạt của cùng một dịch vụ bằng dấu phẩy. Không phân biệt chữ hoa và chữ thường.",
+	"settings.triggers.about.desc": "Ở đầu dòng, viết @, từ kích hoạt và tên bài để hiện trình phát: @{apple} Bohemian Rhapsody. Trong câu, đặt từ khóa trong ngoặc để có liên kết: @{apple}(Bohemian Rhapsody). Ngăn cách nhiều từ kích hoạt của cùng một dịch vụ bằng dấu phẩy. Không phân biệt chữ hoa và chữ thường.",
 	"settings.trigger.kind.search": "Tìm từ khóa và phát kết quả đầu tiên",
 	"settings.trigger.kind.link": "Phát ID và URL; từ khóa thành liên kết tìm kiếm",
 	"settings.trigger.desc": "{kind}. Mặc định: {value}",

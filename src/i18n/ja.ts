@@ -51,7 +51,7 @@ const ja: Strings = {
 	"settings.rutubeAdult.name": "Rutubeの成人向け動画を許可",
 	"settings.rutubeAdult.desc": "オフのときは、成人向けと指定された動画を最上位の結果に選びません。",
 	"settings.triggers.about.name": "トリガーの使い方",
-	"settings.triggers.about.desc": "行頭に @・トリガー・曲名を書くとプレーヤーが出ます：@{apple} Queen Bohemian Rhapsody。文の途中では言葉を括弧で囲むとリンクになります：@{apple}(Bohemian Rhapsody)。同じサービスに複数のトリガーを付けるときはカンマで区切ります。大文字と小文字は区別しません。",
+	"settings.triggers.about.desc": "行頭に @・トリガー・曲名を書くとプレーヤーが出ます：@{apple} Bohemian Rhapsody。文の途中では言葉を括弧で囲むとリンクになります：@{apple}(Bohemian Rhapsody)。同じサービスに複数のトリガーを付けるときはカンマで区切ります。大文字と小文字は区別しません。",
 	"settings.trigger.kind.search": "言葉を検索し、最上位の結果を再生",
 	"settings.trigger.kind.link": "IDとURLは再生、言葉は検索リンク",
 	"settings.trigger.desc": "{kind}。既定: {value}",

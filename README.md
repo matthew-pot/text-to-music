@@ -5,11 +5,11 @@
 An [Obsidian](https://obsidian.md) plugin that takes a song or video title written in plain words and shows the service's official player inside your note. No API key, no account and no server of its own.
 
 ```markdown
-@music Queen Bohemian Rhapsody
-@spotify Daft Punk Get Lucky
-@youtube Luis Fonsi Despacito
+@music Bohemian Rhapsody
+@spotify Get Lucky
+@youtube Despacito
 @amusic Adele Hello
-@nemusic Ed Sheeran Shape of You
+@nemusic Shape of You
 @deezer Michael Jackson Billie Jean
 @niconico Bad Apple!! | large
 @rutube Маша и Медведь
@@ -51,7 +51,7 @@ Download `main.js`, `manifest.json` and `styles.css` from [Releases](https://git
 Write `@<trigger>`, a half-width space and the title **at the start of a line**.
 
 ```markdown
-@music Queen Bohemian Rhapsody
+@music Bohemian Rhapsody
 @niconico https://nico.ms/sm8628149?from=30
 \@music This line stays plain text
 ```
@@ -62,21 +62,21 @@ Write `@<trigger>`, a half-width space and the title **at the start of a line**.
 
 ````markdown
 ```music
-Queen Bohemian Rhapsody
+Bohemian Rhapsody
 width half
 ```
 ````
 
 ### Changing the triggers
 
-Every trigger can be renamed under *Settings → Text to Music → Triggers*, in any of the plugin's 15 interface languages. Write the names for a service separated by commas, for example `am, applemusic` for Apple Music: `@am Queen Bohemian Rhapsody`, `@applemusic(Bohemian Rhapsody)` and ```` ```am ```` code blocks then work, and `@music` no longer does. Letters of any script, digits, `-` and `_` are allowed; upper and lower case are the same. A name used by another service is refused with a message, and *Reset all triggers* restores the built-in names.
+Every trigger can be renamed under *Settings → Text to Music → Triggers*, in any of the plugin's 15 interface languages. Write the names for a service separated by commas, for example `am, applemusic` for Apple Music: `@am Bohemian Rhapsody`, `@applemusic(Bohemian Rhapsody)` and ```` ```am ```` code blocks then work, and `@music` no longer does. Letters of any script, digits, `-` and `_` are allowed; upper and lower case are the same. A name used by another service is refused with a message, and *Reset all triggers* restores the built-in names.
 
 ### Inside a sentence
 
 Put the words in brackets after the trigger to use it in the middle of a sentence. It becomes a small link (no player), to the saved result if there is one, otherwise to the service's search page. In-sentence links never search on their own.
 
 ```markdown
-Listen to @music(Queen Bohemian Rhapsody) while reading.
+Listen to @music(Bohemian Rhapsody) while reading.
 I watched @niconico(Bad Apple!!) last night.
 ```
 

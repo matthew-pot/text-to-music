@@ -5,11 +5,11 @@
 ノートに曲名や動画のタイトルを普通の言葉で書くと、そのサービスの公式プレーヤーをノートの中に表示する [Obsidian](https://obsidian.md) プラグインです。APIキー・アカウント・独自サーバーは不要です。
 
 ```markdown
-@music Queen Bohemian Rhapsody
-@spotify Daft Punk Get Lucky
-@youtube Luis Fonsi Despacito
+@music Bohemian Rhapsody
+@spotify Get Lucky
+@youtube Despacito
 @amusic Adele Hello
-@nemusic Ed Sheeran Shape of You
+@nemusic Shape of You
 @deezer Michael Jackson Billie Jean
 @niconico Bad Apple!! | 大きい
 @rutube Маша и Медведь
@@ -51,7 +51,7 @@ Obsidian 1.13.0 以降が必要です。デスクトップとモバイルで動�
 **行頭に** `@トリガー`・半角スペース・曲名を書きます。
 
 ```markdown
-@music Queen Bohemian Rhapsody
+@music Bohemian Rhapsody
 @niconico https://nico.ms/sm8628149?from=30
 \@music この行は普通の文字のまま
 ```
@@ -62,21 +62,21 @@ Obsidian 1.13.0 以降が必要です。デスクトップとモバイルで動�
 
 ````markdown
 ```music
-Queen Bohemian Rhapsody
+Bohemian Rhapsody
 幅半分
 ```
 ````
 
 ### トリガーの変え方
 
-トリガーはすべて *設定 → Text to Music → トリガー* で変更できます。設定画面はプラグインの15言語に対応しています。サービスごとに名前をカンマ区切りで書きます。たとえば Apple Music を `am, applemusic` にすると、`@am Queen Bohemian Rhapsody`、`@applemusic(Bohemian Rhapsody)`、コードブロック ```` ```am ```` が使えるようになり、`@music` は使えなくなります。使える文字は各言語の文字・数字・`-`・`_` で、大文字と小文字は区別しません。他のサービスと重なる名前はメッセージを出して受け付けません。*トリガーをすべて元に戻す* で既定の名前に戻せます。
+トリガーはすべて *設定 → Text to Music → トリガー* で変更できます。設定画面はプラグインの15言語に対応しています。サービスごとに名前をカンマ区切りで書きます。たとえば Apple Music を `am, applemusic` にすると、`@am Bohemian Rhapsody`、`@applemusic(Bohemian Rhapsody)`、コードブロック ```` ```am ```` が使えるようになり、`@music` は使えなくなります。使える文字は各言語の文字・数字・`-`・`_` で、大文字と小文字は区別しません。他のサービスと重なる名前はメッセージを出して受け付けません。*トリガーをすべて元に戻す* で既定の名前に戻せます。
 
 ### 文中で使う
 
 トリガーの後ろで言葉を括弧で囲むと、文の途中で使えます。小さなリンクになり（プレーヤーは出ません）、保存済みの結果があればそこへ、なければ検索ページへ飛びます。文中のリンクが自分で検索することはありません。
 
 ```markdown
-@music(Queen Bohemian Rhapsody)を聴きながら読む。
+@music(Bohemian Rhapsody)を聴きながら読む。
 今日は@niconico（Bad Apple!!）を見た。
 ```
 
