@@ -1,9 +1,9 @@
 {
   "id": "text-to-music",
   "name": "Text to Music",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "minAppVersion": "1.13.0",
-  "description": "Write a song or video title after @music, @niconico, @rutube… and play it from streaming and video sites. No API key needed.",
+  "description": "Write @music and a song title to play it from Apple Music in your note. Spotify, YouTube Music, Amazon Music, NetEase Cloud Music, Deezer, niconico, Rutube and Bilibili work too. No API key needed.",
   "author": "Matthew",
   "isDesktopOnly": false
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.3
+
+- New plugin description: "Write @music and a song title to play it from Apple Music in your note. Spotify, YouTube Music, Amazon Music, NetEase Cloud Music, Deezer, niconico, Rutube and Bilibili work too. No API key needed." The old one spoke of "a song or video title" and did not say that `@music` is Apple Music.
+
 ## 0.7.2
 
 - Examples in the settings and the README: titles that are distinctive on their own are written without the artist (`@music Bohemian Rhapsody`, `@youtube Despacito`), and the README's opening examples show a different song for each service.
