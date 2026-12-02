@@ -83,3 +83,20 @@ void test("short-link target found in the page", () => {
 	assert.equal(findTargetInHtml(og, "deezer", "jp"), "https://www.deezer.com/track/1355376732");
 	assert.equal(findTargetInHtml("<p>nothing</p>", "deezer", "jp"), null);
 });
+
+void test("Spotify: words only become a link, links and IDs are embedded", () => {
+	assert.equal(classify("spotify", "Queen Bohemian Rhapsody", "us").type, "words");
+	const id = "7tFiyTwD0nx5a1eklYtX2J";
+	const embed = `https://open.spotify.com/embed/track/${id}`;
+	assert.equal(media("spotify", id).media.embedUrl, embed, "track ID");
+	assert.equal(media("spotify", `https://open.spotify.com/track/${id}?si=abc123`).media.embedUrl, embed);
+	assert.equal(media("spotify", `https://open.spotify.com/intl-ja/track/${id}`).media.embedUrl, embed);
+	assert.equal(media("spotify", `open.spotify.com/embed/track/${id}`).media.embedUrl, embed, "bare host");
+	assert.equal(media("spotify", `spotify:track:${id}`).media.embedUrl, embed, "Spotify URI");
+	assert.equal(media("apple", `spotify:track:${id}`).media.service, "spotify", "the link's service wins");
+	assert.equal(media("spotify", "https://open.spotify.com/album/1GbtB4zTqAsyfZEsm1RZfx").media.kind, "album");
+	assert.equal(media("spotify", "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M").media.url, "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M");
+	assert.equal(classify("spotify", "https://open.spotify.com/user/someone", "us").type, "unsupportedUrl");
+	assert.equal(classify("spotify", "spotify:user:abc", "us").type, "unsupportedUrl");
+	assert.equal(classify("spotify", "https://spotify.link/AbCdEf123", "us").type, "shortUrl");
+});

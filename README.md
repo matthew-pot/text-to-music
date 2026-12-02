@@ -10,6 +10,7 @@ An [Obsidian](https://obsidian.md) plugin that takes a song or video title writt
 @niconico Bad Apple!! | large
 @rutube Маша и Медведь
 @bilibili BV1GJ411x7h7
+@spotify Queen Bohemian Rhapsody
 ```
 
 The plugin searches the service's public search, takes the top hit, **saves (pins) that result**, and embeds the player. The note looks the same tomorrow as it does today: a pinned result is never searched again on its own.
@@ -31,6 +32,7 @@ Download `main.js`, `manifest.json` and `styles.css` from [Releases](https://git
 | `@niconico` | niconico | Searched; the **most-viewed** matching video is played | `sm…` / `so…` / `nm…` or `nicovideo.jp`, `nico.ms` URL |
 | `@rutube` | Rutube | Searched; top video (no live streams, hidden or adult videos) | 32-character ID or `rutube.ru` URL |
 | `@bilibili` | Bilibili | **Link to the search page only** (Bilibili blocks keyless search) | `BV…` ID or `bilibili.com`, `b23.tv` URL |
+| `@spotify` | Spotify | **Link to the search page of Spotify's web player only** (Spotify's search needs an API key) | Track ID (22 characters), `open.spotify.com` or `spotify.link` URL, or `spotify:track:…` URI (tracks, albums, playlists, artists, podcasts) |
 
 - A URL always plays on its own service, whatever the trigger: `@music https://www.deezer.com/track/4091937401` shows Deezer.
 - IDs are only recognised for the trigger's own service. `@music 1999` (fewer than 7 digits) is searched as words; add a word to search for a long number (`@music 1999 Prince`).
@@ -163,7 +165,7 @@ The top hit is not always the one you want (covers, the most-viewed video…). P
 
 ## Privacy
 
-Each time a player is resolved, the search words are sent to the selected service (Apple/iTunes, Deezer, niconico, Rutube). Bilibili words are only put into a link. No API keys and no other servers are used. Saved results live in the plugin's `data.json` in your vault. The players themselves are loaded from each service's site, which applies its own privacy policy.
+Each time a player is resolved, the search words are sent to the selected service (Apple/iTunes, Deezer, niconico, Rutube). Bilibili and Spotify words are only put into a link. No API keys and no other servers are used. Saved results live in the plugin's `data.json` in your vault. The players themselves are loaded from each service's site, which applies its own privacy policy.
 
 ## Development
 

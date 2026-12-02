@@ -60,7 +60,7 @@ const it: Strings = {
 	"settings.cache.desc": "{count} risultati salvati. Ogni titolo viene cercato una sola volta e il risultato viene conservato, così una nota appare sempre uguale. Dopo lo svuotamento i lettori cercano di nuovo.",
 	"settings.cache.clear": "Svuota",
 	"settings.privacy.name": "Uso della rete",
-	"settings.privacy": "Ogni volta che un lettore viene risolto, le parole di ricerca vengono inviate al servizio scelto (Apple/iTunes, Deezer, niconico, Rutube). Le parole per Bilibili vengono solo inserite in un link. Non si usano chiavi API né altri server.",
+	"settings.privacy": "Ogni volta che un lettore viene risolto, le parole di ricerca vengono inviate al servizio scelto (Apple/iTunes, Deezer, niconico, Rutube). Le parole per Bilibili e Spotify vengono solo inserite in un link. Non si usano chiavi API né altri server.",
 
 	"option.auto": "Automatico",
 	"option.autoCountry": "Automatico — {country}",

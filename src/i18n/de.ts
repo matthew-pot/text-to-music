@@ -60,7 +60,7 @@ const de: Strings = {
 	"settings.cache.desc": "{count} Ergebnisse gespeichert. Jeder Titel wird einmal gesucht und das Ergebnis behalten, damit eine Notiz immer gleich aussieht. Nach dem Leeren suchen die Player erneut.",
 	"settings.cache.clear": "Leeren",
 	"settings.privacy.name": "Netzwerknutzung",
-	"settings.privacy": "Beim Laden eines Players werden deine Suchwörter an den gewählten Dienst gesendet (Apple/iTunes, Deezer, niconico, Rutube). Bilibili-Wörter werden nur in einen Link eingesetzt. Es werden keine API-Schlüssel und keine anderen Server verwendet.",
+	"settings.privacy": "Beim Laden eines Players werden deine Suchwörter an den gewählten Dienst gesendet (Apple/iTunes, Deezer, niconico, Rutube). Wörter für Bilibili und Spotify werden nur in einen Link eingesetzt. Es werden keine API-Schlüssel und keine anderen Server verwendet.",
 
 	"option.auto": "Automatisch",
 	"option.autoCountry": "Automatisch — {country}",

@@ -13,6 +13,7 @@ const EMBED_ORIGINS = [
 	"https://embed.nicovideo.jp/",
 	"https://rutube.ru/play/embed/",
 	"https://player.bilibili.com/",
+	"https://open.spotify.com/embed/",
 ];
 
 /** A candidate as this plugin writes it. data.json may be hand-edited, synced or damaged. */

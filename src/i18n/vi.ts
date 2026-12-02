@@ -60,7 +60,7 @@ const vi: Strings = {
 	"settings.cache.desc": "Đã lưu {count} kết quả. Mỗi tên bài chỉ được tìm một lần và kết quả được giữ lại, nên ghi chú luôn hiển thị như nhau. Sau khi xóa, các trình phát sẽ tìm lại.",
 	"settings.cache.clear": "Xóa",
 	"settings.privacy.name": "Sử dụng mạng",
-	"settings.privacy": "Mỗi khi tải một trình phát, từ khóa tìm kiếm của bạn được gửi đến dịch vụ đã chọn (Apple/iTunes, Deezer, niconico, Rutube). Từ khóa cho Bilibili chỉ được đặt vào liên kết. Không dùng khóa API hay máy chủ nào khác.",
+	"settings.privacy": "Mỗi khi tải một trình phát, từ khóa tìm kiếm của bạn được gửi đến dịch vụ đã chọn (Apple/iTunes, Deezer, niconico, Rutube). Từ khóa cho Bilibili và Spotify chỉ được đặt vào liên kết. Không dùng khóa API hay máy chủ nào khác.",
 
 	"option.auto": "Tự động",
 	"option.autoCountry": "Tự động — {country}",

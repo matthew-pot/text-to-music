@@ -63,7 +63,7 @@ const zhTW: Strings = {
 	"settings.cache.desc": "已儲存 {count} 筆結果。每個標題只搜尋一次並保留結果，因此筆記每次顯示都相同。清除後播放器會重新搜尋。",
 	"settings.cache.clear": "清除",
 	"settings.privacy.name": "網路使用",
-	"settings.privacy": "每次載入播放器時，搜尋字詞會傳送給所選服務（Apple/iTunes、Deezer、niconico、Rutube）。嗶哩嗶哩的文字只會放入連結。不使用 API 金鑰，也不使用其他伺服器。",
+	"settings.privacy": "每次載入播放器時，搜尋字詞會傳送給所選服務（Apple/iTunes、Deezer、niconico、Rutube）。嗶哩嗶哩和 Spotify 的文字只會放入連結。不使用 API 金鑰，也不使用其他伺服器。",
 
 	"option.auto": "自動",
 	"option.autoCountry": "自動 — {country}",

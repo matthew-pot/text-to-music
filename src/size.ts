@@ -148,6 +148,10 @@ export const MUSIC_HEIGHT = {
 	appleList: 450,
 	deezerTrack: 150,
 	deezerList: 380,
+	// Spotify's own embed code uses 152 and 352. Its player switches to a
+	// smaller layout below those, so 2 px are added for the box's border.
+	spotifyTrack: 154,
+	spotifyList: 354,
 } as const;
 
 /** Explicit heights below this are raised for music players. */

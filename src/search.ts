@@ -20,10 +20,10 @@ export interface SearchOptions {
 }
 
 /** Services whose words are searched (Bilibili words only become a link). */
-export type SearchableService = Exclude<ServiceId, "bilibili">;
+export type SearchableService = Exclude<ServiceId, "bilibili" | "spotify">;
 
 export function isSearchable(service: ServiceId): service is SearchableService {
-	return service !== "bilibili";
+	return service !== "bilibili" && service !== "spotify";
 }
 
 export function searchRequestUrl(service: SearchableService, query: string, o: SearchOptions): string {

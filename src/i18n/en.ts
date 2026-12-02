@@ -5,6 +5,7 @@ const en = {
 	"service.niconico": "niconico",
 	"service.rutube": "Rutube",
 	"service.bilibili": "Bilibili",
+	"service.spotify": "Spotify",
 
 	"link.withService": "{text} ({service})",
 	"link.titleArtist": "{title} — {artist}",
@@ -67,7 +68,7 @@ const en = {
 	"settings.cache.desc": "{count} results saved. Each title is searched once and the result is kept, so a note looks the same every time. After clearing, players search again.",
 	"settings.cache.clear": "Clear",
 	"settings.privacy.name": "Network use",
-	"settings.privacy": "Each time a player is resolved, your search words are sent to the selected service (Apple/iTunes, Deezer, niconico, Rutube). Bilibili words are only put into a link. No API keys and no other servers are used.",
+	"settings.privacy": "Each time a player is resolved, your search words are sent to the selected service (Apple/iTunes, Deezer, niconico, Rutube). Bilibili and Spotify words are only put into a link. No API keys and no other servers are used.",
 
 	"option.auto": "Auto",
 	"option.autoCountry": "Auto — {country}",

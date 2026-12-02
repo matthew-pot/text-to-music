@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- **New trigger `@spotify`.** Words become a link to the search page of Spotify's web player (`open.spotify.com/search/…`), which opens in the default browser: Spotify's search needs an API key, so nothing is searched in the background. A Spotify link, a `spotify:track:…` URI or a track ID shows Spotify's embedded player (tracks, albums, playlists, artists and podcasts); previews play without signing in.
+- A Spotify link or URI plays on Spotify whatever the trigger, like the links of the other services.
+
 ## 0.5.1
 
 - The link under each player and in-sentence links now always open in the system's default browser. Before, they opened in Obsidian's web viewer when its *Open external links* setting was on, where signing in to the services does not work. Other links in notes still follow Obsidian's setting.

@@ -63,7 +63,7 @@ const ja: Strings = {
 	"settings.cache.desc": "{count}件の結果を保存しています。各曲名は一度だけ検索して結果を保存するため、ノートはいつも同じ表示になります。消去するとプレーヤーは検索し直します。",
 	"settings.cache.clear": "消去",
 	"settings.privacy.name": "ネットワークの利用",
-	"settings.privacy": "プレーヤーを表示するとき、検索語が選んだサービス（Apple/iTunes、Deezer、ニコニコ動画、Rutube）に送信されます。ビリビリ動画の言葉はリンクに入れるだけです。APIキーやほかのサーバーは使いません。",
+	"settings.privacy": "プレーヤーを表示するとき、検索語が選んだサービス（Apple/iTunes、Deezer、ニコニコ動画、Rutube）に送信されます。ビリビリ動画とSpotifyの言葉はリンクに入れるだけです。APIキーやほかのサーバーは使いません。",
 
 	"option.auto": "自動",
 	"option.autoCountry": "自動 — {country}",

@@ -60,7 +60,7 @@ const ptBR: Strings = {
 	"settings.cache.desc": "{count} resultados salvos. Cada título é pesquisado uma vez e o resultado é guardado, para que a nota fique sempre igual. Depois de limpar, os players pesquisam de novo.",
 	"settings.cache.clear": "Limpar",
 	"settings.privacy.name": "Uso da rede",
-	"settings.privacy": "Sempre que um player é carregado, suas palavras de pesquisa são enviadas ao serviço escolhido (Apple/iTunes, Deezer, niconico, Rutube). As palavras para o Bilibili são apenas colocadas em um link. Nenhuma chave de API ou outro servidor é usado.",
+	"settings.privacy": "Sempre que um player é carregado, suas palavras de pesquisa são enviadas ao serviço escolhido (Apple/iTunes, Deezer, niconico, Rutube). As palavras para o Bilibili e o Spotify são apenas colocadas em um link. Nenhuma chave de API ou outro servidor é usado.",
 
 	"option.auto": "Automático",
 	"option.autoCountry": "Automático — {country}",

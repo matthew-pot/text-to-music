@@ -3,9 +3,9 @@
  * embed URL builders. Pure functions only (no Obsidian imports).
  */
 
-export type ServiceId = "apple" | "deezer" | "niconico" | "rutube" | "bilibili";
+export type ServiceId = "apple" | "deezer" | "niconico" | "rutube" | "bilibili" | "spotify";
 
-export const SERVICE_IDS: readonly ServiceId[] = ["apple", "deezer", "niconico", "rutube", "bilibili"];
+export const SERVICE_IDS: readonly ServiceId[] = ["apple", "deezer", "spotify", "niconico", "rutube", "bilibili"];
 
 /** What one embedded item is. Decides the default player height. */
 export type MediaKind = "song" | "track" | "album" | "playlist" | "video" | "episode" | "show" | "artist";
@@ -65,6 +65,16 @@ export const SERVICES: Record<ServiceId, ServiceInfo> = {
 		searchable: false,
 		idPattern: /^BV[0-9A-Za-z]{10}$/,
 	},
+	// Spotify's search needs an API key, so words only become a link to the
+	// search page of Spotify's web player. Track IDs and links are embedded.
+	spotify: {
+		id: "spotify",
+		triggers: ["spotify"],
+		icon: "music",
+		video: false,
+		searchable: false,
+		idPattern: /^[0-9A-Za-z]{22}$/,
+	},
 };
 
 export function getService(id: ServiceId): ServiceInfo {
@@ -108,6 +118,8 @@ export function searchPageUrl(service: ServiceId, query: string, appleCountry: s
 			return `https://rutube.ru/search/?query=${q}`;
 		case "bilibili":
 			return `https://search.bilibili.com/all?keyword=${q}`;
+		case "spotify":
+			return `https://open.spotify.com/search/${q}`;
 	}
 }
 
@@ -170,6 +182,20 @@ export function rutubeMedia(id: string, title?: string, artist?: string): Media 
 		embedUrl: `https://rutube.ru/play/embed/${vid}`,
 		title,
 		artist,
+	};
+}
+
+/** Kinds of Spotify pages that have an embedded player. */
+export const SPOTIFY_KINDS = ["track", "album", "playlist", "artist", "episode", "show"] as const;
+export type SpotifyKind = (typeof SPOTIFY_KINDS)[number];
+
+export function spotifyMedia(kind: SpotifyKind, id: string): Media {
+	return {
+		service: "spotify",
+		kind,
+		id,
+		url: `https://open.spotify.com/${kind}/${id}`,
+		embedUrl: `https://open.spotify.com/embed/${kind}/${id}`,
 	};
 }
 

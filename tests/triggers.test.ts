@@ -36,3 +36,9 @@ void test("sanitize drops conflicts and junk", () => {
 	assert.deepEqual(sanitizeOverrides({ apple: ["deezer"], deezer: ["dz"] }), { apple: ["deezer"], deezer: ["dz"] });
 	assert.deepEqual(sanitizeOverrides(null), {});
 });
+
+void test("@spotify is a built-in trigger", () => {
+	assert.equal(buildTriggerTable({}).get("spotify"), "spotify");
+	configureTriggers({});
+	assert.equal(parseLine("@spotify Queen Bohemian Rhapsody")?.service, "spotify");
+});

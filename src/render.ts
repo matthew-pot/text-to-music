@@ -63,13 +63,16 @@ function isVideo(service: ServiceId, kind: MediaKind): boolean {
 /** Fixed height of a music player of this kind. */
 function musicHeight(service: ServiceId, kind: MediaKind): number {
 	if (service === "apple") return kind === "song" ? MUSIC_HEIGHT.appleSong : MUSIC_HEIGHT.appleList;
+	if (service === "spotify") {
+		return kind === "track" || kind === "episode" ? MUSIC_HEIGHT.spotifyTrack : MUSIC_HEIGHT.spotifyList;
+	}
 	return kind === "track" || kind === "episode" ? MUSIC_HEIGHT.deezerTrack : MUSIC_HEIGHT.deezerList;
 }
 
 /** Kind of player expected before anything is resolved. */
 function expectedKind(service: ServiceId): MediaKind {
 	if (service === "apple") return "song";
-	if (service === "deezer") return "track";
+	if (service === "deezer" || service === "spotify") return "track";
 	return "video";
 }
 

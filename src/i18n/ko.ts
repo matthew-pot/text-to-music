@@ -63,7 +63,7 @@ const ko: Strings = {
 	"settings.cache.desc": "{count}개의 결과가 저장되어 있습니다. 각 제목은 한 번만 검색하고 결과를 보관하므로 노트가 항상 같게 보입니다. 지우면 플레이어가 다시 검색합니다.",
 	"settings.cache.clear": "지우기",
 	"settings.privacy.name": "네트워크 사용",
-	"settings.privacy": "플레이어를 불러올 때마다 검색어가 선택한 서비스(Apple/iTunes, Deezer, niconico, Rutube)로 전송됩니다. 빌리빌리 단어는 링크에만 들어갑니다. API 키나 다른 서버는 사용하지 않습니다.",
+	"settings.privacy": "플레이어를 불러올 때마다 검색어가 선택한 서비스(Apple/iTunes, Deezer, niconico, Rutube)로 전송됩니다. 빌리빌리와 Spotify 단어는 링크에만 들어갑니다. API 키나 다른 서버는 사용하지 않습니다.",
 
 	"option.auto": "자동",
 	"option.autoCountry": "자동 — {country}",

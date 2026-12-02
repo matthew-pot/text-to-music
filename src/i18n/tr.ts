@@ -60,7 +60,7 @@ const tr: Strings = {
 	"settings.cache.desc": "{count} sonuç kayıtlı. Her başlık bir kez aranır ve sonuç saklanır, böylece not her zaman aynı görünür. Temizledikten sonra oynatıcılar yeniden arar.",
 	"settings.cache.clear": "Temizle",
 	"settings.privacy.name": "Ağ kullanımı",
-	"settings.privacy": "Bir oynatıcı her yüklendiğinde arama kelimeleriniz seçilen hizmete (Apple/iTunes, Deezer, niconico, Rutube) gönderilir. Bilibili kelimeleri yalnızca bir bağlantıya yerleştirilir. API anahtarı veya başka sunucu kullanılmaz.",
+	"settings.privacy": "Bir oynatıcı her yüklendiğinde arama kelimeleriniz seçilen hizmete (Apple/iTunes, Deezer, niconico, Rutube) gönderilir. Bilibili ve Spotify kelimeleri yalnızca bir bağlantıya yerleştirilir. API anahtarı veya başka sunucu kullanılmaz.",
 
 	"option.auto": "Otomatik",
 	"option.autoCountry": "Otomatik — {country}",

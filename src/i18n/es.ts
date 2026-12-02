@@ -60,7 +60,7 @@ const es: Strings = {
 	"settings.cache.desc": "{count} resultados guardados. Cada título se busca una vez y se conserva el resultado, para que una nota se vea siempre igual. Tras vaciarla, los reproductores vuelven a buscar.",
 	"settings.cache.clear": "Vaciar",
 	"settings.privacy.name": "Uso de la red",
-	"settings.privacy": "Cada vez que se resuelve un reproductor, tus palabras de búsqueda se envían al servicio elegido (Apple/iTunes, Deezer, niconico, Rutube). Las palabras de Bilibili solo se ponen en un enlace. No se usan claves de API ni otros servidores.",
+	"settings.privacy": "Cada vez que se resuelve un reproductor, tus palabras de búsqueda se envían al servicio elegido (Apple/iTunes, Deezer, niconico, Rutube). Las palabras de Bilibili y Spotify solo se ponen en un enlace. No se usan claves de API ni otros servidores.",
 
 	"option.auto": "Automático",
 	"option.autoCountry": "Automático — {country}",

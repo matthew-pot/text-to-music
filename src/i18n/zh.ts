@@ -63,7 +63,7 @@ const zh: Strings = {
 	"settings.cache.desc": "已保存 {count} 条结果。每个标题只搜索一次并保留结果，因此笔记每次显示都相同。清除后播放器会重新搜索。",
 	"settings.cache.clear": "清除",
 	"settings.privacy.name": "网络使用",
-	"settings.privacy": "每次加载播放器时，搜索词会发送给所选服务（Apple/iTunes、Deezer、niconico、Rutube）。哔哩哔哩的文字只会放入链接。不使用 API 密钥，也不使用其他服务器。",
+	"settings.privacy": "每次加载播放器时，搜索词会发送给所选服务（Apple/iTunes、Deezer、niconico、Rutube）。哔哩哔哩和 Spotify 的文字只会放入链接。不使用 API 密钥，也不使用其他服务器。",
 
 	"option.auto": "自动",
 	"option.autoCountry": "自动 — {country}",

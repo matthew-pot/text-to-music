@@ -13,6 +13,9 @@ import {
 	niconicoMedia,
 	rutubeMedia,
 	ServiceId,
+	SPOTIFY_KINDS,
+	SpotifyKind,
+	spotifyMedia,
 } from "./services";
 import { parseDuration } from "./startTime";
 
@@ -30,7 +33,7 @@ export type Classified =
 
 /** Hosts that may be written without `https://`. */
 const BARE_HOST_RE =
-	/^(?:[a-z0-9-]+\.)*(?:apple\.com|deezer\.com|deezer\.page\.link|nicovideo\.jp|nico\.ms|rutube\.ru|bilibili\.com|b23\.tv)(?:[/?#]|$)/i;
+	/^(?:[a-z0-9-]+\.)*(?:apple\.com|deezer\.com|deezer\.page\.link|nicovideo\.jp|nico\.ms|rutube\.ru|bilibili\.com|b23\.tv|spotify\.com|spotify\.link)(?:[/?#]|$)/i;
 
 /** Returns the URL if the query is one (first word only), else null. */
 export function asUrl(query: string): URL | null {
@@ -154,6 +157,31 @@ function classifyBilibili(u: URL): Classified {
 	return { type: "media", media: bilibiliMedia(m[1], page), startSec: startFrom(u, "t") };
 }
 
+const SPOTIFY_ID = /^[0-9A-Za-z]{22}$/;
+
+function isSpotifyKind(x: string): x is SpotifyKind {
+	return (SPOTIFY_KINDS as readonly string[]).includes(x);
+}
+
+/**
+ * Spotify: open.spotify.com/[intl-xx/][embed/]<kind>/<id>, and the
+ * spotify.link short links of the app's share menu.
+ */
+function classifySpotify(u: URL): Classified {
+	if (host(u) === "spotify.link") return { type: "shortUrl", service: "spotify", url: u.toString() };
+	const parts = u.pathname.split("/").filter(Boolean);
+	if (parts[0]?.startsWith("intl-")) parts.shift();
+	if (parts[0] === "embed") parts.shift();
+	const [kind, id] = parts;
+	if (host(u) !== "open.spotify.com" || parts.length !== 2 || !isSpotifyKind(kind) || !SPOTIFY_ID.test(id)) {
+		return { type: "unsupportedUrl", url: u.toString() };
+	}
+	return { type: "media", media: spotifyMedia(kind, id), startSec: null };
+}
+
+/** `spotify:track:<id>`, as the desktop app's "Copy Spotify URI" gives it. */
+const SPOTIFY_URI = /^spotify:([a-z]+):(\S+)$/i;
+
 /** Which service a URL belongs to, by host. */
 export function serviceOfUrl(u: URL): ServiceId | null {
 	const h = host(u);
@@ -162,6 +190,7 @@ export function serviceOfUrl(u: URL): ServiceId | null {
 	if (/^(?:sp\.|embed\.)?nicovideo\.jp$/.test(h) || h === "nico.ms") return "niconico";
 	if (h === "rutube.ru") return "rutube";
 	if (/^(?:m\.|player\.)?bilibili\.com$/.test(h) || h === "b23.tv") return "bilibili";
+	if (h === "open.spotify.com" || h === "spotify.link") return "spotify";
 	return null;
 }
 
@@ -178,6 +207,8 @@ export function classifyUrl(u: URL, appleCountry: string): Classified {
 			return classifyRutube(u);
 		case "bilibili":
 			return classifyBilibili(u);
+		case "spotify":
+			return classifySpotify(u);
 		default:
 			return { type: "unsupportedUrl", url: u.toString() };
 	}
@@ -189,6 +220,14 @@ export function classifyUrl(u: URL, appleCountry: string): Classified {
  */
 export function classify(service: ServiceId, query: string, appleCountry: string): Classified {
 	const q = query.trim();
+	const uri = SPOTIFY_URI.exec(q);
+	if (uri) {
+		const kind = uri[1].toLowerCase();
+		if (isSpotifyKind(kind) && SPOTIFY_ID.test(uri[2])) {
+			return { type: "media", media: spotifyMedia(kind, uri[2]), startSec: null };
+		}
+		return { type: "unsupportedUrl", url: q };
+	}
 	const u = asUrl(q);
 	if (u) return classifyUrl(u, appleCountry);
 
@@ -205,6 +244,8 @@ export function classify(service: ServiceId, query: string, appleCountry: string
 				break;
 			case "bilibili":
 				return { type: "media", media: bilibiliMedia(q), startSec: null };
+			case "spotify":
+				return { type: "media", media: spotifyMedia("track", q), startSec: null };
 		}
 	}
 	return { type: "words", service, query: q };
