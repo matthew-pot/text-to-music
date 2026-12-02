@@ -35,6 +35,8 @@ const ptBR: Strings = {
 	"settings.videoHeight.desc": "Altura padrão dos players de vídeo em pixels (mínimo 200). Os players de música têm alturas próprias.",
 	"settings.showLink.name": "Mostrar link abaixo dos players",
 	"settings.showLink.desc": "Mostra abaixo de cada player um link para a página da música ou do vídeo. O link também funciona offline e em PDFs exportados.",
+	"settings.linkPreview.name": "Pré-visualização das páginas dos links",
+	"settings.linkPreview.desc": "Quando as palavras viram apenas um link (Spotify, Amazon Music, YouTube Music, NetEase Cloud Music, Bilibili), mostra uma pequena pré-visualização ao vivo da página aberta pelo link. Mostrá-la envia as palavras a esse serviço. Só no desktop.",
 	"settings.inline.name": "Comandos dentro de frases",
 	"settings.inline.desc": "Coloque as palavras entre parênteses para usar um comando no meio de uma frase: “Ouça @{apple}(Bohemian Rhapsody) agora.” Vira um link para um resultado salvo ou para a página de pesquisa (sem player, sem pesquisa). Parênteses de largura total （…） também funcionam.",
 	"settings.linkLang.name": "Idioma do texto dos links",
@@ -60,7 +62,7 @@ const ptBR: Strings = {
 	"settings.cache.desc": "{count} resultados salvos. Cada título é pesquisado uma vez e o resultado é guardado, para que a nota fique sempre igual. Depois de limpar, os players pesquisam de novo.",
 	"settings.cache.clear": "Limpar",
 	"settings.privacy.name": "Uso da rede",
-	"settings.privacy": "Sempre que um player é carregado, suas palavras de pesquisa são enviadas ao serviço escolhido (Apple/iTunes, Deezer, niconico, Rutube). As palavras para o Bilibili e o Spotify são apenas colocadas em um link. Nenhuma chave de API ou outro servidor é usado.",
+	"settings.privacy": "Sempre que um player é carregado, suas palavras de pesquisa são enviadas ao serviço escolhido (Apple/iTunes, Deezer, niconico, Rutube). As palavras para Spotify, Amazon Music, YouTube Music, NetEase Cloud Music e Bilibili não são pesquisadas: vão para um link, e essa página é carregada para a pré-visualização quando ela está ativada. Nenhuma chave de API ou outro servidor é usado.",
 
 	"option.auto": "Automático",
 	"option.autoCountry": "Automático — {country}",

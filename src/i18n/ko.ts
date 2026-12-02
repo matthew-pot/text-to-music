@@ -38,6 +38,8 @@ const ko: Strings = {
 	"settings.videoHeight.desc": "동영상 플레이어의 기본 높이(픽셀, 최소 200). 음악 플레이어는 각자 고유한 높이를 사용합니다.",
 	"settings.showLink.name": "플레이어 아래에 링크 표시",
 	"settings.showLink.desc": "각 플레이어 아래에 곡 또는 동영상 페이지 링크를 표시합니다. 링크는 오프라인과 PDF 내보내기에서도 작동합니다.",
+	"settings.linkPreview.name": "링크 페이지 미리보기",
+	"settings.linkPreview.desc": "단어가 링크만 되는 서비스(Spotify, Amazon Music, YouTube Music, NetEase Cloud Music, 빌리빌리)에서 링크가 여는 페이지를 작게 실시간으로 미리 봅니다. 미리보기를 표시하면 단어가 해당 서비스로 전송됩니다. 데스크톱 전용.",
 	"settings.inline.name": "문장 안의 명령",
 	"settings.inline.desc": "단어를 괄호로 감싸면 문장 중간에서도 명령을 쓸 수 있습니다: “지금 @{apple}(Bohemian Rhapsody)를 들어 보세요.” 저장된 결과나 검색 페이지로 가는 링크가 됩니다(플레이어와 검색 없음). 전각 괄호 （…）도 사용할 수 있습니다.",
 	"settings.linkLang.name": "링크 텍스트 언어",
@@ -63,7 +65,7 @@ const ko: Strings = {
 	"settings.cache.desc": "{count}개의 결과가 저장되어 있습니다. 각 제목은 한 번만 검색하고 결과를 보관하므로 노트가 항상 같게 보입니다. 지우면 플레이어가 다시 검색합니다.",
 	"settings.cache.clear": "지우기",
 	"settings.privacy.name": "네트워크 사용",
-	"settings.privacy": "플레이어를 불러올 때마다 검색어가 선택한 서비스(Apple/iTunes, Deezer, niconico, Rutube)로 전송됩니다. 빌리빌리와 Spotify 단어는 링크에만 들어갑니다. API 키나 다른 서버는 사용하지 않습니다.",
+	"settings.privacy": "플레이어를 불러올 때마다 검색어가 선택한 서비스(Apple/iTunes, Deezer, niconico, Rutube)로 전송됩니다. Spotify, Amazon Music, YouTube Music, NetEase Cloud Music, 빌리빌리 단어는 검색하지 않고 링크에 넣습니다. 페이지 미리보기가 켜져 있으면 미리보기를 위해 그 페이지를 불러옵니다. API 키나 다른 서버는 사용하지 않습니다.",
 
 	"option.auto": "자동",
 	"option.autoCountry": "자동 — {country}",

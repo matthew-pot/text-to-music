@@ -3,18 +3,29 @@
  * links. Shared by reading mode, Live Preview and code blocks.
  */
 
-import { setIcon } from "obsidian";
+import { App, Component, MarkdownRenderer, setIcon } from "obsidian";
 import { Classified, classify, classifyUrl, asUrl } from "./classify";
 import { I18nKey, Lang, t } from "./i18n";
 import type { InlineDirective, MediaDirective } from "./parser";
 import type { Resolver } from "./resolver";
 import { isSearchable } from "./search";
-import { getService, Media, MediaKind, playerUrl, searchPageUrl, ServiceId, SERVICES } from "./services";
+import { PREVIEW_HEIGHT, previewsSupported, renderLinkCard } from "./preview";
+import {
+	getService,
+	Media,
+	MediaKind,
+	playerUrl,
+	searchPageUrl,
+	ServiceId,
+	SERVICES,
+	youtubeWatchUrl,
+} from "./services";
 import { MUSIC_HEIGHT, parseSize, playerSize, SizeSpec } from "./size";
 import type { TextToMusicSettings } from "./settings";
 import { extractStartTime } from "./startTime";
 
 export interface RenderHost {
+	app: App;
 	settings: TextToMusicSettings;
 	resolver: Resolver;
 	uiLang(): Lang;
@@ -63,6 +74,8 @@ function isVideo(service: ServiceId, kind: MediaKind): boolean {
 /** Fixed height of a music player of this kind. */
 function musicHeight(service: ServiceId, kind: MediaKind): number {
 	if (service === "apple") return kind === "song" ? MUSIC_HEIGHT.appleSong : MUSIC_HEIGHT.appleList;
+	if (service === "amazon") return MUSIC_HEIGHT.amazon;
+	if (service === "netease") return kind === "song" ? MUSIC_HEIGHT.neteaseSong : MUSIC_HEIGHT.neteaseList;
 	if (service === "spotify") {
 		return kind === "track" || kind === "episode" ? MUSIC_HEIGHT.spotifyTrack : MUSIC_HEIGHT.spotifyList;
 	}
@@ -72,7 +85,8 @@ function musicHeight(service: ServiceId, kind: MediaKind): number {
 /** Kind of player expected before anything is resolved. */
 function expectedKind(service: ServiceId): MediaKind {
 	if (service === "apple") return "song";
-	if (service === "deezer" || service === "spotify") return "track";
+	if (service === "deezer" || service === "spotify" || service === "amazon") return "track";
+	if (service === "netease") return "song";
 	return "video";
 }
 
@@ -126,7 +140,10 @@ export function estimatedPlayerHeight(d: MediaDirective, host: RenderHost): numb
 	if (d.query === "") return -1;
 	const p = plan(d, host);
 	if (p.c.type === "unsupportedUrl") return -1;
-	if (p.c.type === "words" && !isSearchable(p.c.service)) return -1;
+	if (p.c.type === "words" && !isSearchable(p.c.service)) {
+		// A link card: one line, plus the preview when it is shown.
+		return host.settings.linkPreview && previewsSupported() ? PREVIEW_HEIGHT + 60 : -1;
+	}
 	const { rest } = extractStartTime(d.optionsText);
 	return sizeFor(parseSize(rest), p.service, p.kind, host.settings).heightPx + 30;
 }
@@ -202,11 +219,30 @@ export function renderPlayer(parent: HTMLElement, d: MediaDirective, host: Rende
 		}
 	};
 
+	/** Obsidian's own YouTube embed, rendered into the box (see youtubeMedia). */
+	let youtubeEmbed: Component | null = null;
+	cleanups.push(() => youtubeEmbed?.unload());
+
 	const showMedia = (m: Media, start: number | null = startSec) => {
 		if (!alive) return;
 		const b = ensureBox(m.service, m.kind);
 		b.empty();
+		youtubeEmbed?.unload();
+		youtubeEmbed = null;
 		const title = m.title ?? m.id;
+		if (m.service === "youtube") {
+			// YouTube refuses a plain iframe inside Obsidian; Obsidian's own
+			// embed of a watch-page link works (and turns `t` into `start`).
+			const comp = new Component();
+			comp.load();
+			youtubeEmbed = comp;
+			b.addClass("ttmu-youtube");
+			void MarkdownRenderer.render(host.app, `![](${youtubeWatchUrl(m.id, start)})`, b, "", comp);
+			if (s.showLink) setLink(linkText(lang, m.service, title, m.artist), m.url);
+			else linkRow.empty();
+			writeNotes(m.service);
+			return;
+		}
 		b.createEl("iframe", {
 			cls: "ttmu-iframe",
 			attr: {
@@ -299,8 +335,19 @@ export function renderPlayer(parent: HTMLElement, d: MediaDirective, host: Rende
 		const service = c.service;
 		const searchUrl = searchPageUrl(service, c.query, host.appleCountry());
 		if (!isSearchable(service)) {
-			// Bilibili: words only become a link to the search page.
-			setLink(t(lang, "link.searchOn", { query: c.query, service: serviceName(lang, service) }), searchUrl);
+			// Words only become a link to the service's search page, shown as a
+			// card with a preview of that page.
+			linkRow.remove();
+			cleanups.push(
+				renderLinkCard(root, {
+					url: searchUrl,
+					label: t(lang, "link.searchOn", { query: c.query, service: serviceName(lang, service) }),
+					icon: getService(service).icon,
+					preview: s.linkPreview,
+					whenVisible,
+				}),
+			);
+			root.appendChild(notes);
 			writeNotes(service);
 		} else {
 			setLink(t(lang, "link.withService", { text: c.query, service: serviceName(lang, service) }), searchUrl);

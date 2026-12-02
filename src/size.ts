@@ -152,6 +152,11 @@ export const MUSIC_HEIGHT = {
 	// smaller layout below those, so 2 px are added for the box's border.
 	spotifyTrack: 154,
 	spotifyList: 354,
+	// Amazon Music's embed is one size (352) for tracks and albums.
+	amazon: 354,
+	// NetEase's outchain player: 66 (song) or 430 (list) plus its 20 px frame.
+	neteaseSong: 88,
+	neteaseList: 452,
 } as const;
 
 /** Explicit heights below this are raised for music players. */

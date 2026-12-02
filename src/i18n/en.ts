@@ -6,6 +6,9 @@ const en = {
 	"service.rutube": "Rutube",
 	"service.bilibili": "Bilibili",
 	"service.spotify": "Spotify",
+	"service.amazon": "Amazon Music",
+	"service.youtube": "YouTube Music",
+	"service.netease": "NetEase Cloud Music",
 
 	"link.withService": "{text} ({service})",
 	"link.titleArtist": "{title} — {artist}",
@@ -43,6 +46,8 @@ const en = {
 	"settings.videoHeight.desc": "Default height of video players in pixels (minimum 200). Music players have their own heights.",
 	"settings.showLink.name": "Show link under players",
 	"settings.showLink.desc": "Show a link to the song or video page under each player. The link also works offline and in PDF exports.",
+	"settings.linkPreview.name": "Page previews for links",
+	"settings.linkPreview.desc": "When words only become a link (Spotify, Amazon Music, YouTube Music, NetEase Cloud Music, Bilibili), show a small live preview of the page the link opens. Showing it sends the words to that service. Desktop only.",
 	"settings.inline.name": "Commands inside sentences",
 	"settings.inline.desc": "Put the words in brackets to use a command in the middle of a sentence: “Listen to @{apple}(Bohemian Rhapsody) now.” It becomes a link to a saved result or to the search page (no player, no search). Full-width brackets （…） also work.",
 	"settings.linkLang.name": "Link text language",
@@ -68,7 +73,7 @@ const en = {
 	"settings.cache.desc": "{count} results saved. Each title is searched once and the result is kept, so a note looks the same every time. After clearing, players search again.",
 	"settings.cache.clear": "Clear",
 	"settings.privacy.name": "Network use",
-	"settings.privacy": "Each time a player is resolved, your search words are sent to the selected service (Apple/iTunes, Deezer, niconico, Rutube). Bilibili and Spotify words are only put into a link. No API keys and no other servers are used.",
+	"settings.privacy": "Each time a player is resolved, your search words are sent to the selected service (Apple/iTunes, Deezer, niconico, Rutube). Words for Spotify, Amazon Music, YouTube Music, NetEase Cloud Music and Bilibili are not searched: they are put into a link, and that page is loaded for its preview when page previews are on. No API keys and no other servers are used.",
 
 	"option.auto": "Auto",
 	"option.autoCountry": "Auto — {country}",

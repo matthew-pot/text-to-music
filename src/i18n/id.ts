@@ -35,6 +35,8 @@ const id: Strings = {
 	"settings.videoHeight.desc": "Tinggi bawaan pemutar video dalam piksel (minimal 200). Pemutar musik memiliki tingginya sendiri.",
 	"settings.showLink.name": "Tampilkan tautan di bawah pemutar",
 	"settings.showLink.desc": "Menampilkan tautan ke halaman lagu atau video di bawah setiap pemutar. Tautan juga berfungsi saat luring dan dalam ekspor PDF.",
+	"settings.linkPreview.name": "Pratinjau halaman untuk tautan",
+	"settings.linkPreview.desc": "Jika kata hanya menjadi tautan (Spotify, Amazon Music, YouTube Music, NetEase Cloud Music, Bilibili), tampilkan pratinjau langsung kecil dari halaman tujuan. Menampilkannya mengirim kata ke layanan tersebut. Hanya desktop.",
 	"settings.inline.name": "Perintah di dalam kalimat",
 	"settings.inline.desc": "Tulis kata dalam tanda kurung untuk memakai perintah di tengah kalimat: “Dengarkan @{apple}(Bohemian Rhapsody) sekarang.” Hasilnya tautan ke hasil tersimpan atau ke halaman pencarian (tanpa pemutar, tanpa pencarian). Tanda kurung lebar penuh （…） juga bisa.",
 	"settings.linkLang.name": "Bahasa teks tautan",
@@ -60,7 +62,7 @@ const id: Strings = {
 	"settings.cache.desc": "{count} hasil tersimpan. Setiap judul dicari sekali dan hasilnya disimpan, sehingga catatan selalu tampil sama. Setelah dihapus, pemutar akan mencari lagi.",
 	"settings.cache.clear": "Hapus",
 	"settings.privacy.name": "Penggunaan jaringan",
-	"settings.privacy": "Setiap kali pemutar dimuat, kata pencarian Anda dikirim ke layanan yang dipilih (Apple/iTunes, Deezer, niconico, Rutube). Kata untuk Bilibili dan Spotify hanya dimasukkan ke tautan. Tidak ada kunci API atau server lain yang digunakan.",
+	"settings.privacy": "Setiap kali pemutar dimuat, kata pencarian Anda dikirim ke layanan yang dipilih (Apple/iTunes, Deezer, niconico, Rutube). Kata untuk Spotify, Amazon Music, YouTube Music, NetEase Cloud Music, dan Bilibili tidak dicari: kata dimasukkan ke tautan, dan halaman itu dimuat untuk pratinjau saat pratinjau halaman aktif. Tidak ada kunci API atau server lain yang digunakan.",
 
 	"option.auto": "Otomatis",
 	"option.autoCountry": "Otomatis — {country}",

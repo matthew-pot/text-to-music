@@ -35,6 +35,8 @@ const es: Strings = {
 	"settings.videoHeight.desc": "Altura predeterminada de los reproductores de vídeo en píxeles (mínimo 200). Los reproductores de música tienen alturas propias.",
 	"settings.showLink.name": "Mostrar enlace bajo los reproductores",
 	"settings.showLink.desc": "Muestra bajo cada reproductor un enlace a la página de la canción o el vídeo. El enlace también funciona sin conexión y en PDF exportados.",
+	"settings.linkPreview.name": "Vista previa de páginas en enlaces",
+	"settings.linkPreview.desc": "Cuando las palabras solo se convierten en un enlace (Spotify, Amazon Music, YouTube Music, NetEase Cloud Music, Bilibili), muestra una pequeña vista previa en vivo de la página enlazada. Al mostrarla, las palabras se envían a ese servicio. Solo en escritorio.",
 	"settings.inline.name": "Comandos dentro de frases",
 	"settings.inline.desc": "Pon las palabras entre paréntesis para usar un comando en mitad de una frase: «Escucha @{apple}(Bohemian Rhapsody) ahora». Se convierte en un enlace a un resultado guardado o a la página de búsqueda (sin reproductor ni búsqueda). También sirven los paréntesis de ancho completo （…）.",
 	"settings.linkLang.name": "Idioma del texto de los enlaces",
@@ -60,7 +62,7 @@ const es: Strings = {
 	"settings.cache.desc": "{count} resultados guardados. Cada título se busca una vez y se conserva el resultado, para que una nota se vea siempre igual. Tras vaciarla, los reproductores vuelven a buscar.",
 	"settings.cache.clear": "Vaciar",
 	"settings.privacy.name": "Uso de la red",
-	"settings.privacy": "Cada vez que se resuelve un reproductor, tus palabras de búsqueda se envían al servicio elegido (Apple/iTunes, Deezer, niconico, Rutube). Las palabras de Bilibili y Spotify solo se ponen en un enlace. No se usan claves de API ni otros servidores.",
+	"settings.privacy": "Cada vez que se resuelve un reproductor, tus palabras de búsqueda se envían al servicio elegido (Apple/iTunes, Deezer, niconico, Rutube). Las palabras de Spotify, Amazon Music, YouTube Music, NetEase Cloud Music y Bilibili no se buscan: se ponen en un enlace, y esa página se carga para su vista previa cuando la vista previa está activada. No se usan claves de API ni otros servidores.",
 
 	"option.auto": "Automático",
 	"option.autoCountry": "Automático — {country}",

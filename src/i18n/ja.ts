@@ -38,6 +38,8 @@ const ja: Strings = {
 	"settings.videoHeight.desc": "動画プレーヤーの既定の高さ（ピクセル、最小200）。音楽プレーヤーはそれぞれ専用の高さです。",
 	"settings.showLink.name": "プレーヤーの下にリンクを表示",
 	"settings.showLink.desc": "各プレーヤーの下に曲・動画のページへのリンクを表示します。オフライン時やPDF書き出しでも使えます。",
+	"settings.linkPreview.name": "リンクのページプレビュー",
+	"settings.linkPreview.desc": "言葉がリンクになるサービス（Spotify、Amazon Music、YouTube Music、NetEase Cloud Music、ビリビリ動画）で、リンク先のページを小さく表示します。表示するときに言葉がそのサービスに送られます。デスクトップ版のみ。",
 	"settings.inline.name": "文中のコマンド",
 	"settings.inline.desc": "言葉を括弧で囲むと文の途中でも使えます：「@{apple}(Bohemian Rhapsody)を聴きながら」。保存済みの結果か検索ページへのリンクになります（プレーヤーは出ず、検索もしません）。全角括弧（…）も使えます。",
 	"settings.linkLang.name": "リンク文の言語",
@@ -63,7 +65,7 @@ const ja: Strings = {
 	"settings.cache.desc": "{count}件の結果を保存しています。各曲名は一度だけ検索して結果を保存するため、ノートはいつも同じ表示になります。消去するとプレーヤーは検索し直します。",
 	"settings.cache.clear": "消去",
 	"settings.privacy.name": "ネットワークの利用",
-	"settings.privacy": "プレーヤーを表示するとき、検索語が選んだサービス（Apple/iTunes、Deezer、ニコニコ動画、Rutube）に送信されます。ビリビリ動画とSpotifyの言葉はリンクに入れるだけです。APIキーやほかのサーバーは使いません。",
+	"settings.privacy": "プレーヤーを表示するとき、検索語が選んだサービス（Apple/iTunes、Deezer、ニコニコ動画、Rutube）に送信されます。Spotify、Amazon Music、YouTube Music、NetEase Cloud Music、ビリビリ動画の言葉は検索せず、リンクに入れます。ページプレビューがオンのときは、そのページをプレビュー用に読み込みます。APIキーやほかのサーバーは使いません。",
 
 	"option.auto": "自動",
 	"option.autoCountry": "自動 — {country}",

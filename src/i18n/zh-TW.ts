@@ -3,6 +3,7 @@ import type { Strings } from "./en";
 const zhTW: Strings = {
 	"service.niconico": "niconico 動畫",
 	"service.bilibili": "嗶哩嗶哩",
+	"service.netease": "網易雲音樂",
 
 	"link.searchOn": "在{service}搜尋「{query}」",
 
@@ -38,6 +39,8 @@ const zhTW: Strings = {
 	"settings.videoHeight.desc": "影片播放器的預設高度（像素，最小 200）。音樂播放器有各自的高度。",
 	"settings.showLink.name": "在播放器下方顯示連結",
 	"settings.showLink.desc": "在每個播放器下方顯示指向歌曲或影片頁面的連結。離線時和匯出 PDF 時連結同樣可用。",
+	"settings.linkPreview.name": "連結的頁面預覽",
+	"settings.linkPreview.desc": "當文字只會變成連結時（Spotify、Amazon Music、YouTube Music、網易雲音樂、嗶哩嗶哩），以小窗即時預覽連結開啟的頁面。顯示預覽時會把文字傳送給該服務。僅限桌面版。",
 	"settings.inline.name": "句中命令",
 	"settings.inline.desc": "將文字放在括號中即可在句子中間使用命令：「現在聽 @{apple}(Bohemian Rhapsody) 吧。」它會變成指向已儲存結果或搜尋頁面的連結（不顯示播放器，也不搜尋）。全形括號（…）也可以使用。",
 	"settings.linkLang.name": "連結文字語言",
@@ -63,7 +66,7 @@ const zhTW: Strings = {
 	"settings.cache.desc": "已儲存 {count} 筆結果。每個標題只搜尋一次並保留結果，因此筆記每次顯示都相同。清除後播放器會重新搜尋。",
 	"settings.cache.clear": "清除",
 	"settings.privacy.name": "網路使用",
-	"settings.privacy": "每次載入播放器時，搜尋字詞會傳送給所選服務（Apple/iTunes、Deezer、niconico、Rutube）。嗶哩嗶哩和 Spotify 的文字只會放入連結。不使用 API 金鑰，也不使用其他伺服器。",
+	"settings.privacy": "每次載入播放器時，搜尋字詞會傳送給所選服務（Apple/iTunes、Deezer、niconico、Rutube）。Spotify、Amazon Music、YouTube Music、網易雲音樂和嗶哩嗶哩的文字不會被搜尋，而是放入連結；開啟頁面預覽時，會為預覽載入該頁面。不使用 API 金鑰，也不使用其他伺服器。",
 
 	"option.auto": "自動",
 	"option.autoCountry": "自動 — {country}",

@@ -35,6 +35,8 @@ const tr: Strings = {
 	"settings.videoHeight.desc": "Video oynatıcıların piksel cinsinden varsayılan yüksekliği (en az 200). Müzik oynatıcıların kendi yükseklikleri vardır.",
 	"settings.showLink.name": "Oynatıcıların altında bağlantı göster",
 	"settings.showLink.desc": "Her oynatıcının altında şarkı veya video sayfasına bir bağlantı gösterir. Bağlantı çevrimdışıyken ve PDF dışa aktarımlarında da çalışır.",
+	"settings.linkPreview.name": "Bağlantılar için sayfa önizlemesi",
+	"settings.linkPreview.desc": "Kelimeler yalnızca bir bağlantıya dönüştüğünde (Spotify, Amazon Music, YouTube Music, NetEase Cloud Music, Bilibili), bağlantının açtığı sayfanın küçük canlı önizlemesini gösterir. Gösterildiğinde kelimeler o hizmete gönderilir. Yalnızca masaüstü.",
 	"settings.inline.name": "Cümle içindeki komutlar",
 	"settings.inline.desc": "Bir komutu cümle ortasında kullanmak için kelimeleri parantez içine alın: “Şimdi @{apple}(Bohemian Rhapsody) dinleyin.” Kayıtlı bir sonuca veya arama sayfasına giden bir bağlantıya dönüşür (oynatıcı ve arama yok). Tam genişlikli parantezler （…） de çalışır.",
 	"settings.linkLang.name": "Bağlantı metni dili",
@@ -60,7 +62,7 @@ const tr: Strings = {
 	"settings.cache.desc": "{count} sonuç kayıtlı. Her başlık bir kez aranır ve sonuç saklanır, böylece not her zaman aynı görünür. Temizledikten sonra oynatıcılar yeniden arar.",
 	"settings.cache.clear": "Temizle",
 	"settings.privacy.name": "Ağ kullanımı",
-	"settings.privacy": "Bir oynatıcı her yüklendiğinde arama kelimeleriniz seçilen hizmete (Apple/iTunes, Deezer, niconico, Rutube) gönderilir. Bilibili ve Spotify kelimeleri yalnızca bir bağlantıya yerleştirilir. API anahtarı veya başka sunucu kullanılmaz.",
+	"settings.privacy": "Bir oynatıcı her yüklendiğinde arama kelimeleriniz seçilen hizmete (Apple/iTunes, Deezer, niconico, Rutube) gönderilir. Spotify, Amazon Music, YouTube Music, NetEase Cloud Music ve Bilibili kelimeleri aranmaz: bir bağlantıya yerleştirilir ve sayfa önizlemesi açıksa o sayfa önizleme için yüklenir. API anahtarı veya başka sunucu kullanılmaz.",
 
 	"option.auto": "Otomatik",
 	"option.autoCountry": "Otomatik — {country}",

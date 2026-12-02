@@ -4,18 +4,21 @@
  */
 
 import {
+	amazonMedia,
 	appleSongOnlyMedia,
 	bilibiliMedia,
 	deezerMedia,
 	getService,
 	Media,
 	MediaKind,
+	neteaseMedia,
 	niconicoMedia,
 	rutubeMedia,
 	ServiceId,
 	SPOTIFY_KINDS,
 	SpotifyKind,
 	spotifyMedia,
+	youtubeMedia,
 } from "./services";
 import { parseDuration } from "./startTime";
 
@@ -33,7 +36,7 @@ export type Classified =
 
 /** Hosts that may be written without `https://`. */
 const BARE_HOST_RE =
-	/^(?:[a-z0-9-]+\.)*(?:apple\.com|deezer\.com|deezer\.page\.link|nicovideo\.jp|nico\.ms|rutube\.ru|bilibili\.com|b23\.tv|spotify\.com|spotify\.link)(?:[/?#]|$)/i;
+	/^(?:[a-z0-9-]+\.)*(?:apple\.com|deezer\.com|deezer\.page\.link|nicovideo\.jp|nico\.ms|rutube\.ru|bilibili\.com|b23\.tv|spotify\.com|spotify\.link|amazon\.(?:com|co\.jp|co\.uk|de|fr|it|es|ca|com\.au|in|com\.br|com\.mx)|youtube\.com|youtu\.be|youtube-nocookie\.com|163\.com|163cn\.tv)(?:[/?#]|$)/i;
 
 /** Returns the URL if the query is one (first word only), else null. */
 export function asUrl(query: string): URL | null {
@@ -179,6 +182,79 @@ function classifySpotify(u: URL): Classified {
 	return { type: "media", media: spotifyMedia(kind, id), startSec: null };
 }
 
+/** Amazon Music sites (music.amazon.com, music.amazon.co.jp, …). */
+const AMAZON_MUSIC_HOST = /^music\.amazon\.(?:com|co\.jp|co\.uk|de|fr|it|es|ca|com\.au|in|com\.br|com\.mx)$/;
+const ASIN = /^B[0-9A-Z]{9}$/;
+
+/** music.amazon.*: /tracks/<ASIN>, /albums/<ASIN>[?trackAsin=<ASIN>], /embed/<ASIN>. */
+function classifyAmazon(u: URL): Classified {
+	const parts = u.pathname.split("/").filter(Boolean);
+	const [type, asin] = parts;
+	const track = u.searchParams.get("trackAsin");
+	if (type === "albums" && asin && ASIN.test(asin) && track && ASIN.test(track)) {
+		return { type: "media", media: amazonMedia("track", track), startSec: null };
+	}
+	if ((type === "tracks" || type === "embed") && asin && ASIN.test(asin)) {
+		return { type: "media", media: amazonMedia("track", asin), startSec: null };
+	}
+	if (type === "albums" && asin && ASIN.test(asin)) {
+		return { type: "media", media: amazonMedia("album", asin), startSec: null };
+	}
+	return { type: "unsupportedUrl", url: u.toString() };
+}
+
+const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+
+/**
+ * YouTube and YouTube Music: watch?v=, youtu.be/, /shorts/, /embed/, /live/.
+ * The start time comes from `t` or `start`.
+ */
+function classifyYoutube(u: URL): Classified {
+	const h = host(u);
+	let id: string | null = null;
+	if (h === "youtu.be") id = u.pathname.split("/").filter(Boolean)[0] ?? null;
+	else {
+		const parts = u.pathname.split("/").filter(Boolean);
+		if (parts[0] === "watch") id = u.searchParams.get("v");
+		else if (["shorts", "embed", "live", "v"].includes(parts[0] ?? "")) id = parts[1] ?? null;
+	}
+	if (!id || !YOUTUBE_ID.test(id)) return { type: "unsupportedUrl", url: u.toString() };
+	return { type: "media", media: youtubeMedia(id), startSec: startFrom(u, "t", "start") };
+}
+
+/**
+ * NetEase Cloud Music: song, album and playlist pages, written with or without
+ * the `#` route (music.163.com/#/song?id=…), the mobile site and the outchain
+ * player. 163cn.tv short links are followed.
+ */
+function classifyNetease(u: URL): Classified {
+	if (host(u) === "163cn.tv") return { type: "shortUrl", service: "netease", url: u.toString() };
+	// The page may be in the hash: #/song?id=1
+	const route = u.hash.startsWith("#/") ? new URL(u.hash.slice(1), "https://music.163.com") : u;
+	const path = route.pathname.replace(/^\/m\//, "/").replace(/\/$/, "");
+	const id = route.searchParams.get("id") ?? "";
+	if (!/^\d+$/.test(id)) {
+		if (path === "/outchain/player") {
+			const type = route.searchParams.get("type");
+			const oid = route.searchParams.get("id") ?? "";
+			if (/^\d+$/.test(oid)) {
+				const kind = type === "1" ? "album" : type === "0" ? "playlist" : "song";
+				return { type: "media", media: neteaseMedia(kind, oid), startSec: null };
+			}
+		}
+		return { type: "unsupportedUrl", url: u.toString() };
+	}
+	if (path === "/song") return { type: "media", media: neteaseMedia("song", id), startSec: null };
+	if (path === "/album") return { type: "media", media: neteaseMedia("album", id), startSec: null };
+	if (path === "/playlist") return { type: "media", media: neteaseMedia("playlist", id), startSec: null };
+	if (path === "/outchain/player") {
+		const type = route.searchParams.get("type");
+		const kind = type === "1" ? "album" : type === "0" ? "playlist" : "song";
+		return { type: "media", media: neteaseMedia(kind, id), startSec: null };
+	}
+	return { type: "unsupportedUrl", url: u.toString() };
+}
+
 /** `spotify:track:<id>`, as the desktop app's "Copy Spotify URI" gives it. */
 const SPOTIFY_URI = /^spotify:([a-z]+):(\S+)$/i;
 
@@ -191,6 +267,9 @@ export function serviceOfUrl(u: URL): ServiceId | null {
 	if (h === "rutube.ru") return "rutube";
 	if (/^(?:m\.|player\.)?bilibili\.com$/.test(h) || h === "b23.tv") return "bilibili";
 	if (h === "open.spotify.com" || h === "spotify.link") return "spotify";
+	if (AMAZON_MUSIC_HOST.test(h)) return "amazon";
+	if (/^(?:m\.|music\.)?youtube\.com$/.test(h) || h === "youtu.be" || h === "youtube-nocookie.com") return "youtube";
+	if (/^(?:y\.)?music\.163\.com$/.test(h) || h === "163cn.tv") return "netease";
 	return null;
 }
 
@@ -209,6 +288,12 @@ export function classifyUrl(u: URL, appleCountry: string): Classified {
 			return classifyBilibili(u);
 		case "spotify":
 			return classifySpotify(u);
+		case "amazon":
+			return classifyAmazon(u);
+		case "youtube":
+			return classifyYoutube(u);
+		case "netease":
+			return classifyNetease(u);
 		default:
 			return { type: "unsupportedUrl", url: u.toString() };
 	}
@@ -246,6 +331,12 @@ export function classify(service: ServiceId, query: string, appleCountry: string
 				return { type: "media", media: bilibiliMedia(q), startSec: null };
 			case "spotify":
 				return { type: "media", media: spotifyMedia("track", q), startSec: null };
+			case "amazon":
+				return { type: "media", media: amazonMedia("track", q), startSec: null };
+			case "netease":
+				return { type: "media", media: neteaseMedia("song", q), startSec: null };
+			case "youtube":
+				break;
 		}
 	}
 	return { type: "words", service, query: q };

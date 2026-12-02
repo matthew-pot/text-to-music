@@ -35,6 +35,8 @@ const de: Strings = {
 	"settings.videoHeight.desc": "Standardhöhe von Videoplayern in Pixeln (mindestens 200). Musikplayer haben eigene Höhen.",
 	"settings.showLink.name": "Link unter dem Player anzeigen",
 	"settings.showLink.desc": "Zeigt unter jedem Player einen Link zur Song- oder Videoseite. Der Link funktioniert auch offline und in PDF-Exporten.",
+	"settings.linkPreview.name": "Seitenvorschau für Links",
+	"settings.linkPreview.desc": "Wenn Wörter nur zu einem Link werden (Spotify, Amazon Music, YouTube Music, NetEase Cloud Music, Bilibili), wird eine kleine Live-Vorschau der verlinkten Seite angezeigt. Dabei werden die Wörter an den Dienst gesendet. Nur auf dem Desktop.",
 	"settings.inline.name": "Befehle im Satz",
 	"settings.inline.desc": "Setze die Wörter in Klammern, um einen Befehl mitten im Satz zu verwenden: „Hör jetzt @{apple}(Bohemian Rhapsody).“ Daraus wird ein Link zu einem gespeicherten Ergebnis oder zur Suchseite (kein Player, keine Suche). Auch vollbreite Klammern （…） funktionieren.",
 	"settings.linkLang.name": "Sprache des Linktexts",
@@ -60,7 +62,7 @@ const de: Strings = {
 	"settings.cache.desc": "{count} Ergebnisse gespeichert. Jeder Titel wird einmal gesucht und das Ergebnis behalten, damit eine Notiz immer gleich aussieht. Nach dem Leeren suchen die Player erneut.",
 	"settings.cache.clear": "Leeren",
 	"settings.privacy.name": "Netzwerknutzung",
-	"settings.privacy": "Beim Laden eines Players werden deine Suchwörter an den gewählten Dienst gesendet (Apple/iTunes, Deezer, niconico, Rutube). Wörter für Bilibili und Spotify werden nur in einen Link eingesetzt. Es werden keine API-Schlüssel und keine anderen Server verwendet.",
+	"settings.privacy": "Beim Laden eines Players werden deine Suchwörter an den gewählten Dienst gesendet (Apple/iTunes, Deezer, niconico, Rutube). Wörter für Spotify, Amazon Music, YouTube Music, NetEase Cloud Music und Bilibili werden nicht gesucht, sondern in einen Link eingesetzt; bei eingeschalteter Seitenvorschau wird diese Seite für die Vorschau geladen. Es werden keine API-Schlüssel und keine anderen Server verwendet.",
 
 	"option.auto": "Automatisch",
 	"option.autoCountry": "Automatisch — {country}",

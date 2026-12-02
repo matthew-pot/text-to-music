@@ -20,7 +20,7 @@ void test("line form: trigger, query and options", () => {
 void test("triggers are case-insensitive; unknown ones are text", () => {
 	assert.equal(parseLine("@MUSIC Lemon")?.service, "apple");
 	assert.equal(parseLine("@Deezer Lemon")?.service, "deezer");
-	assert.equal(parseLine("@youtube Lemon"), null);
+	assert.equal(parseLine("@qqmusic Lemon"), null);
 });
 
 void test("column 0 only", () => {

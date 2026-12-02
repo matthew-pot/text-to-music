@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0
+
+- **Amazon Music (`@amusic`).** Words become a link to Amazon Music's search page. ASINs and Amazon Music track or album links show Amazon's embedded player (previews play without signing in).
+- **YouTube Music (`@youtube`, `@ytmusic`, `@ymusic`).** Words become a link to YouTube Music's search page. YouTube and YouTube Music links (`watch`, `youtu.be`, `shorts`, `music.youtube.com`) play through Obsidian's own YouTube embed, since YouTube refuses a plain embedded player inside Obsidian. Start times work (`?t=`, `| from 1:30`).
+- **NetEase Cloud Music (`@nemusic`).** Words become a link to NetEase's search page. Song IDs and song, album or playlist links show NetEase's embedded player. Outside mainland China many songs cannot be played; the link under the player still opens the page.
+- **Link cards with a page preview.** When words only become a link (the services above, Spotify and Bilibili), the link is a card with a small, live, non-interactive preview of the page it opens (desktop only). A click opens the page in the default browser. Previews load when scrolled into view, are muted and keep nothing; turn them off with *Page previews for links*. Showing a preview sends the words to the service.
+
 ## 0.6.3
 
 - **Buttons inside a player open in the default browser** (*Sign In*, *View in Apple Music* and so on). With Obsidian's web viewer set to open external links, these pages opened in a web viewer window, where signing in does not work. The plugin now closes such a window at once and opens the page in the default browser. Only a new web viewer tab that shows a page of one of the services, opened while a player has the focus, is moved; tabs you open yourself are left alone.

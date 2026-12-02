@@ -98,7 +98,7 @@ class MediaWidget extends WidgetType {
 		// Clicking outside the player, link or buttons moves the cursor onto the line to edit it.
 		dom.addEventListener("mousedown", (ev) => {
 			const target = ev.target as Element | null;
-			if (target?.closest?.("a, iframe, button")) return;
+			if (target?.closest?.("a, iframe, button, .ttmu-card")) return;
 			ev.preventDefault();
 			const pos = view.posAtDOM(dom);
 			view.dispatch({ selection: { anchor: pos } });

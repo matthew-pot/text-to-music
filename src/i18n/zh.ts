@@ -3,6 +3,7 @@ import type { Strings } from "./en";
 const zh: Strings = {
 	"service.niconico": "niconico 动画",
 	"service.bilibili": "哔哩哔哩",
+	"service.netease": "网易云音乐",
 
 	"link.searchOn": "在{service}搜索“{query}”",
 
@@ -38,6 +39,8 @@ const zh: Strings = {
 	"settings.videoHeight.desc": "视频播放器的默认高度（像素，最小 200）。音乐播放器有各自的高度。",
 	"settings.showLink.name": "在播放器下方显示链接",
 	"settings.showLink.desc": "在每个播放器下方显示指向歌曲或视频页面的链接。离线时和导出 PDF 时链接同样可用。",
+	"settings.linkPreview.name": "链接的页面预览",
+	"settings.linkPreview.desc": "当文字只会变成链接时（Spotify、Amazon Music、YouTube Music、网易云音乐、哔哩哔哩），以小窗实时预览链接打开的页面。显示预览时会把文字发送给该服务。仅限桌面端。",
 	"settings.inline.name": "句中命令",
 	"settings.inline.desc": "将文字放在括号中即可在句子中间使用命令：“现在听 @{apple}(Bohemian Rhapsody) 吧。”它会变成指向已保存结果或搜索页面的链接（不显示播放器，也不搜索）。全角括号（…）也可以使用。",
 	"settings.linkLang.name": "链接文字语言",
@@ -63,7 +66,7 @@ const zh: Strings = {
 	"settings.cache.desc": "已保存 {count} 条结果。每个标题只搜索一次并保留结果，因此笔记每次显示都相同。清除后播放器会重新搜索。",
 	"settings.cache.clear": "清除",
 	"settings.privacy.name": "网络使用",
-	"settings.privacy": "每次加载播放器时，搜索词会发送给所选服务（Apple/iTunes、Deezer、niconico、Rutube）。哔哩哔哩和 Spotify 的文字只会放入链接。不使用 API 密钥，也不使用其他服务器。",
+	"settings.privacy": "每次加载播放器时，搜索词会发送给所选服务（Apple/iTunes、Deezer、niconico、Rutube）。Spotify、Amazon Music、YouTube Music、网易云音乐和哔哩哔哩的文字不会被搜索，而是放入链接；开启页面预览时，会为预览加载该页面。不使用 API 密钥，也不使用其他服务器。",
 
 	"option.auto": "自动",
 	"option.autoCountry": "自动 — {country}",

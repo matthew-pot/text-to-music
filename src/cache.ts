@@ -14,6 +14,9 @@ const EMBED_ORIGINS = [
 	"https://rutube.ru/play/embed/",
 	"https://player.bilibili.com/",
 	"https://open.spotify.com/embed/",
+	"https://music.amazon.com/embed/",
+	"https://www.youtube.com/embed/",
+	"https://music.163.com/outchain/",
 ];
 
 /** A candidate as this plugin writes it. data.json may be hand-edited, synced or damaged. */

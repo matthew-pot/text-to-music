@@ -42,3 +42,13 @@ void test("@spotify is a built-in trigger", () => {
 	configureTriggers({});
 	assert.equal(parseLine("@spotify Queen Bohemian Rhapsody")?.service, "spotify");
 });
+
+void test("built-in triggers of the newer services", () => {
+	const t = buildTriggerTable({});
+	assert.equal(t.get("amusic"), "amazon");
+	assert.equal(t.get("youtube"), "youtube");
+	assert.equal(t.get("ytmusic"), "youtube");
+	assert.equal(t.get("ymusic"), "youtube");
+	assert.equal(t.get("nemusic"), "netease");
+	assert.equal(t.get("tmusic"), undefined, "QQ Music is not supported");
+});

@@ -12,6 +12,23 @@ const SERVICE_DOMAINS = [
 	"rutube.ru",
 	"bilibili.com",
 	"b23.tv",
+	"amazon.com", // music.amazon.com and the other Amazon Music sites below
+	"amazon.co.jp",
+	"amazon.co.uk",
+	"amazon.de",
+	"amazon.fr",
+	"amazon.it",
+	"amazon.es",
+	"amazon.ca",
+	"amazon.com.au",
+	"amazon.in",
+	"amazon.com.br",
+	"amazon.com.mx",
+	"youtube.com",
+	"youtu.be",
+	"google.com", // YouTube's sign-in (accounts.google.com)
+	"163.com",
+	"163cn.tv",
 ];
 
 export function isServicePage(url: string): boolean {

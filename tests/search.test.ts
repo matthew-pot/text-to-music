@@ -114,3 +114,9 @@ void test("Spotify words go to the web player's search page, never to an API", (
 	assert.equal(searchPageUrl("spotify", "Queen Bohemian Rhapsody", "us"), "https://open.spotify.com/search/Queen%20Bohemian%20Rhapsody");
 	assert.equal(searchPageUrl("spotify", "米津玄師 Lemon", "jp"), "https://open.spotify.com/search/%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%20Lemon");
 });
+
+void test("search pages of the link-only services", () => {
+	assert.equal(searchPageUrl("amazon", "Queen Bohemian Rhapsody", "jp"), "https://music.amazon.com/search/Queen%20Bohemian%20Rhapsody");
+	assert.equal(searchPageUrl("youtube", "Queen Bohemian Rhapsody", "jp"), "https://music.youtube.com/search?q=Queen%20Bohemian%20Rhapsody");
+	assert.equal(searchPageUrl("netease", "周杰伦", "jp"), "https://music.163.com/#/search/m/?s=%E5%91%A8%E6%9D%B0%E4%BC%A6");
+});

@@ -151,6 +151,11 @@ export class TextToMusicSettingTab extends PluginSettingTab {
 						control: { type: "toggle", key: "showLink" },
 					},
 					{
+						name: tr("settings.linkPreview.name"),
+						desc: tr("settings.linkPreview.desc"),
+						control: { type: "toggle", key: "linkPreview" },
+					},
+					{
 						name: tr("settings.inline.name"),
 						desc: tr("settings.inline.desc"),
 						control: { type: "toggle", key: "inlineEnabled" },

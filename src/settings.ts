@@ -8,6 +8,8 @@ export interface TextToMusicSettings {
 	/** Default height of video players (px, min 200). */
 	videoHeight: number;
 	showLink: boolean;
+	/** Link cards show a live preview of the page they open (desktop only). */
+	linkPreview: boolean;
 	/** `@cmd(words)` inside sentences (link only). */
 	inlineEnabled: boolean;
 	linkLang: "auto" | Lang;
@@ -22,6 +24,7 @@ export interface TextToMusicSettings {
 export const DEFAULT_SETTINGS: TextToMusicSettings = {
 	videoHeight: 360,
 	showLink: true,
+	linkPreview: true,
 	inlineEnabled: true,
 	linkLang: "auto",
 	appleCountry: "",

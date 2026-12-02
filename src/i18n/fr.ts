@@ -35,6 +35,8 @@ const fr: Strings = {
 	"settings.videoHeight.desc": "Hauteur par défaut des lecteurs vidéo en pixels (minimum 200). Les lecteurs de musique ont leurs propres hauteurs.",
 	"settings.showLink.name": "Afficher un lien sous les lecteurs",
 	"settings.showLink.desc": "Affiche sous chaque lecteur un lien vers la page du morceau ou de la vidéo. Le lien fonctionne aussi hors ligne et dans les exports PDF.",
+	"settings.linkPreview.name": "Aperçu des pages des liens",
+	"settings.linkPreview.desc": "Quand les mots deviennent seulement un lien (Spotify, Amazon Music, YouTube Music, NetEase Cloud Music, Bilibili), affiche un petit aperçu en direct de la page ouverte par le lien. L’afficher envoie les mots à ce service. Ordinateur uniquement.",
 	"settings.inline.name": "Commandes dans les phrases",
 	"settings.inline.desc": "Mettez les mots entre parenthèses pour utiliser une commande au milieu d’une phrase : « Écoutez @{apple}(Bohemian Rhapsody) maintenant. » Elle devient un lien vers un résultat enregistré ou vers la page de recherche (pas de lecteur, pas de recherche). Les parenthèses pleine chasse （…） fonctionnent aussi.",
 	"settings.linkLang.name": "Langue du texte des liens",
@@ -60,7 +62,7 @@ const fr: Strings = {
 	"settings.cache.desc": "{count} résultats enregistrés. Chaque titre est recherché une seule fois et le résultat est conservé, pour qu’une note s’affiche toujours de la même façon. Après le vidage, les lecteurs recherchent à nouveau.",
 	"settings.cache.clear": "Vider",
 	"settings.privacy.name": "Utilisation du réseau",
-	"settings.privacy": "Chaque fois qu’un lecteur est résolu, vos mots de recherche sont envoyés au service choisi (Apple/iTunes, Deezer, niconico, Rutube). Les mots pour Bilibili et Spotify sont seulement placés dans un lien. Aucune clé d’API ni aucun autre serveur n’est utilisé.",
+	"settings.privacy": "Chaque fois qu’un lecteur est résolu, vos mots de recherche sont envoyés au service choisi (Apple/iTunes, Deezer, niconico, Rutube). Les mots pour Spotify, Amazon Music, YouTube Music, NetEase Cloud Music et Bilibili ne sont pas recherchés : ils sont placés dans un lien, et cette page est chargée pour son aperçu quand l’aperçu est activé. Aucune clé d’API ni aucun autre serveur n’est utilisé.",
 
 	"option.auto": "Automatique",
 	"option.autoCountry": "Automatique — {country}",

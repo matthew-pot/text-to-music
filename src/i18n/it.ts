@@ -35,6 +35,8 @@ const it: Strings = {
 	"settings.videoHeight.desc": "Altezza predefinita dei lettori video in pixel (minimo 200). I lettori musicali hanno altezze proprie.",
 	"settings.showLink.name": "Mostra un link sotto i lettori",
 	"settings.showLink.desc": "Mostra sotto ogni lettore un link alla pagina del brano o del video. Il link funziona anche offline e nelle esportazioni PDF.",
+	"settings.linkPreview.name": "Anteprima delle pagine dei link",
+	"settings.linkPreview.desc": "Quando le parole diventano solo un link (Spotify, Amazon Music, YouTube Music, NetEase Cloud Music, Bilibili), mostra una piccola anteprima dal vivo della pagina aperta dal link. Mostrarla invia le parole a quel servizio. Solo desktop.",
 	"settings.inline.name": "Comandi nelle frasi",
 	"settings.inline.desc": "Metti le parole tra parentesi per usare un comando a metà frase: «Ascolta @{apple}(Bohemian Rhapsody) ora.» Diventa un link a un risultato salvato o alla pagina di ricerca (nessun lettore, nessuna ricerca). Funzionano anche le parentesi a larghezza piena （…）.",
 	"settings.linkLang.name": "Lingua del testo dei link",
@@ -60,7 +62,7 @@ const it: Strings = {
 	"settings.cache.desc": "{count} risultati salvati. Ogni titolo viene cercato una sola volta e il risultato viene conservato, così una nota appare sempre uguale. Dopo lo svuotamento i lettori cercano di nuovo.",
 	"settings.cache.clear": "Svuota",
 	"settings.privacy.name": "Uso della rete",
-	"settings.privacy": "Ogni volta che un lettore viene risolto, le parole di ricerca vengono inviate al servizio scelto (Apple/iTunes, Deezer, niconico, Rutube). Le parole per Bilibili e Spotify vengono solo inserite in un link. Non si usano chiavi API né altri server.",
+	"settings.privacy": "Ogni volta che un lettore viene risolto, le parole di ricerca vengono inviate al servizio scelto (Apple/iTunes, Deezer, niconico, Rutube). Le parole per Spotify, Amazon Music, YouTube Music, NetEase Cloud Music e Bilibili non vengono cercate: vengono inserite in un link, e quella pagina viene caricata per l’anteprima quando l’anteprima è attiva. Non si usano chiavi API né altri server.",
 
 	"option.auto": "Automatico",
 	"option.autoCountry": "Automatico — {country}",

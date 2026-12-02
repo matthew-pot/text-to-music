@@ -10,6 +10,7 @@ import {
 	niconicoMedia,
 	rutubeMedia,
 	ServiceId,
+	SERVICES,
 } from "./services";
 
 export const MAX_CANDIDATES = 10;
@@ -20,10 +21,10 @@ export interface SearchOptions {
 }
 
 /** Services whose words are searched (Bilibili words only become a link). */
-export type SearchableService = Exclude<ServiceId, "bilibili" | "spotify">;
+export type SearchableService = "apple" | "deezer" | "niconico" | "rutube";
 
 export function isSearchable(service: ServiceId): service is SearchableService {
-	return service !== "bilibili" && service !== "spotify";
+	return SERVICES[service].searchable;
 }
 
 export function searchRequestUrl(service: SearchableService, query: string, o: SearchOptions): string {

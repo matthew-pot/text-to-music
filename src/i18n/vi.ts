@@ -35,6 +35,8 @@ const vi: Strings = {
 	"settings.videoHeight.desc": "Chiều cao mặc định của trình phát video, tính bằng pixel (tối thiểu 200). Trình phát nhạc có chiều cao riêng.",
 	"settings.showLink.name": "Hiện liên kết dưới trình phát",
 	"settings.showLink.desc": "Hiện liên kết đến trang bài hát hoặc video dưới mỗi trình phát. Liên kết vẫn dùng được khi ngoại tuyến và trong bản xuất PDF.",
+	"settings.linkPreview.name": "Xem trước trang của liên kết",
+	"settings.linkPreview.desc": "Khi từ khóa chỉ trở thành liên kết (Spotify, Amazon Music, YouTube Music, NetEase Cloud Music, Bilibili), hiển thị bản xem trước trực tiếp nhỏ của trang mà liên kết mở. Khi hiển thị, từ khóa được gửi đến dịch vụ đó. Chỉ trên máy tính.",
 	"settings.inline.name": "Lệnh trong câu",
 	"settings.inline.desc": "Đặt từ khóa trong ngoặc để dùng lệnh giữa câu: “Hãy nghe @{apple}(Bohemian Rhapsody) ngay.” Lệnh sẽ thành liên kết đến kết quả đã lưu hoặc trang tìm kiếm (không có trình phát, không tìm kiếm). Ngoặc toàn chiều rộng （…） cũng dùng được.",
 	"settings.linkLang.name": "Ngôn ngữ văn bản liên kết",
@@ -60,7 +62,7 @@ const vi: Strings = {
 	"settings.cache.desc": "Đã lưu {count} kết quả. Mỗi tên bài chỉ được tìm một lần và kết quả được giữ lại, nên ghi chú luôn hiển thị như nhau. Sau khi xóa, các trình phát sẽ tìm lại.",
 	"settings.cache.clear": "Xóa",
 	"settings.privacy.name": "Sử dụng mạng",
-	"settings.privacy": "Mỗi khi tải một trình phát, từ khóa tìm kiếm của bạn được gửi đến dịch vụ đã chọn (Apple/iTunes, Deezer, niconico, Rutube). Từ khóa cho Bilibili và Spotify chỉ được đặt vào liên kết. Không dùng khóa API hay máy chủ nào khác.",
+	"settings.privacy": "Mỗi khi tải một trình phát, từ khóa tìm kiếm của bạn được gửi đến dịch vụ đã chọn (Apple/iTunes, Deezer, niconico, Rutube). Từ khóa cho Spotify, Amazon Music, YouTube Music, NetEase Cloud Music và Bilibili không được tìm: chúng được đặt vào liên kết, và trang đó được tải để xem trước khi bật xem trước trang. Không dùng khóa API hay máy chủ nào khác.",
 
 	"option.auto": "Tự động",
 	"option.autoCountry": "Tự động — {country}",

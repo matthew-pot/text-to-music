@@ -96,3 +96,66 @@
 	color: var(--text-muted);
 	font-size: var(--font-ui-smaller);
 }
+/* YouTube: Obsidian's own embed, rendered into the player box */
+.ttmu-player.ttmu-youtube > p {
+	margin: 0;
+	height: 100%;
+}
+.ttmu-player.ttmu-youtube iframe {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+/* Link card: words that only become a link, with a preview of the page */
+.ttmu-card {
+	max-width: 100%;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m, 8px);
+	overflow: hidden;
+	background: var(--background-primary);
+	cursor: pointer;
+}
+.ttmu-card:hover {
+	border-color: var(--interactive-accent);
+}
+.ttmu-card:focus-visible {
+	outline: 2px solid var(--interactive-accent);
+}
+.ttmu-card-head {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.5em 0.75em;
+	font-size: var(--font-ui-small);
+}
+.ttmu-card-icon {
+	display: inline-flex;
+	color: var(--text-muted);
+}
+.ttmu-card-host {
+	margin-left: auto;
+	color: var(--text-faint);
+	font-size: var(--font-ui-smaller);
+	white-space: nowrap;
+}
+.ttmu-card-preview {
+	position: relative;
+	height: var(--ttmu-preview-height, 220px);
+	overflow: hidden;
+	border-top: 1px solid var(--background-modifier-border);
+	background: var(--background-secondary);
+}
+/* The page is drawn at twice the size and scaled down; it cannot be used, only seen. */
+.ttmu-card-frame {
+	width: calc(100% / var(--ttmu-preview-scale, 0.5));
+	height: var(--ttmu-preview-inner-height, 440px);
+	transform: scale(var(--ttmu-preview-scale, 0.5));
+	transform-origin: 0 0;
+	pointer-events: none;
+}
+.ttmu-card-webview {
+	display: inline-flex;
+	width: 100%;
+	height: 100%;
+}

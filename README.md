@@ -11,6 +11,7 @@ An [Obsidian](https://obsidian.md) plugin that takes a song or video title writt
 @rutube Маша и Медведь
 @bilibili BV1GJ411x7h7
 @spotify Queen Bohemian Rhapsody
+@youtube https://music.youtube.com/watch?v=dQw4w9WgXcQ
 ```
 
 The plugin searches the service's public search, takes the top hit, **saves (pins) that result**, and embeds the player. The note looks the same tomorrow as it does today: a pinned result is never searched again on its own.
@@ -33,6 +34,9 @@ Download `main.js`, `manifest.json` and `styles.css` from [Releases](https://git
 | `@rutube` | Rutube | Searched; top video (no live streams, hidden or adult videos) | 32-character ID or `rutube.ru` URL |
 | `@bilibili` | Bilibili | **Link to the search page only** (Bilibili blocks keyless search) | `BV…` ID or `bilibili.com`, `b23.tv` URL |
 | `@spotify` | Spotify | **Link to the search page of Spotify's web player only** (Spotify's search needs an API key) | Track ID (22 characters), `open.spotify.com` or `spotify.link` URL, or `spotify:track:…` URI (tracks, albums, playlists, artists, podcasts) |
+| `@amusic` | Amazon Music | **Link to Amazon Music's search page only** (no keyless search) | ASIN (`B…`, 10 characters) or `music.amazon.com` (and other Amazon Music sites) track or album URL |
+| `@youtube` (`@ytmusic`, `@ymusic`) | YouTube Music | **Link to YouTube Music's search page only** (YouTube's search needs an API key) | YouTube or YouTube Music URL (`youtube.com/watch`, `youtu.be`, `music.youtube.com/watch`, `/shorts/`), played with Obsidian's own YouTube embed |
+| `@nemusic` | NetEase Cloud Music | **Link to NetEase Cloud Music's search page only** | Song ID (6+ digits) or `music.163.com` song, album or playlist URL (outside mainland China many songs cannot be played) |
 
 - A URL always plays on its own service, whatever the trigger: `@music https://www.deezer.com/track/4091937401` shows Deezer.
 - IDs are only recognised for the trigger's own service. `@music 1999` (fewer than 7 digits) is searched as words; add a word to search for a long number (`@music 1999 Prince`).
@@ -135,6 +139,14 @@ Apple's search does not cover the South Korea and China mainland stores. For tho
 
 A result is searched once, saved, and then used by every device that syncs the vault, whatever its language or Apple Music store. A note therefore shows the same player everywhere, and a result you choose on one device appears on the others. A player found in another country's store still plays its preview; to search this device's store instead, run **Search again for this line** and pick a result.
 
+### Link cards with a page preview
+
+When words only become a link (Spotify, Amazon Music, YouTube Music, NetEase Cloud Music, Bilibili), the link is shown as a card with a small, live preview of the page it opens, so you can see the search results before clicking. The preview cannot be used, only seen; a click anywhere on the card opens the page in your default browser. Previews load only when the card scrolls into view, never play sound, and keep nothing (their own temporary session, separate from Obsidian).
+
+- Showing a preview sends the words to that service, as opening the link would. Turn previews off with *Page previews for links* in the settings.
+- On mobile the card has no preview.
+- A preview shows what a visitor who is not signed in sees: Spotify's web player shows no search results until you sign in, and NetEase asks visitors to sign in.
+
 ### Links and signing in
 
 The link under each player and in-sentence links always open in your **default browser**, even when Obsidian's web viewer is set to open external links. Signing in to Apple Music and the other services does not work in the web viewer.
@@ -158,7 +170,7 @@ The top hit is not always the one you want (covers, the most-viewed video…). P
 
 ## Settings
 
-- **Display:** video player height, link under players, commands inside sentences, link text language.
+- **Display:** video player height, link under players, page previews for links, commands inside sentences, link text language.
 - **Services:** Apple Music country or region (Auto follows Obsidian's language), Deezer player theme (auto follows Obsidian's theme), Rutube adult videos.
 - **Triggers:** change the trigger names per service (comma-separated, case-insensitive). Duplicates across services are rejected; a reset button restores the defaults.
 - **Saved results:** how many results are saved, with a button to clear them.
@@ -171,7 +183,7 @@ The top hit is not always the one you want (covers, the most-viewed video…). P
 
 ## Privacy
 
-Each time a player is resolved, the search words are sent to the selected service (Apple/iTunes, Deezer, niconico, Rutube). Bilibili and Spotify words are only put into a link. No API keys and no other servers are used. Saved results live in the plugin's `data.json` in your vault. The players themselves are loaded from each service's site, which applies its own privacy policy.
+Each time a player is resolved, the search words are sent to the selected service (Apple/iTunes, Deezer, niconico, Rutube). Words for Spotify, Amazon Music, YouTube Music, NetEase Cloud Music and Bilibili are not searched: they are put into a link, and that page is loaded for its preview when page previews are on. No API keys and no other servers are used, except that YouTube players load through Obsidian's own YouTube page (`releases.obsidian.md`), exactly as Obsidian's built-in YouTube embeds do. Saved results live in the plugin's `data.json` in your vault. The players themselves are loaded from each service's site, which applies its own privacy policy.
 
 ## Development
 

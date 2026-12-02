@@ -100,3 +100,47 @@ void test("Spotify: words only become a link, links and IDs are embedded", () =>
 	assert.equal(classify("spotify", "spotify:user:abc", "us").type, "unsupportedUrl");
 	assert.equal(classify("spotify", "https://spotify.link/AbCdEf123", "us").type, "shortUrl");
 });
+
+void test("Amazon Music: ASINs and links", () => {
+	assert.equal(media("amazon", "B006B397FY").media.embedUrl, "https://music.amazon.com/embed/B006B397FY");
+	assert.equal(media("amazon", "https://music.amazon.com/tracks/B006B397FY").media.kind, "track");
+	assert.equal(media("amazon", "https://music.amazon.co.jp/albums/B00ABCDEFG?trackAsin=B006B397FY").media.id, "B006B397FY");
+	assert.equal(media("amazon", "https://music.amazon.de/albums/B00ABCDEFG").media.kind, "album");
+	assert.equal(classify("amazon", "Queen Bohemian Rhapsody", "us").type, "words");
+	assert.equal(classify("amazon", "https://music.amazon.com/playlists/abc", "us").type, "unsupportedUrl");
+});
+
+void test("YouTube and YouTube Music links, with start times", () => {
+	const id = "dQw4w9WgXcQ";
+	for (const u of [
+		`https://www.youtube.com/watch?v=${id}`,
+		`https://music.youtube.com/watch?v=${id}&list=RDAMVM${id}`,
+		`https://youtu.be/${id}`,
+		`https://m.youtube.com/watch?v=${id}`,
+		`https://www.youtube.com/shorts/${id}`,
+		`https://www.youtube.com/embed/${id}`,
+		`youtube.com/watch?v=${id}`,
+	]) {
+		const c = media("youtube", u);
+		assert.equal(c.media.service, "youtube", u);
+		assert.equal(c.media.id, id, u);
+	}
+	assert.equal(media("youtube", `https://youtu.be/${id}?t=90`).startSec, 90);
+	assert.equal(media("youtube", `https://www.youtube.com/watch?v=${id}&t=1m30s`).startSec, 90);
+	assert.equal(media("apple", `https://music.youtube.com/watch?v=${id}`).media.service, "youtube", "the link's service wins");
+	assert.equal(classify("youtube", "Imagination", "us").type, "words", "an 11-letter word is not a video ID");
+	assert.equal(classify("youtube", "https://www.youtube.com/@queen", "us").type, "unsupportedUrl");
+});
+
+void test("NetEase Cloud Music: IDs and links, with or without #", () => {
+	const song = "https://music.163.com/outchain/player?type=2&id=347230&auto=0&height=66";
+	assert.equal(media("netease", "347230").media.embedUrl, song);
+	assert.equal(media("netease", "https://music.163.com/#/song?id=347230").media.embedUrl, song);
+	assert.equal(media("netease", "https://music.163.com/song?id=347230&userid=1").media.embedUrl, song);
+	assert.equal(media("netease", "https://y.music.163.com/m/song?id=347230").media.embedUrl, song);
+	assert.equal(media("netease", "https://music.163.com/#/album?id=34209").media.kind, "album");
+	assert.equal(media("netease", "https://music.163.com/#/playlist?id=3778678").media.embedUrl, "https://music.163.com/outchain/player?type=0&id=3778678&auto=0&height=430");
+	assert.equal(classify("netease", "1999", "us").type, "words", "fewer than 6 digits are words");
+	assert.equal(classify("netease", "https://163cn.tv/abcd", "us").type, "shortUrl");
+	assert.equal(classify("netease", "https://music.163.com/#/discover", "us").type, "unsupportedUrl");
+});

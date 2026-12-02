@@ -12,7 +12,7 @@ void test("foreign or malformed candidates are rejected", () => {
 	const ok = niconicoMedia("sm9");
 	assert.equal(isValidCandidate({ ...ok, embedUrl: "https://evil.example/x" }), false);
 	assert.equal(isValidCandidate({ ...ok, url: "javascript:alert(1)" }), false);
-	assert.equal(isValidCandidate({ ...ok, service: "youtube" }), false);
+	assert.equal(isValidCandidate({ ...ok, service: "qqmusic" }), false);
 	assert.equal(isValidCandidate({ ...ok, title: 3 }), false);
 	assert.equal(isValidCandidate(null), false);
 });
