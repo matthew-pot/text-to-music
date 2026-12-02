@@ -13,6 +13,7 @@ import {
 } from "obsidian";
 import { classify } from "./classify";
 import { effectiveCountry } from "./country";
+import { handleOwnLinkClick } from "./external";
 import { I18nKey, Lang, normalizeLang, t } from "./i18n";
 import { livePreviewExtension, resetScanCache } from "./livePreview";
 import { configureTriggers, findInline, lineContexts, maskNonText, parseCodeBlock, parseLine } from "./parser";
@@ -79,6 +80,15 @@ export default class TextToMusicPlugin extends Plugin implements RenderHost {
 
 		// Code block form: ```music / ```niconico / ...
 		this.registerCodeBlocks();
+
+		// The plugin's links open in the default browser, not in Obsidian's web
+		// viewer (where signing in to the services fails). Main window and pop-outs.
+		const watchLinks = (win: Window) => {
+			this.registerDomEvent(win, "click", handleOwnLinkClick, { capture: true });
+			this.registerDomEvent(win, "auxclick", handleOwnLinkClick, { capture: true });
+		};
+		watchLinks(window);
+		this.registerEvent(this.app.workspace.on("window-open", (w) => watchLinks(w.win)));
 
 		// Deezer players carry the theme in their URL: follow Obsidian's light/dark switch.
 		this.deezerTheme = currentDeezerTheme(this.settings);

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1
+
+- The link under each player and in-sentence links now always open in the system's default browser. Before, they opened in Obsidian's web viewer when its *Open external links* setting was on, where signing in to the services does not work. Other links in notes still follow Obsidian's setting.
+- README: buttons inside a player (*Sign In* and so on) are opened by Obsidian; turn off *Settings → Web viewer → Open external links* to send them to the default browser too.
+
 ## 0.5.0
 
 - **Saved results are shared by all devices.** Apple Music results used to be saved per store, so the same vault opened on devices with different languages searched again on each and could show different songs. A result is now saved once and used everywhere, and a result chosen on one device appears on the others. To search this device's store instead, run *Search again for this line*.

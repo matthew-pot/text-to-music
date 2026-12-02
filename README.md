@@ -129,6 +129,12 @@ Apple's search does not cover the South Korea and China mainland stores. For tho
 
 A result is searched once, saved, and then used by every device that syncs the vault, whatever its language or Apple Music store. A note therefore shows the same player everywhere, and a result you choose on one device appears on the others. A player found in another country's store still plays its preview; to search this device's store instead, run **Search again for this line** and pick a result.
 
+### Links and signing in
+
+The link under each player and in-sentence links always open in your **default browser**, even when Obsidian's web viewer is set to open external links. Signing in to Apple Music and the other services does not work in the web viewer.
+
+The buttons inside a player (*Sign In*, *View in Apple Music* and so on) belong to the service's own page, so Obsidian decides where they open. To open them in your default browser too, turn off *Settings → Web viewer → Open external links*. The 30-second previews play without signing in.
+
 ### Choosing a different result
 
 The top hit is not always the one you want (covers, the most-viewed video…). Put the cursor on the line (or click the player in Reading view) and run **Choose a different result**. Up to 10 results from the original search are listed; pick one and it is saved for that line. **Search again for this line** refreshes the list first.
