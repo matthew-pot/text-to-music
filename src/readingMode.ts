@@ -202,7 +202,7 @@ export function makeReadingModeProcessor(app: App, host: RenderHost) {
 		const info = ctx.getSectionInfo(el);
 		const source = info ? info.text.split("\n").slice(info.lineStart, info.lineEnd + 1) : null;
 
-		// Line-start commands: `@music Kenshi Yonezu Lemon` (top-level paragraphs only).
+		// Line-start commands: `@music Queen Bohemian Rhapsody` (top-level paragraphs only).
 		// Not `instanceof HTMLElement`: that fails for notes in pop-out windows.
 		const p = el.querySelector<HTMLElement>(":scope > p");
 		const pieces = p ? (source ? piecesFromSource(source) : piecesFromDom(p)) : null;

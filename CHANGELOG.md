@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- The examples in the settings and the README now use songs and videos known worldwide (`@music Queen Bohemian Rhapsody`, `@niconico Bad Apple!!`).
+
 ## 0.2.0
 
 - **Renamed to Text to Music.** The plugin ID is now `text-to-music` (was `text-to-media`), and the repository moved to `matthew-pot/text-to-music`.

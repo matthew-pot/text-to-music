@@ -5,9 +5,9 @@
 An [Obsidian](https://obsidian.md) plugin that takes a song or video title written in plain words and shows the service's official player inside your note. No API key, no account and no server of its own.
 
 ```markdown
-@music 米津玄師 Lemon
-@deezer Lemon Kenshi Yonezu
-@niconico 初音ミク マトリョシカ | large
+@music Queen Bohemian Rhapsody
+@deezer Bohemian Rhapsody
+@niconico Bad Apple!! | large
 @rutube Маша и Медведь
 @bilibili BV1GJ411x7h7
 ```
@@ -32,7 +32,7 @@ Download `main.js`, `manifest.json` and `styles.css` from [Releases](https://git
 | `@rutube` | Rutube | Searched; top video (no live streams, hidden or adult videos) | 32-character ID or `rutube.ru` URL |
 | `@bilibili` | Bilibili | **Link to the search page only** (Bilibili blocks keyless search) | `BV…` ID or `bilibili.com`, `b23.tv` URL |
 
-- A URL always plays on its own service, whatever the trigger: `@music https://www.deezer.com/track/1355376732` shows Deezer.
+- A URL always plays on its own service, whatever the trigger: `@music https://www.deezer.com/track/4091937401` shows Deezer.
 - IDs are only recognised for the trigger's own service. `@music 1999` (fewer than 7 digits) is searched as words; add a word to search for a long number (`@music 1999 Prince`).
 - Short links (`nico.ms/…`, `b23.tv/…`, `link.deezer.com/…`) are followed once and the result is saved.
 - Apple Music uses the store of the country set in the settings (default `jp`). Without a signed-in session, Apple Music may play 30-second previews.
@@ -43,8 +43,8 @@ Download `main.js`, `manifest.json` and `styles.css` from [Releases](https://git
 Write `@<trigger>`, a half-width space and the title **at the start of a line**.
 
 ```markdown
-@music 米津玄師 Lemon
-@niconico https://nico.ms/sm23225630?from=30
+@music Queen Bohemian Rhapsody
+@niconico https://nico.ms/sm8628149?from=30
 \@music This line stays plain text
 ```
 
@@ -54,7 +54,7 @@ Write `@<trigger>`, a half-width space and the title **at the start of a line**.
 
 ````markdown
 ```music
-米津玄師 Lemon
+Queen Bohemian Rhapsody
 width half
 ```
 ````
@@ -64,11 +64,11 @@ width half
 Put the words in brackets after the trigger to use it in the middle of a sentence. It becomes a small link (no player), to the saved result if there is one, otherwise to the service's search page. In-sentence links never search on their own.
 
 ```markdown
-Listen to @music(米津玄師 Lemon) while reading.
-今日は@niconico（マトリョシカ）を見た。
+Listen to @music(Queen Bohemian Rhapsody) while reading.
+今日は@niconico（Bad Apple!!）を見た。
 ```
 
-- Half-width `( )` and full-width `（ ）` brackets both work, and spaces between the trigger and the bracket are allowed: `@music (Lemon)`.
+- Half-width `( )` and full-width `（ ）` brackets both work, and spaces between the trigger and the bracket are allowed: `@music (Bohemian Rhapsody)`.
 - Because of that, a line that starts with `@music (` is always the in-sentence form: `@music (They Long to Be) Close to You` links only “They Long to Be”. Reword such a title (`@music Carpenters Close to You`).
 - Ignored right after letters, digits, `.` `/` `@` and similar (e-mail addresses, URLs), inside code, math and links, and when written as `\@music(…)`.
 - Turn it off with *Commands inside sentences* in the settings.

@@ -63,7 +63,7 @@ export function resolveTrigger(name: string): ServiceId | null {
  * Parses one source line. Returns null if the line is not a player line.
  * The line must start at column 0 (no indentation, not inside a list item).
  * When the text after the trigger starts with a bracket (after any spaces),
- * the line is an in-sentence command instead (`@music (Lemon)`), with no
+ * the line is an in-sentence command instead (`@music (Bohemian Rhapsody)`), with no
  * exceptions.
  */
 export function parseLine(line: string): MediaDirective | null {
@@ -196,8 +196,8 @@ export function findDirectives(lines: readonly string[], contexts = lineContexts
 }
 
 // ---------------------------------------------------------------------------
-// In-sentence commands: `@music(米津玄師 Lemon)` / `@niconico（sm9）` /
-// `@music (Lemon)` (spaces before the bracket are allowed)
+// In-sentence commands: `@music(Queen Bohemian Rhapsody)` / `@niconico（sm9）` /
+// `@music (Bohemian Rhapsody)` (spaces before the bracket are allowed)
 
 export interface InlineDirective {
 	/** Offset of `@` (or of the escaping `\`) in the scanned text */

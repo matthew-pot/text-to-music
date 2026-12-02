@@ -1,5 +1,5 @@
 /**
- * User-editable trigger names (the `music` in `@music Lemon`).
+ * User-editable trigger names (the `music` in `@music Bohemian Rhapsody`).
  * Pure functions only, unit tested. Ported from Text to Map.
  *
  * Settings store only the services the user changed; every other service

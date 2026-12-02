@@ -5,9 +5,9 @@
 ノートに曲名や動画のタイトルを普通の言葉で書くと、そのサービスの公式プレーヤーをノートの中に表示する [Obsidian](https://obsidian.md) プラグインです。APIキー・アカウント・独自サーバーは不要です。
 
 ```markdown
-@music 米津玄師 Lemon
-@deezer Lemon Kenshi Yonezu
-@niconico 初音ミク マトリョシカ | 大きい
+@music Queen Bohemian Rhapsody
+@deezer Bohemian Rhapsody
+@niconico Bad Apple!! | 大きい
 @rutube Маша и Медведь
 @bilibili BV1GJ411x7h7
 ```
@@ -32,7 +32,7 @@ Obsidian 1.13.0 以降が必要です。デスクトップとモバイルで動�
 | `@rutube` | Rutube | 検索して最上位の動画を再生（ライブ・非公開・成人向けを除く） | 32文字のID または `rutube.ru` のURL |
 | `@bilibili` | ビリビリ動画 | **検索ページへのリンクのみ**（キーなし検索が拒否されるため） | `BV…` ID または `bilibili.com`・`b23.tv` のURL |
 
-- URLはトリガーに関係なくURLのサービスで再生します（`@music https://www.deezer.com/track/1355376732` は Deezer）。
+- URLはトリガーに関係なくURLのサービスで再生します（`@music https://www.deezer.com/track/4091937401` は Deezer）。
 - IDはトリガー自身のサービスのものだけを認識します。`@music 1999`（7桁未満）は言葉として検索します。長い数字を検索するときは言葉を足してください（`@music 1999 Prince`）。
 - 短縮URL（`nico.ms/…`・`b23.tv/…`・`link.deezer.com/…`）は一度だけたどって結果を保存します。
 - Apple Music は設定の国（既定 `jp`）のストアを使います。サインインしていない場合は30秒の試聴になることがあります。
@@ -43,8 +43,8 @@ Obsidian 1.13.0 以降が必要です。デスクトップとモバイルで動�
 **行頭に** `@トリガー`・半角スペース・曲名を書きます。
 
 ```markdown
-@music 米津玄師 Lemon
-@niconico https://nico.ms/sm23225630?from=30
+@music Queen Bohemian Rhapsody
+@niconico https://nico.ms/sm8628149?from=30
 \@music この行は普通の文字のまま
 ```
 
@@ -54,7 +54,7 @@ Obsidian 1.13.0 以降が必要です。デスクトップとモバイルで動�
 
 ````markdown
 ```music
-米津玄師 Lemon
+Queen Bohemian Rhapsody
 幅半分
 ```
 ````
@@ -64,11 +64,11 @@ Obsidian 1.13.0 以降が必要です。デスクトップとモバイルで動�
 トリガーの後ろで言葉を括弧で囲むと、文の途中で使えます。小さなリンクになり（プレーヤーは出ません）、保存済みの結果があればそこへ、なければ検索ページへ飛びます。文中のリンクが自分で検索することはありません。
 
 ```markdown
-@music(米津玄師 Lemon)を聴きながら読む。
-今日は@niconico（マトリョシカ）を見た。
+@music(Queen Bohemian Rhapsody)を聴きながら読む。
+今日は@niconico（Bad Apple!!）を見た。
 ```
 
-- 半角 `( )` と全角 `（ ）` のどちらも使えます。トリガーと括弧の間の空白も使えます：`@music (Lemon)`。
+- 半角 `( )` と全角 `（ ）` のどちらも使えます。トリガーと括弧の間の空白も使えます：`@music (Bohemian Rhapsody)`。
 - そのため、行頭が `@music (` で始まる行は必ず文中の書き方になります。`@music (They Long to Be) Close to You` は「They Long to Be」だけがリンクになります。言い換えてください（`@music Carpenters Close to You`）。
 - 英数字や `.` `/` `@` などの直後（メールアドレスやURL）、コード・数式・リンクの中、`\@music(…)` と書いたときは無視します。
 - 設定の *文中のコマンド* でオフにできます。
