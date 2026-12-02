@@ -183,6 +183,16 @@ npm run lint    # Obsidian's ESLint rules
 npm run build   # type-check + production build
 ```
 
+To release, bump the version in `manifest.json`, `package.json` and `versions.json`, add a `## x.y.z` section to `CHANGELOG.md` and commit. Then push the tag **before** `main`:
+
+```sh
+git tag x.y.z && git push origin x.y.z   # the Release workflow builds and publishes x.y.z
+# wait until the release exists, then:
+git push origin main
+```
+
+Obsidian looks for the release that matches the version in `manifest.json` on the default branch, so `main` must not show a version whose release is not published yet. Tags have no `v` prefix.
+
 `npm run sync-vault` copies the build into `test-vault/`, which contains a note with the acceptance examples.
 
 ## License

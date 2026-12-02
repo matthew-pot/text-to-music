@@ -50,4 +50,4 @@ jobs:
           # Release notes: the section for this version in CHANGELOG.md
           awk -v v="## $GITHUB_REF_NAME" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
           gh release create "$GITHUB_REF_NAME" main.js manifest.json styles.css \
-            --title "Text to Music $GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+            --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
