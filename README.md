@@ -139,7 +139,9 @@ A result is searched once, saved, and then used by every device that syncs the v
 
 The link under each player and in-sentence links always open in your **default browser**, even when Obsidian's web viewer is set to open external links. Signing in to Apple Music and the other services does not work in the web viewer.
 
-The buttons inside a player (*Sign In*, *View in Apple Music* and so on) belong to the service's own page, so Obsidian decides where they open. To open them in your default browser too, turn off *Settings → Web viewer → Open external links*. The 30-second previews play without signing in.
+The buttons inside a player (*Sign In*, *View in Apple Music* and so on) open in your default browser too. When the web viewer is set to open external links, Obsidian first opens such a page in a web viewer window; the plugin closes it at once and opens the page in your browser instead. Web viewer tabs you open yourself are never touched.
+
+Signing in in the browser lets you listen there. The player inside Obsidian keeps its own sign-in, separate from your browser's. The 30-second previews play without signing in.
 
 ### Choosing a different result
 

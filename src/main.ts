@@ -10,10 +10,12 @@ import {
 	Plugin,
 	setIcon,
 	SuggestModal,
+	WorkspaceLeaf,
 } from "obsidian";
 import { classify } from "./classify";
 import { effectiveCountry } from "./country";
-import { handleOwnLinkClick } from "./external";
+import { handleOwnLinkClick, openInDefaultBrowser } from "./external";
+import { isServicePage } from "./servicePages";
 import { I18nKey, Lang, normalizeLang, t } from "./i18n";
 import { livePreviewExtension, resetScanCache } from "./livePreview";
 import { configureTriggers, findInline, lineContexts, maskNonText, parseCodeBlock, parseLine } from "./parser";
@@ -26,6 +28,10 @@ import { Candidate, getService, SERVICE_IDS, ServiceId } from "./services";
 import { COUNTRY_RE, DEFAULT_SETTINGS, PluginData, TextToMusicSettings } from "./settings";
 import { TextToMusicSettingTab } from "./settingsTab";
 import { effectiveTriggers, sanitizeOverrides, TRIGGER_TARGETS } from "./triggers";
+
+/** A new web viewer tab is checked every 100 ms, for at most 3 s. */
+const WEB_LEAF_CHECK_MS = 100;
+const WEB_LEAF_CHECKS = 30;
 
 /** Format of data.json (see PluginData.version). */
 const DATA_VERSION = 3;
@@ -89,6 +95,11 @@ export default class TextToMusicPlugin extends Plugin implements RenderHost {
 		};
 		watchLinks(window);
 		this.registerEvent(this.app.workspace.on("window-open", (w) => watchLinks(w.win)));
+		// Buttons inside a player (Sign In, View in Apple Music…) open a window
+		// that Obsidian puts in its web viewer when "Open external links" is on,
+		// where signing in does not work. Move such a page to the default browser.
+		this.app.workspace.onLayoutReady(() => this.markWebLeavesSeen());
+		this.registerEvent(this.app.workspace.on("layout-change", () => this.movePlayerPagesToBrowser()));
 
 		// Deezer players carry the theme in their URL: follow Obsidian's light/dark switch.
 		this.deezerTheme = currentDeezerTheme(this.settings);
@@ -155,6 +166,64 @@ export default class TextToMusicPlugin extends Plugin implements RenderHost {
 		this.deezerTheme = theme;
 		this.eachViewRoot((root) => retintDeezerPlayers(root, theme));
 	}
+
+	/**
+	 * A web viewer tab that a player has just opened is closed and its page is
+	 * opened in the default browser instead. "Opened by a player" means: the
+	 * tab is new, shows a page of one of the services, and a player of this
+	 * plugin has the keyboard focus (a button inside it was just clicked).
+	 * Other web viewer tabs are never touched.
+	 */
+	private movePlayerPagesToBrowser() {
+		const fromPlayer = this.playerHasFocus();
+		this.app.workspace.iterateAllLeaves((leaf) => {
+			if (leaf.view.getViewType() !== "webviewer" || this.seenWebLeaves.has(leaf)) return;
+			this.seenWebLeaves.add(leaf);
+			if (fromPlayer) this.watchNewWebLeaf(leaf);
+		});
+	}
+
+	/**
+	 * A new web viewer tab gets its address a moment after it is created, and
+	 * Obsidian sends no event then: check it a few times.
+	 */
+	private watchNewWebLeaf(leaf: WorkspaceLeaf) {
+		let tries = 0;
+		const timer = window.setInterval(() => {
+			const url: unknown = (leaf.getViewState().state as { url?: unknown } | undefined)?.url;
+			if (typeof url === "string" && url !== "") {
+				window.clearInterval(timer);
+				if (isServicePage(url)) {
+					leaf.detach();
+					void openInDefaultBrowser(url);
+				}
+			} else if (++tries >= WEB_LEAF_CHECKS) {
+				window.clearInterval(timer);
+			}
+		}, WEB_LEAF_CHECK_MS);
+		this.register(() => window.clearInterval(timer));
+	}
+
+	/** True if a player iframe of this plugin is the focused element of an open window. */
+	private playerHasFocus(): boolean {
+		// Every window that holds a leaf (the main window and pop-outs).
+		const docs = new Set<Document>([activeDocument]);
+		this.app.workspace.iterateAllLeaves((leaf) => docs.add(leaf.view.containerEl.ownerDocument));
+		for (const doc of docs) {
+			const el = doc.activeElement;
+			if (el?.tagName === "IFRAME" && el.closest(".ttmu-player")) return true;
+		}
+		return false;
+	}
+
+	private markWebLeavesSeen() {
+		this.app.workspace.iterateAllLeaves((leaf) => {
+			if (leaf.view.getViewType() === "webviewer") this.seenWebLeaves.add(leaf);
+		});
+	}
+
+	/** Web viewer tabs already looked at (only new ones are moved). */
+	private seenWebLeaves = new WeakSet<WorkspaceLeaf>();
 
 	// ---- RenderHost ----
 

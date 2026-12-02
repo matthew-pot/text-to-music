@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.3
+
+- **Buttons inside a player open in the default browser** (*Sign In*, *View in Apple Music* and so on). With Obsidian's web viewer set to open external links, these pages opened in a web viewer window, where signing in does not work. The plugin now closes such a window at once and opens the page in the default browser. Only a new web viewer tab that shows a page of one of the services, opened while a player has the focus, is moved; tabs you open yourself are left alone.
+
 ## 0.6.2
 
 - Fixes the scorecard warning "A `require()` style import is forbidden": Electron (used to open links in the default browser) is now loaded with `import()`, only on desktop and only when a link is clicked. No change in behaviour.
