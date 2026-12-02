@@ -6,11 +6,11 @@
 
 ```markdown
 @music Queen Bohemian Rhapsody
-@spotify Queen Bohemian Rhapsody
-@youtube https://music.youtube.com/watch?v=dQw4w9WgXcQ
-@amusic Queen Bohemian Rhapsody
-@nemusic Queen Bohemian Rhapsody
-@deezer Bohemian Rhapsody
+@spotify Daft Punk Get Lucky
+@youtube Luis Fonsi Despacito
+@amusic Adele Hello
+@nemusic Ed Sheeran Shape of You
+@deezer Michael Jackson Billie Jean
 @niconico Bad Apple!! | 大きい
 @rutube Маша и Медведь
 @bilibili BV1GJ411x7h7
