@@ -10,7 +10,7 @@ An [Obsidian](https://obsidian.md) plugin that takes a song or video title writt
 @youtube Despacito
 @amusic Adele Hello
 @nemusic Shape of You
-@deezer Michael Jackson Billie Jean
+@deezer Billie Jean
 @niconico Bad Apple!! | large
 @rutube Маша и Медведь
 @bilibili BV1GJ411x7h7

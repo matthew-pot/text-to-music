@@ -10,7 +10,7 @@
 @youtube Despacito
 @amusic Adele Hello
 @nemusic Shape of You
-@deezer Michael Jackson Billie Jean
+@deezer Billie Jean
 @niconico Bad Apple!! | 大きい
 @rutube Маша и Медведь
 @bilibili BV1GJ411x7h7
