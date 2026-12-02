@@ -39,9 +39,8 @@ const tr: Strings = {
 	"settings.inline.desc": "Bir komutu cümle ortasında kullanmak için kelimeleri parantez içine alın: “Şimdi @music(Bohemian Rhapsody) dinleyin.” Kayıtlı bir sonuca veya arama sayfasına giden bir bağlantıya dönüşür (oynatıcı ve arama yok). Tam genişlikli parantezler （…） de çalışır.",
 	"settings.linkLang.name": "Bağlantı metni dili",
 	"settings.linkLang.desc": "Oynatıcılar ve bağlantılarla gösterilen metnin dili.",
-	"settings.appleCountry.name": "Apple Music ülkesi",
-	"settings.appleCountry.desc": "Arama ve oynatma için kullanılan Apple Music mağazasının iki harfli ülke kodu (örneğin tr, us, de). Obsidian dilini izlemek için boş bırakın (şu an: {country}).",
-	"error.country": "İki harfli bir ülke kodu (a–z) girin veya boş bırakın.",
+	"settings.appleCountry.name": "Apple Music ülkesi veya bölgesi",
+	"settings.appleCountry.desc": "Apple Music'te arama ve oynatma için kullanılan mağaza. “Otomatik”, Obsidian dilini izler.",
 	"settings.deezerTheme.name": "Deezer oynatıcı teması",
 	"settings.deezerTheme.desc": "“Otomatik”, Obsidian'ın açık veya koyu temasını izler.",
 	"settings.rutubeAdult.name": "Rutube yetişkin videolarına izin ver",
@@ -64,6 +63,7 @@ const tr: Strings = {
 	"settings.privacy": "Bir oynatıcı her yüklendiğinde arama kelimeleriniz seçilen hizmete (Apple/iTunes, Deezer, niconico, Rutube) gönderilir. Bilibili kelimeleri yalnızca bir bağlantıya yerleştirilir. API anahtarı veya başka sunucu kullanılmaz.",
 
 	"option.auto": "Otomatik",
+	"option.autoCountry": "Otomatik — {country}",
 	"option.dark": "Koyu",
 	"option.light": "Açık",
 };

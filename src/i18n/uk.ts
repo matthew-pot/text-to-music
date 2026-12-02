@@ -39,9 +39,8 @@ const uk: Strings = {
 	"settings.inline.desc": "Візьміть слова в дужки, щоб використати команду посеред речення: «Послухайте @music(Bohemian Rhapsody) зараз». Вийде посилання на збережений результат або на сторінку пошуку (без плеєра й без пошуку). Повноширинні дужки （…） теж працюють.",
 	"settings.linkLang.name": "Мова тексту посилань",
 	"settings.linkLang.desc": "Мова тексту поряд із плеєрами й посиланнями.",
-	"settings.appleCountry.name": "Країна Apple Music",
-	"settings.appleCountry.desc": "Двобуквений код країни магазину Apple Music для пошуку та відтворення (наприклад ua, us, pl). Залиште порожнім, щоб дотримуватися мови Obsidian (зараз: {country}).",
-	"error.country": "Введіть двобуквений код країни (a–z) або залиште поле порожнім.",
+	"settings.appleCountry.name": "Країна або регіон Apple Music",
+	"settings.appleCountry.desc": "Магазин для пошуку та відтворення в Apple Music. «Автоматично» — за мовою Obsidian.",
 	"settings.deezerTheme.name": "Тема плеєра Deezer",
 	"settings.deezerTheme.desc": "«Авто» відповідає світлій або темній темі Obsidian.",
 	"settings.rutubeAdult.name": "Дозволити відео 18+ з Rutube",
@@ -64,6 +63,7 @@ const uk: Strings = {
 	"settings.privacy": "Під час завантаження плеєра ваші слова для пошуку надсилаються вибраному сервісу (Apple/iTunes, Deezer, niconico, Rutube). Слова для Bilibili лише підставляються в посилання. Ключі API та інші сервери не використовуються.",
 
 	"option.auto": "Авто",
+	"option.autoCountry": "Автоматично — {country}",
 	"option.dark": "Темна",
 	"option.light": "Світла",
 };

@@ -39,9 +39,8 @@ const ru: Strings = {
 	"settings.inline.desc": "Возьмите слова в скобки, чтобы использовать команду посреди предложения: «Послушайте @music(Bohemian Rhapsody) сейчас». Получится ссылка на сохранённый результат или на страницу поиска (без плеера и без поиска). Полноширинные скобки （…） тоже работают.",
 	"settings.linkLang.name": "Язык текста ссылок",
 	"settings.linkLang.desc": "Язык текста рядом с плеерами и ссылками.",
-	"settings.appleCountry.name": "Страна Apple Music",
-	"settings.appleCountry.desc": "Двухбуквенный код страны магазина Apple Music для поиска и воспроизведения (например ru, us, kz). Оставьте пустым, чтобы следовать языку Obsidian (сейчас: {country}).",
-	"error.country": "Введите двухбуквенный код страны (a–z) или оставьте поле пустым.",
+	"settings.appleCountry.name": "Страна или регион Apple Music",
+	"settings.appleCountry.desc": "Магазин для поиска и воспроизведения в Apple Music. «Автоматически» — по языку Obsidian.",
 	"settings.deezerTheme.name": "Тема плеера Deezer",
 	"settings.deezerTheme.desc": "«Авто» следует светлой или тёмной теме Obsidian.",
 	"settings.rutubeAdult.name": "Разрешить видео 18+ с Rutube",
@@ -64,6 +63,7 @@ const ru: Strings = {
 	"settings.privacy": "При загрузке плеера ваши слова для поиска отправляются выбранному сервису (Apple/iTunes, Deezer, niconico, Rutube). Слова для Bilibili только подставляются в ссылку. Ключи API и другие серверы не используются.",
 
 	"option.auto": "Авто",
+	"option.autoCountry": "Автоматически — {country}",
 	"option.dark": "Тёмная",
 	"option.light": "Светлая",
 };

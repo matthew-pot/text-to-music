@@ -130,6 +130,55 @@ export function parseSearchResponse(service: SearchableService, json: unknown, o
 	return out.slice(0, MAX_CANDIDATES);
 }
 
+/**
+ * Apple Music stores whose catalog the iTunes Search API cannot search
+ * (songs never come back, only podcasts; checked 2026-12-02), and the store
+ * searched in their place. The IDs found there are then looked up in the
+ * chosen store, which keeps only songs available there and gives their names
+ * in the local language.
+ */
+export const APPLE_SEARCH_VIA: Readonly<Record<string, string>> = {
+	// South Korea: the US store finds Korean titles, and its results are
+	// available in Korea (아이유, BTS, 뉴진스, 임영웅: 10 of 10 each).
+	kr: "us",
+	// Mainland China: Taiwan finds Chinese titles written in simplified
+	// characters too, and most of its results are available in China
+	// (周杰伦 晴天: 7 of 10 from Taiwan, 0 of 10 from Hong Kong).
+	cn: "tw",
+};
+
+/** Store to send a search to for the chosen storefront. */
+export function appleSearchStore(appleCountry: string): string {
+	return APPLE_SEARCH_VIA[appleCountry] ?? appleCountry;
+}
+
+/** iTunes lookup for several song IDs at once (at most MAX_CANDIDATES). */
+export function appleLookupManyUrl(ids: readonly string[], appleCountry: string): string {
+	return `https://itunes.apple.com/lookup?id=${ids.map(encodeURIComponent).join(",")}&country=${appleCountry}`;
+}
+
+/**
+ * Songs of a several-ID lookup, in the order of `ids` (the search ranking).
+ * IDs the store does not have, or cannot stream, are left out.
+ */
+export function parseAppleLookupMany(json: unknown, appleCountry: string, ids: readonly string[]): Candidate[] {
+	const root = obj(json);
+	if (!Array.isArray(root.results)) throw new UnexpectedResponseError("apple");
+	const byId = new Map<string, Candidate>();
+	for (const r of arr(root.results).map(obj)) {
+		if (r.kind !== "song" || r.isStreamable === false) continue;
+		const trackId = str(r.trackId);
+		const collectionId = str(r.collectionId);
+		if (!trackId || !collectionId || !/^\d+$/.test(trackId) || !/^\d+$/.test(collectionId)) continue;
+		const ms = num(r.trackTimeMillis);
+		byId.set(trackId, {
+			...appleSongMedia(appleCountry, collectionId, trackId, str(r.trackName), str(r.artistName)),
+			duration: ms !== undefined ? Math.round(ms / 1000) : undefined,
+		});
+	}
+	return ids.flatMap((id) => byId.get(id) ?? []);
+}
+
 /** iTunes lookup for one song ID (to find its album for the embed). */
 export function appleLookupUrl(id: string, appleCountry: string): string {
 	return `https://itunes.apple.com/lookup?id=${encodeURIComponent(id)}&country=${appleCountry}`;

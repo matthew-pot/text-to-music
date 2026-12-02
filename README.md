@@ -35,7 +35,7 @@ Download `main.js`, `manifest.json` and `styles.css` from [Releases](https://git
 - A URL always plays on its own service, whatever the trigger: `@music https://www.deezer.com/track/4091937401` shows Deezer.
 - IDs are only recognised for the trigger's own service. `@music 1999` (fewer than 7 digits) is searched as words; add a word to search for a long number (`@music 1999 Prince`).
 - Short links (`nico.ms/…`, `b23.tv/…`, `link.deezer.com/…`) are followed once and the result is saved.
-- Apple Music uses the store of the country set in the settings. By default it follows Obsidian's language (English → `us`, Japanese → `jp`, Brazilian Portuguese → `br`, …). Without a signed-in session, Apple Music may play 30-second previews.
+- Apple Music uses one country's store; see [Apple Music country or region](#apple-music-country-or-region). Without a signed-in session, Apple Music may play 30-second previews.
 - niconico's search index is rebuilt once a day, so videos posted in the last 24 hours cannot be found yet.
 
 ## Usage
@@ -90,6 +90,35 @@ Size words also work in Japanese and Chinese, and start times in Japanese, Chine
 - A start time written in the options overrides one in the URL (`?t=`, `?from=`). Apple Music and Deezer have no start time; a short note says so.
 - To use `|` inside a title, write `\|`.
 
+### Apple Music country or region
+
+Apple Music searches and plays from one country's store. Choose it under *Settings → Text to Music → Apple Music country or region*. The default, **Auto**, picks the store from Obsidian's language:
+
+| Obsidian's language | Store |
+| --- | --- |
+| English (`en`) | United States |
+| English (UK) (`en-GB`) | United Kingdom |
+| German (`de`) | Germany |
+| French (`fr`) | France |
+| Indonesian (`id`) | Indonesia |
+| Italian (`it`) | Italy |
+| Japanese (`ja`) | Japan |
+| Korean (`ko`) | South Korea |
+| Portuguese (Brazil) (`pt-BR`) | Brazil |
+| Russian (`ru`) | Russia |
+| Turkish (`tr`) | Türkiye |
+| Ukrainian (`uk`) | Ukraine |
+| Vietnamese (`vi`) | Vietnam |
+| Thai (`th`) | Thailand |
+| Arabic (`ar`) | Egypt |
+| Polish (`pl`) | Poland |
+| Hebrew (`he`) | Israel |
+| Chinese (Simplified) (`zh`) | Mainland China |
+| Chinese (Traditional) (`zh-TW`) | Taiwan |
+| Any other language (including Spanish and European Portuguese) | United States |
+
+Apple's search does not cover the South Korea and Mainland China stores. For those two, the words are searched in another store (United States for South Korea, Taiwan for Mainland China), and only the results available in the chosen store are shown.
+
 ### Choosing a different result
 
 The top hit is not always the one you want (covers, the most-viewed video…). Put the cursor on the line (or click the player in Reading view) and run **Choose a different result**. Up to 10 results from the original search are listed; pick one and it is saved for that line. **Search again for this line** refreshes the list first.
@@ -106,7 +135,7 @@ The top hit is not always the one you want (covers, the most-viewed video…). P
 ## Settings
 
 - **Display:** video player height, link under players, commands inside sentences, link text language.
-- **Services:** Apple Music country (leave empty to follow Obsidian's language), Deezer player theme (auto follows Obsidian's theme), Rutube adult videos.
+- **Services:** Apple Music country or region (Auto follows Obsidian's language), Deezer player theme (auto follows Obsidian's theme), Rutube adult videos.
 - **Triggers:** change the trigger names per service (comma-separated, case-insensitive). Duplicates across services are rejected; a reset button restores the defaults.
 - **Saved results:** how many results are saved, with a button to clear them.
 

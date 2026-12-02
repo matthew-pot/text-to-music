@@ -39,9 +39,8 @@ const id: Strings = {
 	"settings.inline.desc": "Tulis kata dalam tanda kurung untuk memakai perintah di tengah kalimat: “Dengarkan @music(Bohemian Rhapsody) sekarang.” Hasilnya tautan ke hasil tersimpan atau ke halaman pencarian (tanpa pemutar, tanpa pencarian). Tanda kurung lebar penuh （…） juga bisa.",
 	"settings.linkLang.name": "Bahasa teks tautan",
 	"settings.linkLang.desc": "Bahasa teks yang ditampilkan bersama pemutar dan tautan.",
-	"settings.appleCountry.name": "Negara Apple Music",
-	"settings.appleCountry.desc": "Kode negara dua huruf toko Apple Music yang dipakai untuk mencari dan memutar (misalnya id, us, sg). Kosongkan untuk mengikuti bahasa Obsidian (sekarang: {country}).",
-	"error.country": "Masukkan kode negara dua huruf (a–z) atau kosongkan.",
+	"settings.appleCountry.name": "Negara atau wilayah Apple Music",
+	"settings.appleCountry.desc": "Toko yang dipakai untuk mencari dan memutar Apple Music. “Otomatis” mengikuti bahasa Obsidian.",
 	"settings.deezerTheme.name": "Tema pemutar Deezer",
 	"settings.deezerTheme.desc": "“Otomatis” mengikuti tema terang atau gelap Obsidian.",
 	"settings.rutubeAdult.name": "Izinkan video dewasa dari Rutube",
@@ -64,6 +63,7 @@ const id: Strings = {
 	"settings.privacy": "Setiap kali pemutar dimuat, kata pencarian Anda dikirim ke layanan yang dipilih (Apple/iTunes, Deezer, niconico, Rutube). Kata untuk Bilibili hanya dimasukkan ke tautan. Tidak ada kunci API atau server lain yang digunakan.",
 
 	"option.auto": "Otomatis",
+	"option.autoCountry": "Otomatis — {country}",
 	"option.dark": "Gelap",
 	"option.light": "Terang",
 };

@@ -13,10 +13,13 @@
 import { appleIdFallback, classifyUrl, asUrl, findTargetInHtml } from "./classify";
 import { httpGet } from "./http";
 import {
+	appleLookupManyUrl,
 	appleLookupUrl,
+	appleSearchStore,
 	cacheKey,
 	isSearchable,
 	parseAppleLookup,
+	parseAppleLookupMany,
 	parseSearchResponse,
 	searchRequestUrl,
 	SearchableService,
@@ -258,6 +261,21 @@ export class Resolver {
 	private async search(service: SearchableService, query: string): Promise<Candidate[]> {
 		const o = this.getSettings();
 		const opts = { appleCountry: o.appleCountry, rutubeAllowAdult: o.rutubeAllowAdult };
+		const via = service === "apple" ? appleSearchStore(o.appleCountry) : o.appleCountry;
+		if (via !== o.appleCountry) {
+			// This store cannot be searched: search a stand-in store, then keep
+			// what the chosen store has (see APPLE_SEARCH_VIA).
+			const viaOpts = { ...opts, appleCountry: via };
+			const res = await this.queue(service).run(() =>
+				httpGet(searchRequestUrl(service, query, viaOpts), this.version),
+			);
+			const ids = parseSearchResponse(service, res.json, viaOpts).map((c) => c.id);
+			if (ids.length === 0) return [];
+			const found = await this.queue(service).run(() =>
+				httpGet(appleLookupManyUrl(ids, o.appleCountry), this.version),
+			);
+			return parseAppleLookupMany(found.json, o.appleCountry, ids);
+		}
 		const res = await this.queue(service).run(() => httpGet(searchRequestUrl(service, query, opts), this.version));
 		return parseSearchResponse(service, res.json, opts);
 	}

@@ -5,8 +5,8 @@
  */
 
 import { App, getLanguage, PluginSettingTab, SettingDefinitionItem } from "obsidian";
-import { countryForLanguage } from "./country";
-import { I18nKey, LANG_NAMES, SUPPORTED_LANGS, t } from "./i18n";
+import { APPLE_MUSIC_COUNTRIES, countryForLanguage, countryName } from "./country";
+import { I18nKey, Lang, LANG_NAMES, SUPPORTED_LANGS, t } from "./i18n";
 import type TextToMusicPlugin from "./main";
 import { getService, ServiceId } from "./services";
 import { COUNTRY_RE, DEFAULT_SETTINGS, TextToMusicSettings } from "./settings";
@@ -19,6 +19,9 @@ import {
 	TriggerListError,
 	withTriggers,
 } from "./triggers";
+
+/** Dropdown value for "follow Obsidian's language" (stored as an empty string). */
+const AUTO = "auto";
 
 /** Control keys for trigger lists: `trigger:<service>`. Not stored under these names. */
 const TRIGGER_PREFIX = "trigger:";
@@ -53,9 +56,30 @@ export class TextToMusicSettingTab extends PluginSettingTab {
 		}
 	}
 
+	/**
+	 * "Auto — <country for Obsidian's language>" first, then every Apple Music
+	 * storefront by its name in the interface language. A code saved by hand
+	 * that is not in the list is kept as an option, so it is not lost.
+	 */
+	private countryOptions(lang: Lang): Record<string, string> {
+		const auto = countryForLanguage(getLanguage());
+		const codes = new Set<string>(APPLE_MUSIC_COUNTRIES);
+		const saved = this.plugin.settings.appleCountry;
+		if (saved) codes.add(saved);
+		const named = [...codes].map((cc) => [cc, countryName(cc, lang)] as const);
+		named.sort((a, b) => a[1].localeCompare(b[1], lang));
+		const options: Record<string, string> = {
+			[AUTO]: t(lang, "option.autoCountry", { country: countryName(auto, lang) }),
+		};
+		for (const [cc, name] of named) options[cc] = name;
+		return options;
+	}
+
 	getControlValue(key: string): unknown {
 		const target = this.targetOf(key);
 		if (target) return formatTriggerList(effectiveTriggers(target, this.plugin.settings.triggers));
+		// Stored as "" when it follows Obsidian's language.
+		if (key === "appleCountry") return this.plugin.settings.appleCountry || AUTO;
 		return this.plugin.settings[key as keyof TextToMusicSettings];
 	}
 
@@ -79,9 +103,9 @@ export class TextToMusicSettingTab extends PluginSettingTab {
 				break;
 			case "appleCountry": {
 				const cc = String(value).trim().toLowerCase();
-				// Invalid input is shown by `validate` and never stored. Empty: follow the language.
-				if (cc !== "" && !COUNTRY_RE.test(cc)) return;
-				s.appleCountry = cc;
+				if (cc === AUTO) s.appleCountry = "";
+				else if (COUNTRY_RE.test(cc)) s.appleCountry = cc;
+				else return;
 				break;
 			}
 			case "deezerTheme":
@@ -98,7 +122,7 @@ export class TextToMusicSettingTab extends PluginSettingTab {
 		const lang = p.uiLang();
 		const tr = (k: I18nKey, v?: Record<string, string | number>) => t(lang, k, v);
 
-		const autoCountry = countryForLanguage(getLanguage());
+		const countryOptions = this.countryOptions(lang);
 		const langOptions: Record<string, string> = { auto: tr("option.auto") };
 		for (const l of SUPPORTED_LANGS) langOptions[l] = LANG_NAMES[l];
 
@@ -142,16 +166,8 @@ export class TextToMusicSettingTab extends PluginSettingTab {
 				items: [
 					{
 						name: tr("settings.appleCountry.name"),
-						desc: tr("settings.appleCountry.desc", { country: autoCountry }),
-						control: {
-							type: "text",
-							key: "appleCountry",
-							placeholder: autoCountry,
-							validate: (v: string) => {
-								const cc = v.trim().toLowerCase();
-								return cc === "" || COUNTRY_RE.test(cc) ? undefined : tr("error.country");
-							},
-						},
+						desc: tr("settings.appleCountry.desc"),
+						control: { type: "dropdown", key: "appleCountry", options: countryOptions },
 					},
 					{
 						name: tr("settings.deezerTheme.name"),

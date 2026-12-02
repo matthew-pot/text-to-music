@@ -42,9 +42,8 @@ const ko: Strings = {
 	"settings.inline.desc": "단어를 괄호로 감싸면 문장 중간에서도 명령을 쓸 수 있습니다: “지금 @music(Bohemian Rhapsody)를 들어 보세요.” 저장된 결과나 검색 페이지로 가는 링크가 됩니다(플레이어와 검색 없음). 전각 괄호 （…）도 사용할 수 있습니다.",
 	"settings.linkLang.name": "링크 텍스트 언어",
 	"settings.linkLang.desc": "플레이어와 링크에 표시되는 텍스트의 언어입니다.",
-	"settings.appleCountry.name": "Apple Music 국가",
-	"settings.appleCountry.desc": "검색과 재생에 사용할 Apple Music 스토어의 두 글자 국가 코드(예: kr, us, jp). 비워 두면 Obsidian 언어를 따릅니다(현재: {country}).",
-	"error.country": "두 글자 국가 코드(a–z)를 입력하거나 비워 두세요.",
+	"settings.appleCountry.name": "Apple Music 국가 또는 지역",
+	"settings.appleCountry.desc": "Apple Music 검색과 재생에 사용할 스토어입니다. “자동”은 Obsidian 언어를 따릅니다.",
 	"settings.deezerTheme.name": "Deezer 플레이어 테마",
 	"settings.deezerTheme.desc": "“자동”은 Obsidian의 밝은 테마 또는 어두운 테마를 따릅니다.",
 	"settings.rutubeAdult.name": "Rutube 성인 동영상 허용",
@@ -67,6 +66,7 @@ const ko: Strings = {
 	"settings.privacy": "플레이어를 불러올 때마다 검색어가 선택한 서비스(Apple/iTunes, Deezer, niconico, Rutube)로 전송됩니다. 빌리빌리 단어는 링크에만 들어갑니다. API 키나 다른 서버는 사용하지 않습니다.",
 
 	"option.auto": "자동",
+	"option.autoCountry": "자동 — {country}",
 	"option.dark": "어둡게",
 	"option.light": "밝게",
 };

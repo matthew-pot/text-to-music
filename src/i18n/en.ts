@@ -46,9 +46,8 @@ const en = {
 	"settings.inline.desc": "Put the words in brackets to use a command in the middle of a sentence: “Listen to @music(Bohemian Rhapsody) now.” It becomes a link to a saved result or to the search page (no player, no search). Full-width brackets （…） also work.",
 	"settings.linkLang.name": "Link text language",
 	"settings.linkLang.desc": "Language of the text shown with players and links.",
-	"settings.appleCountry.name": "Apple Music country",
-	"settings.appleCountry.desc": "Two-letter country code of the Apple Music store used for searching and playing (for example us, gb, jp). Leave empty to follow Obsidian's language (now: {country}).",
-	"error.country": "Enter a two-letter country code (a–z), or leave it empty.",
+	"settings.appleCountry.name": "Apple Music country or region",
+	"settings.appleCountry.desc": "Store used to search and play Apple Music. “Auto” follows Obsidian's language.",
 	"settings.deezerTheme.name": "Deezer player theme",
 	"settings.deezerTheme.desc": "“Auto” follows Obsidian's light or dark theme.",
 	"settings.rutubeAdult.name": "Allow adult videos from Rutube",
@@ -71,6 +70,7 @@ const en = {
 	"settings.privacy": "Each time a player is resolved, your search words are sent to the selected service (Apple/iTunes, Deezer, niconico, Rutube). Bilibili words are only put into a link. No API keys and no other servers are used.",
 
 	"option.auto": "Auto",
+	"option.autoCountry": "Auto — {country}",
 	"option.dark": "Dark",
 	"option.light": "Light",
 } as const;

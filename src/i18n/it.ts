@@ -39,9 +39,8 @@ const it: Strings = {
 	"settings.inline.desc": "Metti le parole tra parentesi per usare un comando a metà frase: «Ascolta @music(Bohemian Rhapsody) ora.» Diventa un link a un risultato salvato o alla pagina di ricerca (nessun lettore, nessuna ricerca). Funzionano anche le parentesi a larghezza piena （…）.",
 	"settings.linkLang.name": "Lingua del testo dei link",
 	"settings.linkLang.desc": "Lingua del testo mostrato con lettori e link.",
-	"settings.appleCountry.name": "Paese di Apple Music",
-	"settings.appleCountry.desc": "Codice paese di due lettere dello store di Apple Music usato per cercare e riprodurre (per esempio it, us, gb). Lascia vuoto per seguire la lingua di Obsidian (ora: {country}).",
-	"error.country": "Inserisci un codice paese di due lettere (a–z) o lascia vuoto.",
+	"settings.appleCountry.name": "Paese o regione di Apple Music",
+	"settings.appleCountry.desc": "Store usato per cercare e riprodurre su Apple Music. «Automatico» segue la lingua di Obsidian.",
 	"settings.deezerTheme.name": "Tema del lettore Deezer",
 	"settings.deezerTheme.desc": "«Automatico» segue il tema chiaro o scuro di Obsidian.",
 	"settings.rutubeAdult.name": "Consenti video per adulti da Rutube",
@@ -64,6 +63,7 @@ const it: Strings = {
 	"settings.privacy": "Ogni volta che un lettore viene risolto, le parole di ricerca vengono inviate al servizio scelto (Apple/iTunes, Deezer, niconico, Rutube). Le parole per Bilibili vengono solo inserite in un link. Non si usano chiavi API né altri server.",
 
 	"option.auto": "Automatico",
+	"option.autoCountry": "Automatico — {country}",
 	"option.dark": "Scuro",
 	"option.light": "Chiaro",
 };

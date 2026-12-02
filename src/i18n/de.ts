@@ -39,9 +39,8 @@ const de: Strings = {
 	"settings.inline.desc": "Setze die Wörter in Klammern, um einen Befehl mitten im Satz zu verwenden: „Hör jetzt @music(Bohemian Rhapsody).“ Daraus wird ein Link zu einem gespeicherten Ergebnis oder zur Suchseite (kein Player, keine Suche). Auch vollbreite Klammern （…） funktionieren.",
 	"settings.linkLang.name": "Sprache des Linktexts",
 	"settings.linkLang.desc": "Sprache des Texts bei Playern und Links.",
-	"settings.appleCountry.name": "Apple-Music-Land",
-	"settings.appleCountry.desc": "Zweibuchstabiger Ländercode des Apple-Music-Stores für Suche und Wiedergabe (zum Beispiel de, us, gb). Leer lassen, um der Sprache von Obsidian zu folgen (derzeit: {country}).",
-	"error.country": "Gib einen zweibuchstabigen Ländercode (a–z) ein oder lass das Feld leer.",
+	"settings.appleCountry.name": "Apple-Music-Land oder -Region",
+	"settings.appleCountry.desc": "Store, in dem Apple Music gesucht und abgespielt wird. „Automatisch“ folgt der Sprache von Obsidian.",
 	"settings.deezerTheme.name": "Design des Deezer-Players",
 	"settings.deezerTheme.desc": "„Automatisch“ folgt dem hellen oder dunklen Design von Obsidian.",
 	"settings.rutubeAdult.name": "Videos für Erwachsene von Rutube erlauben",
@@ -64,6 +63,7 @@ const de: Strings = {
 	"settings.privacy": "Beim Laden eines Players werden deine Suchwörter an den gewählten Dienst gesendet (Apple/iTunes, Deezer, niconico, Rutube). Bilibili-Wörter werden nur in einen Link eingesetzt. Es werden keine API-Schlüssel und keine anderen Server verwendet.",
 
 	"option.auto": "Automatisch",
+	"option.autoCountry": "Automatisch — {country}",
 	"option.dark": "Dunkel",
 	"option.light": "Hell",
 };

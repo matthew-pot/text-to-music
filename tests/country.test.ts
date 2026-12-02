@@ -2,31 +2,44 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { countryForLanguage, effectiveCountry } from "../src/country";
 
-void test("Obsidian's languages map to a store", () => {
-	assert.equal(countryForLanguage("en"), "us");
-	assert.equal(countryForLanguage("ja"), "jp");
-	assert.equal(countryForLanguage("zh"), "cn");
-	assert.equal(countryForLanguage("ko"), "kr");
-	assert.equal(countryForLanguage("uk"), "ua");
-	assert.equal(countryForLanguage("vi"), "vn");
-	assert.equal(countryForLanguage("pt"), "br");
+void test("each language in the table maps to its storefront", () => {
+	const table: Array<[string, string]> = [
+		["en", "us"],
+		["en-GB", "gb"],
+		["de", "de"],
+		["fr", "fr"],
+		["id", "id"],
+		["it", "it"],
+		["ja", "jp"],
+		["ko", "kr"],
+		["pt-BR", "br"],
+		["ru", "ru"],
+		["tr", "tr"],
+		["uk", "ua"],
+		["vi", "vn"],
+		["th", "th"],
+		["ar", "eg"],
+		["pl", "pl"],
+		["he", "il"],
+		["zh", "cn"],
+		["zh-TW", "tw"],
+	];
+	for (const [lang, cc] of table) assert.equal(countryForLanguage(lang), cc, lang);
 });
 
-void test("a region in the code wins", () => {
-	assert.equal(countryForLanguage("en-GB"), "gb");
-	assert.equal(countryForLanguage("pt-BR"), "br");
-	assert.equal(countryForLanguage("pt_PT"), "pt");
-	assert.equal(countryForLanguage("zh-TW"), "tw");
+void test("case and underscores do not matter", () => {
+	assert.equal(countryForLanguage("EN-gb"), "gb");
+	assert.equal(countryForLanguage("pt_BR"), "br");
 	assert.equal(countryForLanguage("zh-Hant"), "tw");
 });
 
-void test("unknown or missing languages fall back to us", () => {
-	assert.equal(countryForLanguage("eo"), "us");
-	assert.equal(countryForLanguage(""), "us");
-	assert.equal(countryForLanguage(null), "us");
+void test("every other language uses US", () => {
+	for (const lang of ["pt", "es", "nl", "sv", "en-AU", "eo", "", null, undefined]) {
+		assert.equal(countryForLanguage(lang), "us", String(lang));
+	}
 });
 
-void test("a country in the setting wins over the language", () => {
+void test("a country chosen in the settings wins over the language", () => {
 	assert.equal(effectiveCountry("gb", "ja"), "gb");
 	assert.equal(effectiveCountry(" DE ", "ja"), "de");
 	assert.equal(effectiveCountry("", "ja"), "jp");

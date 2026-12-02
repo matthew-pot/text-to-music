@@ -42,9 +42,8 @@ const ja: Strings = {
 	"settings.inline.desc": "言葉を括弧で囲むと文の途中でも使えます：「@music(Bohemian Rhapsody)を聴きながら」。保存済みの結果か検索ページへのリンクになります（プレーヤーは出ず、検索もしません）。全角括弧（…）も使えます。",
 	"settings.linkLang.name": "リンク文の言語",
 	"settings.linkLang.desc": "プレーヤーやリンクに表示する文の言語。",
-	"settings.appleCountry.name": "Apple Musicの国",
-	"settings.appleCountry.desc": "検索・再生に使うApple Musicストアの2文字の国コード（例: us, gb, jp）。空欄にするとObsidianの言語に合わせます（現在: {country}）。",
-	"error.country": "2文字の国コード（a–z）を入力するか、空欄にしてください。",
+	"settings.appleCountry.name": "Apple Musicの国・地域",
+	"settings.appleCountry.desc": "Apple Musicの検索と再生に使うストア。「自動」はObsidianの言語に合わせます。",
 	"settings.deezerTheme.name": "Deezerプレーヤーのテーマ",
 	"settings.deezerTheme.desc": "「自動」はObsidianのライト／ダークテーマに合わせます。",
 	"settings.rutubeAdult.name": "Rutubeの成人向け動画を許可",
@@ -67,6 +66,7 @@ const ja: Strings = {
 	"settings.privacy": "プレーヤーを表示するとき、検索語が選んだサービス（Apple/iTunes、Deezer、ニコニコ動画、Rutube）に送信されます。ビリビリ動画の言葉はリンクに入れるだけです。APIキーやほかのサーバーは使いません。",
 
 	"option.auto": "自動",
+	"option.autoCountry": "自動 — {country}",
 	"option.dark": "ダーク",
 	"option.light": "ライト",
 };

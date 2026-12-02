@@ -39,9 +39,8 @@ const es: Strings = {
 	"settings.inline.desc": "Pon las palabras entre paréntesis para usar un comando en mitad de una frase: «Escucha @music(Bohemian Rhapsody) ahora». Se convierte en un enlace a un resultado guardado o a la página de búsqueda (sin reproductor ni búsqueda). También sirven los paréntesis de ancho completo （…）.",
 	"settings.linkLang.name": "Idioma del texto de los enlaces",
 	"settings.linkLang.desc": "Idioma del texto que acompaña a reproductores y enlaces.",
-	"settings.appleCountry.name": "País de Apple Music",
-	"settings.appleCountry.desc": "Código de país de dos letras de la tienda de Apple Music usada para buscar y reproducir (por ejemplo es, us, mx). Déjalo vacío para seguir el idioma de Obsidian (ahora: {country}).",
-	"error.country": "Introduce un código de país de dos letras (a–z) o déjalo vacío.",
+	"settings.appleCountry.name": "País o región de Apple Music",
+	"settings.appleCountry.desc": "Tienda que se usa para buscar y reproducir en Apple Music. «Automático» sigue el idioma de Obsidian.",
 	"settings.deezerTheme.name": "Tema del reproductor de Deezer",
 	"settings.deezerTheme.desc": "«Automático» sigue el tema claro u oscuro de Obsidian.",
 	"settings.rutubeAdult.name": "Permitir vídeos para adultos de Rutube",
@@ -64,6 +63,7 @@ const es: Strings = {
 	"settings.privacy": "Cada vez que se resuelve un reproductor, tus palabras de búsqueda se envían al servicio elegido (Apple/iTunes, Deezer, niconico, Rutube). Las palabras de Bilibili solo se ponen en un enlace. No se usan claves de API ni otros servidores.",
 
 	"option.auto": "Automático",
+	"option.autoCountry": "Automático — {country}",
 	"option.dark": "Oscuro",
 	"option.light": "Claro",
 };

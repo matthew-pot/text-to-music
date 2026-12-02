@@ -39,9 +39,8 @@ const fr: Strings = {
 	"settings.inline.desc": "Mettez les mots entre parenthèses pour utiliser une commande au milieu d’une phrase : « Écoutez @music(Bohemian Rhapsody) maintenant. » Elle devient un lien vers un résultat enregistré ou vers la page de recherche (pas de lecteur, pas de recherche). Les parenthèses pleine chasse （…） fonctionnent aussi.",
 	"settings.linkLang.name": "Langue du texte des liens",
 	"settings.linkLang.desc": "Langue du texte affiché avec les lecteurs et les liens.",
-	"settings.appleCountry.name": "Pays Apple Music",
-	"settings.appleCountry.desc": "Code pays à deux lettres de la boutique Apple Music utilisée pour la recherche et la lecture (par exemple fr, us, ca). Laissez vide pour suivre la langue d’Obsidian (actuellement : {country}).",
-	"error.country": "Saisissez un code pays à deux lettres (a–z) ou laissez le champ vide.",
+	"settings.appleCountry.name": "Pays ou région Apple Music",
+	"settings.appleCountry.desc": "Boutique utilisée pour rechercher et lire sur Apple Music. « Automatique » suit la langue d’Obsidian.",
 	"settings.deezerTheme.name": "Thème du lecteur Deezer",
 	"settings.deezerTheme.desc": "« Automatique » suit le thème clair ou sombre d’Obsidian.",
 	"settings.rutubeAdult.name": "Autoriser les vidéos pour adultes de Rutube",
@@ -64,6 +63,7 @@ const fr: Strings = {
 	"settings.privacy": "Chaque fois qu’un lecteur est résolu, vos mots de recherche sont envoyés au service choisi (Apple/iTunes, Deezer, niconico, Rutube). Les mots pour Bilibili sont seulement placés dans un lien. Aucune clé d’API ni aucun autre serveur n’est utilisé.",
 
 	"option.auto": "Automatique",
+	"option.autoCountry": "Automatique — {country}",
 	"option.dark": "Sombre",
 	"option.light": "Clair",
 };

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cacheKey, formatDuration, parseAppleLookup, parseSearchResponse, searchRequestUrl } from "../src/search";
+import { appleLookupManyUrl, appleSearchStore, cacheKey, formatDuration, parseAppleLookup, parseAppleLookupMany, parseSearchResponse, searchRequestUrl } from "../src/search";
 import { searchPageUrl } from "../src/services";
 
 const o = { appleCountry: "jp", rutubeAllowAdult: false };
@@ -84,4 +84,28 @@ void test("search pages and durations", () => {
 	assert.equal(formatDuration(255), "4:15");
 	assert.equal(formatDuration(3723), "1:02:03");
 	assert.equal(formatDuration(undefined), "");
+});
+
+void test("Korea and Mainland China are searched through another store", () => {
+	assert.equal(appleSearchStore("kr"), "us");
+	assert.equal(appleSearchStore("cn"), "tw");
+	assert.equal(appleSearchStore("jp"), "jp");
+	assert.equal(
+		appleLookupManyUrl(["409076748", "1528831888"], "kr"),
+		"https://itunes.apple.com/lookup?id=409076748,1528831888&country=kr",
+	);
+});
+
+void test("several-ID lookup keeps the search order and drops what the store lacks", () => {
+	const json = {
+		results: [
+			{ wrapperType: "track", kind: "song", trackId: 2, collectionId: 20, trackName: "B", artistName: "y" },
+			{ wrapperType: "track", kind: "song", trackId: 1, collectionId: 10, trackName: "A", artistName: "x" },
+			{ wrapperType: "track", kind: "song", trackId: 3, collectionId: 30, isStreamable: false },
+		],
+	};
+	const out = parseAppleLookupMany(json, "kr", ["1", "4", "2", "3"]);
+	assert.deepEqual(out.map((c) => c.id), ["1", "2"]);
+	assert.equal(out[0].embedUrl, "https://embed.music.apple.com/kr/album/10?i=1");
+	assert.throws(() => parseAppleLookupMany({}, "kr", ["1"]));
 });

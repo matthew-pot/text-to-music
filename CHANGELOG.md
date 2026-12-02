@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- **Apple Music country or region** is now chosen from a list of every country and region with an Apple Music store, shown by name in Obsidian's language. The first entry, **Auto**, shows which store it currently picks.
+- Auto now follows a fixed table: English → United States, English (UK) → United Kingdom, German → Germany, French → France, Indonesian → Indonesia, Italian → Italy, Japanese → Japan, Korean → South Korea, Portuguese (Brazil) → Brazil, Russian → Russia, Turkish → Türkiye, Ukrainian → Ukraine, Vietnamese → Vietnam, Thai → Thailand, Arabic → Egypt, Polish → Poland, Hebrew → Israel, Chinese (Simplified) → Mainland China, Chinese (Traditional) → Taiwan. Every other language, including Spanish and European Portuguese, uses the United States store.
+- South Korea and Mainland China now find songs. Apple's search does not cover these two stores, so the words are searched in another store (United States for South Korea, Taiwan for Mainland China) and only results available in the chosen store are kept, with their local names.
+
 ## 0.3.0
 
 - **Apple Music country follows Obsidian's language** when the setting is left empty (the new default): English → `us`, Japanese → `jp`, Brazilian Portuguese → `br`, Traditional Chinese → `tw`, and so on. A region in the language code wins (`en-GB` → `gb`). Before, the default was always `jp`.

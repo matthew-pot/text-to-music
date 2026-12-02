@@ -39,9 +39,8 @@ const vi: Strings = {
 	"settings.inline.desc": "Đặt từ khóa trong ngoặc để dùng lệnh giữa câu: “Hãy nghe @music(Bohemian Rhapsody) ngay.” Lệnh sẽ thành liên kết đến kết quả đã lưu hoặc trang tìm kiếm (không có trình phát, không tìm kiếm). Ngoặc toàn chiều rộng （…） cũng dùng được.",
 	"settings.linkLang.name": "Ngôn ngữ văn bản liên kết",
 	"settings.linkLang.desc": "Ngôn ngữ của văn bản hiện cùng trình phát và liên kết.",
-	"settings.appleCountry.name": "Quốc gia Apple Music",
-	"settings.appleCountry.desc": "Mã quốc gia hai chữ cái của cửa hàng Apple Music dùng để tìm và phát (ví dụ vn, us, jp). Để trống để theo ngôn ngữ của Obsidian (hiện tại: {country}).",
-	"error.country": "Nhập mã quốc gia hai chữ cái (a–z) hoặc để trống.",
+	"settings.appleCountry.name": "Quốc gia hoặc khu vực Apple Music",
+	"settings.appleCountry.desc": "Cửa hàng dùng để tìm và phát Apple Music. “Tự động” theo ngôn ngữ của Obsidian.",
 	"settings.deezerTheme.name": "Giao diện trình phát Deezer",
 	"settings.deezerTheme.desc": "“Tự động” theo giao diện sáng hoặc tối của Obsidian.",
 	"settings.rutubeAdult.name": "Cho phép video người lớn từ Rutube",
@@ -64,6 +63,7 @@ const vi: Strings = {
 	"settings.privacy": "Mỗi khi tải một trình phát, từ khóa tìm kiếm của bạn được gửi đến dịch vụ đã chọn (Apple/iTunes, Deezer, niconico, Rutube). Từ khóa cho Bilibili chỉ được đặt vào liên kết. Không dùng khóa API hay máy chủ nào khác.",
 
 	"option.auto": "Tự động",
+	"option.autoCountry": "Tự động — {country}",
 	"option.dark": "Tối",
 	"option.light": "Sáng",
 };

@@ -42,9 +42,8 @@ const zh: Strings = {
 	"settings.inline.desc": "将文字放在括号中即可在句子中间使用命令：“现在听 @music(Bohemian Rhapsody) 吧。”它会变成指向已保存结果或搜索页面的链接（不显示播放器，也不搜索）。全角括号（…）也可以使用。",
 	"settings.linkLang.name": "链接文字语言",
 	"settings.linkLang.desc": "播放器和链接旁显示文字的语言。",
-	"settings.appleCountry.name": "Apple Music 国家/地区",
-	"settings.appleCountry.desc": "用于搜索和播放的 Apple Music 商店的两字母国家/地区代码（例如 cn、us、tw）。留空则跟随 Obsidian 的语言（当前：{country}）。",
-	"error.country": "请输入两字母的国家/地区代码（a–z），或留空。",
+	"settings.appleCountry.name": "Apple Music 国家或地区",
+	"settings.appleCountry.desc": "用于搜索和播放 Apple Music 的商店。“自动”跟随 Obsidian 的语言。",
 	"settings.deezerTheme.name": "Deezer 播放器主题",
 	"settings.deezerTheme.desc": "“自动”跟随 Obsidian 的浅色或深色主题。",
 	"settings.rutubeAdult.name": "允许 Rutube 的成人视频",
@@ -67,6 +66,7 @@ const zh: Strings = {
 	"settings.privacy": "每次加载播放器时，搜索词会发送给所选服务（Apple/iTunes、Deezer、niconico、Rutube）。哔哩哔哩的文字只会放入链接。不使用 API 密钥，也不使用其他服务器。",
 
 	"option.auto": "自动",
+	"option.autoCountry": "自动 — {country}",
 	"option.dark": "深色",
 	"option.light": "浅色",
 };
