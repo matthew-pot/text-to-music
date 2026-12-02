@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1
+
+- Fixes the scorecard warning "Uses document.createElement instead of Obsidian's createEl helpers": the page preview's `<webview>` is now created with `createEl()`, fully set up before it is put in the page, so it still uses its own separate session. No change in behaviour.
+
 ## 0.7.0
 
 - **Amazon Music (`@amusic`).** Words become a link to Amazon Music's search page. ASINs and Amazon Music track or album links show Amazon's embedded player (previews play without signing in).

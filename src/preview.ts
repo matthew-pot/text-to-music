@@ -19,11 +19,6 @@ const SCALE = 0.5;
 /** Separate, in-memory session: nothing the previews set is kept or shared with Obsidian. */
 const PARTITION = "text-to-music-preview";
 
-/** The part of Electron's <webview> element that is used here. */
-interface WebviewElement extends HTMLElement {
-	setAudioMuted?(muted: boolean): void;
-}
-
 export interface LinkCardOptions {
 	url: string;
 	/** Text of the link, e.g. "Search “Lemon” on Spotify". */
@@ -79,13 +74,15 @@ export function renderLinkCard(parent: HTMLElement, o: LinkCardOptions): () => v
 			"--ttmu-preview-scale": String(SCALE),
 			"--ttmu-preview-inner-height": `${PREVIEW_HEIGHT / SCALE}px`,
 		});
-		let view: WebviewElement | null = null;
+		let view: HTMLElementTagNameMap["webview"] | null = null;
 		cleanups.push(
 			o.whenVisible(area, () => {
-				const v: WebviewElement = area.doc.createElement("webview");
-				v.addClass("ttmu-card-webview");
-				v.setAttribute("partition", PARTITION);
-				v.setAttribute("src", o.url);
+				// Created detached, with all its attributes, and only then put in
+				// the page: a <webview> takes its partition when it is attached.
+				const v = createEl("webview", {
+					cls: "ttmu-card-webview",
+					attr: { partition: PARTITION, src: o.url },
+				});
 				// A preview must never play sound.
 				v.addEventListener("dom-ready", () => v.setAudioMuted?.(true));
 				frame.appendChild(v);

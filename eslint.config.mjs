@@ -21,7 +21,10 @@ export default defineConfig([
 	{
 		files: ["**/*.ts"],
 		plugins: { "@typescript-eslint": tseslint.plugin },
-		rules: { "@typescript-eslint/no-require-imports": "error" },
+		rules: {
+			"@typescript-eslint/no-require-imports": "error",
+			"obsidianmd/prefer-create-el": "error",
+		},
 	},
 	{
 		languageOptions: {
