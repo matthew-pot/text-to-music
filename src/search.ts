@@ -144,6 +144,8 @@ export const APPLE_SEARCH_VIA: Readonly<Record<string, string>> = {
 	// Mainland China: Taiwan finds Chinese titles written in simplified
 	// characters too, and most of its results are available in China
 	// (周杰伦 晴天: 7 of 10 from Taiwan, 0 of 10 from Hong Kong).
+	// A purely technical choice with no political intent; search Mainland
+	// China directly as soon as Apple's search API covers it.
 	cn: "tw",
 };
 

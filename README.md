@@ -117,7 +117,13 @@ Apple Music searches and plays from one country's store. Choose it under *Settin
 | Chinese (Traditional) (`zh-TW`) | Taiwan |
 | Any other language (including Spanish and European Portuguese) | United States |
 
-Apple's search does not cover the South Korea and Mainland China stores. For those two, the words are searched in another store (United States for South Korea, Taiwan for Mainland China), and only the results available in the chosen store are shown.
+Apple's search does not cover the South Korea and Mainland China stores. For those two, the words are searched in another store (United States for South Korea, Taiwan for Mainland China), and only the results available in the chosen store are shown. The player and the song itself always come from the store you chose.
+
+> **Note on Mainland China and Taiwan.** Searching the Taiwan store for Mainland China is a purely technical workaround and carries no political intent. Apple's public search API returns no songs for the Mainland China store, so another store has to be searched in its place. Taiwan was chosen only because it gave the best results in testing: it finds Chinese titles written in simplified characters, and most of its results are also available in Mainland China (for example, 7 of 10 results for "周杰伦 晴天", against 0 of 10 from Hong Kong). If Apple's search starts to cover Mainland China, the plugin will search it directly.
+>
+> 关于中国大陆与台湾：在中国大陆的设置下借用台湾商店进行搜索，纯属技术上的变通办法，不含任何政治意图。Apple 的公开搜索 API 无法检索中国大陆商店的歌曲，只能借用其他商店搜索，再仅保留中国大陆商店中有的结果。选择台湾仅因为测试中效果最好。
+>
+> 關於中國大陸與台灣：在中國大陸的設定下借用台灣商店進行搜尋，純屬技術上的變通辦法，不含任何政治意圖。
 
 ### Choosing a different result
 
