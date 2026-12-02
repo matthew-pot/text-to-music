@@ -61,6 +61,10 @@ width half
 ```
 ````
 
+### Changing the triggers
+
+Every trigger can be renamed under *Settings → Text to Music → Triggers*, in any of the plugin's 15 interface languages. Write the names for a service separated by commas, for example `am, applemusic` for Apple Music: `@am Queen Bohemian Rhapsody`, `@applemusic(Bohemian Rhapsody)` and ```` ```am ```` code blocks then work, and `@music` no longer does. Letters of any script, digits, `-` and `_` are allowed; upper and lower case are the same. A name used by another service is refused with a message, and *Reset all triggers* restores the built-in names.
+
 ### Inside a sentence
 
 Put the words in brackets after the trigger to use it in the middle of a sentence. It becomes a small link (no player), to the saved result if there is one, otherwise to the service's search page. In-sentence links never search on their own.

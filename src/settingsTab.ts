@@ -120,7 +120,9 @@ export class TextToMusicSettingTab extends PluginSettingTab {
 	getSettingDefinitions(): SettingDefinitionItem[] {
 		const p = this.plugin;
 		const lang = p.uiLang();
-		const tr = (k: I18nKey, v?: Record<string, string | number>) => t(lang, k, v);
+		// Examples in the texts use the current trigger names (`@{apple}` → `@music`).
+		const names = { apple: effectiveTriggers("apple", p.settings.triggers)[0], rutube: effectiveTriggers("rutube", p.settings.triggers)[0] };
+		const tr = (k: I18nKey, v?: Record<string, string | number>) => t(lang, k, { ...names, ...v });
 
 		const countryOptions = this.countryOptions(lang);
 		const langOptions: Record<string, string> = { auto: tr("option.auto") };

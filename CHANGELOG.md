@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1
+
+- The examples in the settings (*How triggers work*, *Commands inside sentences*) and in the "put the cursor on a media line" notice now show the trigger names you set, instead of always `@music`.
+- README: how to rename the triggers.
+
 ## 0.6.0
 
 - **New trigger `@spotify`.** Words become a link to the search page of Spotify's web player (`open.spotify.com/search/…`), which opens in the default browser: Spotify's search needs an API key, so nothing is searched in the background. A Spotify link, a `spotify:track:…` URI or a track ID shows Spotify's embedded player (tracks, albums, playlists, artists and podcasts); previews play without signing in.

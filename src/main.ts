@@ -204,7 +204,7 @@ export default class TextToMusicPlugin extends Plugin implements RenderHost {
 		const ui = this.uiLang();
 		const target = this.currentTarget();
 		if (!target) {
-			new Notice(t(ui, "notice.noDirective"));
+			new Notice(t(ui, "notice.noDirective", { apple: effectiveTriggers("apple", this.settings.triggers)[0] }));
 			return;
 		}
 		const c = classify(target.service, target.query, this.appleCountry());
