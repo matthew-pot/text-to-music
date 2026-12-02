@@ -9,6 +9,6 @@ import { requestUrl, RequestUrlResponse } from "obsidian";
 export function httpGet(url: string, version: string, accept = "application/json"): Promise<RequestUrlResponse> {
 	return requestUrl({
 		url,
-		headers: { "User-Agent": `ObsidianTextToMedia/${version}`, Accept: accept },
+		headers: { "User-Agent": `ObsidianTextToMusic/${version}`, Accept: accept },
 	});
 }

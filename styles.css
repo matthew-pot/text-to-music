@@ -1,10 +1,10 @@
-/* Text to Media */
-.ttmd-container {
+/* Text to Music */
+.ttmu-container {
 	margin: 0.5em 0;
 }
-.ttmd-player {
-	height: var(--ttmd-height, 360px);
-	width: var(--ttmd-width, 100%);
+.ttmu-player {
+	height: var(--ttmu-height, 360px);
+	width: var(--ttmu-width, 100%);
 	min-width: 200px;
 	max-width: 100%;
 	border: 1px solid var(--background-modifier-border);
@@ -12,14 +12,14 @@
 	overflow: hidden;
 	background: var(--background-secondary);
 }
-.ttmd-iframe {
+.ttmu-iframe {
 	display: block;
 	width: 100%;
 	height: 100%;
 	border: 0;
 }
-.ttmd-placeholder,
-.ttmd-message {
+.ttmu-placeholder,
+.ttmu-message {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5em;
@@ -31,68 +31,68 @@
 	color: var(--text-muted);
 	font-size: var(--font-ui-small);
 }
-.ttmd-message {
+.ttmu-message {
 	flex-direction: column;
 }
-.ttmd-placeholder-icon {
+.ttmu-placeholder-icon {
 	display: inline-flex;
 }
-.ttmd-spinner {
+.ttmu-spinner {
 	width: 1em;
 	height: 1em;
 	border: 2px solid var(--background-modifier-border);
 	border-top-color: var(--interactive-accent);
 	border-radius: 50%;
-	animation: ttmd-spin 0.8s linear infinite;
+	animation: ttmu-spin 0.8s linear infinite;
 }
-@keyframes ttmd-spin {
+@keyframes ttmu-spin {
 	to {
 		transform: rotate(360deg);
 	}
 }
-.ttmd-link-row {
+.ttmu-link-row {
 	margin-top: 0.25em;
 	font-size: var(--font-ui-small);
 }
-.ttmd-link-row:empty,
-.ttmd-notes:empty {
+.ttmu-link-row:empty,
+.ttmu-notes:empty {
 	display: none;
 }
-.ttmd-note,
-.ttmd-error {
+.ttmu-note,
+.ttmu-error {
 	color: var(--text-muted);
 	font-size: var(--font-ui-smaller);
 }
 /* In-sentence command: @music(Lemon) */
-.ttmd-inline-link {
+.ttmu-inline-link {
 	white-space: nowrap;
 }
-.ttmd-inline-icon {
+.ttmu-inline-icon {
 	display: inline-flex;
 	vertical-align: -0.15em;
 	margin-right: 0.1em;
 }
-.ttmd-inline-icon svg {
+.ttmu-inline-icon svg {
 	width: 0.95em;
 	height: 0.95em;
 }
-.ttmd-live {
+.ttmu-live {
 	cursor: text;
 }
-.ttmd-text > p:first-child {
+.ttmu-text > p:first-child {
 	margin-top: 0;
 }
 /* Modals */
-.ttmd-suggestion {
+.ttmu-suggestion {
 	display: flex;
 	gap: 0.6em;
 	align-items: center;
 }
-.ttmd-suggestion-icon {
+.ttmu-suggestion-icon {
 	display: inline-flex;
 	color: var(--text-muted);
 }
-.ttmd-suggestion-note {
+.ttmu-suggestion-note {
 	color: var(--text-muted);
 	font-size: var(--font-ui-smaller);
 }

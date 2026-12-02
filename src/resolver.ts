@@ -24,7 +24,7 @@ import {
 } from "./search";
 import { isResolved, isShortUrl } from "./cache";
 import type { Candidate, ServiceId } from "./services";
-import type { CacheValue, ResolvedEntry, TextToMediaSettings } from "./settings";
+import type { CacheValue, ResolvedEntry, TextToMusicSettings } from "./settings";
 
 const MIN_INTERVAL_MS = 1000;
 /** Saves are debounced: many players may resolve at once when a note opens. */
@@ -56,7 +56,7 @@ export class Resolver {
 	private saveTimer: number | null = null;
 
 	constructor(
-		private getSettings: () => TextToMediaSettings,
+		private getSettings: () => TextToMusicSettings,
 		private cache: Record<string, CacheValue>,
 		private save: () => Promise<void>,
 		private version: string,

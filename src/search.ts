@@ -37,7 +37,7 @@ export function searchRequestUrl(service: SearchableService, query: string, o: S
 			return (
 				"https://snapshot.search.nicovideo.jp/api/v2/snapshot/video/contents/search" +
 				`?q=${q}&targets=title,tags&fields=contentId,title,viewCounter,lengthSeconds` +
-				`&_sort=-viewCounter&_limit=${MAX_CANDIDATES}&_context=text-to-media`
+				`&_sort=-viewCounter&_limit=${MAX_CANDIDATES}&_context=text-to-music`
 			);
 		case "rutube":
 			return `https://rutube.ru/api/search/video/?query=${q}`;

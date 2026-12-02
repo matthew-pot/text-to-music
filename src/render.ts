@@ -11,11 +11,11 @@ import type { Resolver } from "./resolver";
 import { isSearchable } from "./search";
 import { getService, Media, MediaKind, playerUrl, searchPageUrl, ServiceId, SERVICES } from "./services";
 import { MUSIC_HEIGHT, parseSize, playerSize, SizeSpec } from "./size";
-import type { TextToMediaSettings } from "./settings";
+import type { TextToMusicSettings } from "./settings";
 import { extractStartTime } from "./startTime";
 
 export interface RenderHost {
-	settings: TextToMediaSettings;
+	settings: TextToMusicSettings;
 	resolver: Resolver;
 	uiLang(): Lang;
 	linkLang(): Lang;
@@ -71,11 +71,11 @@ function expectedKind(service: ServiceId): MediaKind {
 	return "video";
 }
 
-function sizeFor(spec: SizeSpec, service: ServiceId, kind: MediaKind, s: TextToMediaSettings) {
+function sizeFor(spec: SizeSpec, service: ServiceId, kind: MediaKind, s: TextToMusicSettings) {
 	return playerSize(spec, { video: isVideo(service, kind), musicHeight: musicHeight(service, kind) }, s.videoHeight);
 }
 
-function deezerTheme(s: TextToMediaSettings): "dark" | "light" {
+function deezerTheme(s: TextToMusicSettings): "dark" | "light" {
 	if (s.deezerTheme !== "auto") return s.deezerTheme;
 	return activeDocument.body.hasClass("theme-dark") ? "dark" : "light";
 }
@@ -143,9 +143,9 @@ export function renderPlayer(parent: HTMLElement, d: MediaDirective, host: Rende
 	const s = host.settings;
 	const ui = host.uiLang();
 	const lang = host.linkLang();
-	const root = parent.createDiv({ cls: "ttmd-container" });
-	root.dataset.ttmdService = d.service;
-	root.dataset.ttmdQuery = d.query;
+	const root = parent.createDiv({ cls: "ttmu-container" });
+	root.dataset.ttmuService = d.service;
+	root.dataset.ttmuQuery = d.query;
 	let alive = true;
 	const cleanups: Array<() => void> = [() => (alive = false)];
 
@@ -154,7 +154,7 @@ export function renderPlayer(parent: HTMLElement, d: MediaDirective, host: Rende
 	root.addEventListener("focusin", remember);
 
 	if (d.query === "") {
-		root.createDiv({ cls: "ttmd-error", text: t(ui, "error.noQuery") });
+		root.createDiv({ cls: "ttmu-error", text: t(ui, "error.noQuery") });
 		return () => {};
 	}
 
@@ -166,23 +166,23 @@ export function renderPlayer(parent: HTMLElement, d: MediaDirective, host: Rende
 
 	// ---- building blocks ----
 	let box: HTMLElement | null = null;
-	const linkRow = root.createDiv({ cls: "ttmd-link-row" });
-	const notes = root.createDiv({ cls: "ttmd-notes" });
+	const linkRow = root.createDiv({ cls: "ttmu-link-row" });
+	const notes = root.createDiv({ cls: "ttmu-notes" });
 
 	const ensureBox = (service: ServiceId, kind: MediaKind): HTMLElement => {
 		if (!box) {
-			box = createDiv({ cls: "ttmd-player" });
+			box = createDiv({ cls: "ttmu-player" });
 			root.insertBefore(box, linkRow);
 		}
 		const size = sizeFor(spec, service, kind, s);
-		box.setCssProps({ "--ttmd-height": `${size.heightPx}px`, "--ttmd-width": size.width });
+		box.setCssProps({ "--ttmu-height": `${size.heightPx}px`, "--ttmu-width": size.width });
 		return box;
 	};
 
 	const setLink = (text: string, href: string) => {
 		linkRow.empty();
 		linkRow.createEl("a", {
-			cls: "external-link ttmd-link",
+			cls: "external-link ttmu-link",
 			text,
 			href,
 			attr: { target: "_blank", rel: "noopener noreferrer" },
@@ -191,9 +191,9 @@ export function renderPlayer(parent: HTMLElement, d: MediaDirective, host: Rende
 
 	const writeNotes = (service: ServiceId) => {
 		notes.empty();
-		if (spec.unrecognized) notes.createDiv({ cls: "ttmd-note", text: t(ui, "error.optionsUnreadable") });
+		if (spec.unrecognized) notes.createDiv({ cls: "ttmu-note", text: t(ui, "error.optionsUnreadable") });
 		if (optionStart !== null && !getService(service).video) {
-			notes.createDiv({ cls: "ttmd-note", text: t(ui, "error.startUnsupported") });
+			notes.createDiv({ cls: "ttmu-note", text: t(ui, "error.startUnsupported") });
 		}
 	};
 
@@ -203,7 +203,7 @@ export function renderPlayer(parent: HTMLElement, d: MediaDirective, host: Rende
 		b.empty();
 		const title = m.title ?? m.id;
 		b.createEl("iframe", {
-			cls: "ttmd-iframe",
+			cls: "ttmu-iframe",
 			attr: {
 				src: playerUrl(m, { theme: deezerTheme(s), startSec: getService(m.service).video ? start : null }),
 				loading: "lazy",
@@ -222,7 +222,7 @@ export function renderPlayer(parent: HTMLElement, d: MediaDirective, host: Rende
 		if (!alive) return;
 		const b = ensureBox(service, kind);
 		b.empty();
-		const msg = b.createDiv({ cls: "ttmd-message" });
+		const msg = b.createDiv({ cls: "ttmu-message" });
 		msg.createDiv({ text: message });
 		if (retry) {
 			const btn = msg.createEl("button", { text: t(ui, "button.retry") });
@@ -237,10 +237,10 @@ export function renderPlayer(parent: HTMLElement, d: MediaDirective, host: Rende
 	const showPending = (service: ServiceId, kind: MediaKind, searching: boolean) => {
 		const b = ensureBox(service, kind);
 		b.empty();
-		const ph = b.createDiv({ cls: "ttmd-placeholder" });
-		setIcon(ph.createSpan({ cls: "ttmd-placeholder-icon" }), getService(service).icon);
+		const ph = b.createDiv({ cls: "ttmu-placeholder" });
+		setIcon(ph.createSpan({ cls: "ttmu-placeholder-icon" }), getService(service).icon);
 		if (searching) {
-			ph.createSpan({ cls: "ttmd-spinner" });
+			ph.createSpan({ cls: "ttmu-spinner" });
 			ph.createSpan({ text: t(ui, "state.searching", { service: serviceName(ui, service) }) });
 		} else {
 			ph.createSpan({ text: t(lang, "link.withService", { text: d.query, service: serviceName(lang, service) }) });
@@ -261,8 +261,8 @@ export function renderPlayer(parent: HTMLElement, d: MediaDirective, host: Rende
 		showMedia(p.media);
 	} else if (c.type === "unsupportedUrl") {
 		setLink(c.url, c.url);
-		notes.createDiv({ cls: "ttmd-note", text: t(ui, "error.urlUnsupported") });
-		if (spec.unrecognized) notes.createDiv({ cls: "ttmd-note", text: t(ui, "error.optionsUnreadable") });
+		notes.createDiv({ cls: "ttmu-note", text: t(ui, "error.urlUnsupported") });
+		if (spec.unrecognized) notes.createDiv({ cls: "ttmu-note", text: t(ui, "error.optionsUnreadable") });
 	} else if (c.type === "appleId") {
 		showPending("apple", "song", false);
 		setLink(linkText(lang, "apple", c.id), `https://music.apple.com/${s.appleCountry}/song/${c.id}`);
@@ -366,13 +366,13 @@ function inlineTarget(d: { service: ServiceId; query: string }, host: RenderHost
 export function renderInlineLink(d: InlineDirective, host: RenderHost): HTMLElement {
 	const target = inlineTarget(d, host);
 	const a = createEl("a", {
-		cls: "external-link ttmd-inline-link",
+		cls: "external-link ttmu-inline-link",
 		href: target.href,
 		attr: { target: "_blank", rel: "noopener noreferrer", title: target.label, "aria-label": target.label },
 	});
-	a.dataset.ttmdService = d.service;
-	a.dataset.ttmdQuery = d.query;
-	setIcon(a.createSpan({ cls: "ttmd-inline-icon" }), getService(target.service).icon);
+	a.dataset.ttmuService = d.service;
+	a.dataset.ttmuQuery = d.query;
+	setIcon(a.createSpan({ cls: "ttmu-inline-icon" }), getService(target.service).icon);
 	a.createSpan({ text: d.query });
 	return a;
 }
@@ -383,9 +383,9 @@ export function renderInlineLink(d: InlineDirective, host: RenderHost): HTMLElem
  * pointing at the search page without re-rendering the whole note.
  */
 export function refreshInlineLinks(root: ParentNode, host: RenderHost): void {
-	for (const a of Array.from(root.querySelectorAll<HTMLAnchorElement>("a.ttmd-inline-link"))) {
-		const service = a.dataset.ttmdService as ServiceId | undefined;
-		const query = a.dataset.ttmdQuery;
+	for (const a of Array.from(root.querySelectorAll<HTMLAnchorElement>("a.ttmu-inline-link"))) {
+		const service = a.dataset.ttmuService as ServiceId | undefined;
+		const query = a.dataset.ttmuQuery;
 		if (!service || query === undefined || !(service in SERVICES)) continue;
 		const target = inlineTarget({ service, query }, host);
 		if (a.getAttribute("href") === target.href) continue;
@@ -400,7 +400,7 @@ export function refreshInlineLinks(root: ParentNode, host: RenderHost): void {
  * carries it), leaving every other player untouched.
  */
 export function retintDeezerPlayers(root: ParentNode, theme: "dark" | "light"): void {
-	for (const f of Array.from(root.querySelectorAll<HTMLIFrameElement>("iframe.ttmd-iframe"))) {
+	for (const f of Array.from(root.querySelectorAll<HTMLIFrameElement>("iframe.ttmu-iframe"))) {
 		const src = f.getAttribute("src") ?? "";
 		const next = src.replace(/^(https:\/\/widget\.deezer\.com\/widget\/)(?:dark|light)\//, `$1${theme}/`);
 		if (next !== src) f.setAttribute("src", next);
@@ -408,6 +408,6 @@ export function retintDeezerPlayers(root: ParentNode, theme: "dark" | "light"): 
 }
 
 /** The Deezer theme in effect: the setting, or Obsidian's light/dark theme. */
-export function currentDeezerTheme(s: TextToMediaSettings): "dark" | "light" {
+export function currentDeezerTheme(s: TextToMusicSettings): "dark" | "light" {
 	return deezerTheme(s);
 }

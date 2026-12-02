@@ -21,9 +21,12 @@ import { sanitizeCache } from "./cache";
 import { Resolver } from "./resolver";
 import { formatDuration, isSearchable } from "./search";
 import { Candidate, getService, SERVICE_IDS, ServiceId } from "./services";
-import { COUNTRY_RE, DEFAULT_SETTINGS, PluginData, TextToMediaSettings } from "./settings";
-import { TextToMediaSettingTab } from "./settingsTab";
+import { COUNTRY_RE, DEFAULT_SETTINGS, PluginData, TextToMusicSettings } from "./settings";
+import { TextToMusicSettingTab } from "./settingsTab";
 import { effectiveTriggers, sanitizeOverrides, TRIGGER_TARGETS } from "./triggers";
+
+/** Plugin ID used up to 0.1.1, when the plugin was called "Text to Media". */
+const OLD_PLUGIN_ID = "text-to-media";
 
 /** A directive the commands act on: which service, which words. */
 interface Target {
@@ -31,8 +34,8 @@ interface Target {
 	query: string;
 }
 
-export default class TextToMediaPlugin extends Plugin implements RenderHost {
-	settings: TextToMediaSettings = { ...DEFAULT_SETTINGS };
+export default class TextToMusicPlugin extends Plugin implements RenderHost {
+	settings: TextToMusicSettings = { ...DEFAULT_SETTINGS };
 	resolver!: Resolver;
 	private data: PluginData = { settings: this.settings, resolveCache: {} };
 	/** Bumped when views must re-render (settings change, new pick, cache cleared). */
@@ -61,7 +64,7 @@ export default class TextToMediaPlugin extends Plugin implements RenderHost {
 			() => this.refreshInlineLinksSoon(),
 		);
 
-		this.addSettingTab(new TextToMediaSettingTab(this.app, this));
+		this.addSettingTab(new TextToMusicSettingTab(this.app, this));
 
 		// Reading mode: `@trigger words` at line start, `@trigger(words)` in sentences
 		this.registerMarkdownPostProcessor(makeReadingModeProcessor(this.app, this));
@@ -256,7 +259,7 @@ export default class TextToMediaPlugin extends Plugin implements RenderHost {
 						});
 					} catch (e) {
 						// e.g. another plugin already owns this code block language
-						console.warn(`[text-to-media] could not register code block "${name}"`, e);
+						console.warn(`[text-to-music] could not register code block "${name}"`, e);
 					}
 				}
 			}
@@ -264,7 +267,7 @@ export default class TextToMediaPlugin extends Plugin implements RenderHost {
 	}
 
 	private async loadPluginData() {
-		const raw = ((await this.loadData()) ?? {}) as Partial<PluginData>;
+		const raw = ((await this.loadData()) ?? (await this.dataFromOldId()) ?? {}) as Partial<PluginData>;
 		this.settings = Object.assign({}, DEFAULT_SETTINGS, raw.settings ?? {});
 		const s = this.settings;
 		if (typeof s.appleCountry !== "string" || !COUNTRY_RE.test(s.appleCountry)) {
@@ -278,6 +281,25 @@ export default class TextToMediaPlugin extends Plugin implements RenderHost {
 		s.triggers = sanitizeOverrides(s.triggers);
 		configureTriggers(s.triggers);
 		this.data = { settings: s, resolveCache: sanitizeCache(raw.resolveCache) };
+	}
+
+	/**
+	 * Until 0.1.1 the plugin was called "Text to Media" with the ID
+	 * `text-to-media`. On the first start under the new ID, settings and saved
+	 * results are taken over from the old folder (it is left in place).
+	 */
+	private async dataFromOldId(): Promise<unknown> {
+		const path = `${this.app.vault.configDir}/plugins/${OLD_PLUGIN_ID}/data.json`;
+		try {
+			if (!(await this.app.vault.adapter.exists(path))) return null;
+			const data: unknown = JSON.parse(await this.app.vault.adapter.read(path));
+			if (!data || typeof data !== "object") return null;
+			await this.saveData(data);
+			return data;
+		} catch (e) {
+			console.warn("[text-to-music] could not read the settings of Text to Media", e);
+			return null;
+		}
 	}
 
 	private async persist() {
@@ -355,7 +377,7 @@ function directiveAt(editor: Editor): Target | null {
 class ServiceModal extends SuggestModal<ServiceId> {
 	constructor(
 		app: App,
-		private plugin: TextToMediaPlugin,
+		private plugin: TextToMusicPlugin,
 		private onPick: (service: ServiceId) => void,
 	) {
 		super(app);
@@ -377,12 +399,12 @@ class ServiceModal extends SuggestModal<ServiceId> {
 	}
 
 	renderSuggestion(id: ServiceId, el: HTMLElement): void {
-		el.addClass("ttmd-suggestion");
-		setIcon(el.createSpan({ cls: "ttmd-suggestion-icon" }), getService(id).icon);
+		el.addClass("ttmu-suggestion");
+		setIcon(el.createSpan({ cls: "ttmu-suggestion-icon" }), getService(id).icon);
 		const body = el.createDiv();
 		body.createDiv({ text: this.name(id) });
 		body.createDiv({
-			cls: "ttmd-suggestion-note",
+			cls: "ttmu-suggestion-note",
 			text: `@${effectiveTriggers(id, this.plugin.settings.triggers)[0]}`,
 		});
 	}
@@ -398,7 +420,7 @@ type ResultItem = { kind: "candidate"; candidate: Candidate } | { kind: "researc
 class ChooseResultModal extends SuggestModal<ResultItem> {
 	constructor(
 		app: App,
-		private plugin: TextToMediaPlugin,
+		private plugin: TextToMusicPlugin,
 		private service: ServiceId,
 		private query: string,
 	) {
@@ -418,21 +440,21 @@ class ChooseResultModal extends SuggestModal<ResultItem> {
 
 	renderSuggestion(item: ResultItem, el: HTMLElement): void {
 		const ui = this.plugin.uiLang();
-		el.addClass("ttmd-suggestion");
+		el.addClass("ttmu-suggestion");
 		if (item.kind === "research") {
-			setIcon(el.createSpan({ cls: "ttmd-suggestion-icon" }), "refresh-cw");
+			setIcon(el.createSpan({ cls: "ttmu-suggestion-icon" }), "refresh-cw");
 			el.createDiv({ text: t(ui, "modal.research") });
 			return;
 		}
 		const c = item.candidate;
 		const pick = this.plugin.resolver.entry(this.service, this.query)?.pick;
 		const current = pick !== undefined && pick.service === c.service && pick.id === c.id;
-		setIcon(el.createSpan({ cls: "ttmd-suggestion-icon" }), current ? "check" : getService(c.service).icon);
+		setIcon(el.createSpan({ cls: "ttmu-suggestion-icon" }), current ? "check" : getService(c.service).icon);
 		const body = el.createDiv();
 		body.createDiv({ text: c.title ?? c.id });
 		const meta = [c.artist, formatDuration(c.duration)].filter((x) => x).join(" · ");
 		const note = current ? [meta, t(ui, "modal.current")].filter((x) => x).join(" — ") : meta;
-		if (note) body.createDiv({ cls: "ttmd-suggestion-note", text: note });
+		if (note) body.createDiv({ cls: "ttmu-suggestion-note", text: note });
 	}
 
 	onChooseSuggestion(item: ResultItem): void {

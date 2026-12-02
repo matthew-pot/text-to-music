@@ -1,4 +1,4 @@
-# Text to Media
+# Text to Music
 
 **English** | [日本語](README.ja.md)
 
@@ -14,11 +14,13 @@ An [Obsidian](https://obsidian.md) plugin that takes a song or video title writt
 
 The plugin searches the service's public search, takes the top hit, **saves (pins) that result**, and embeds the player. The note looks the same tomorrow as it does today: a pinned result is never searched again on its own.
 
+> Formerly **Text to Media** (until 0.1.1). Upgrading: install Text to Music, enable it, then remove Text to Media; settings and saved results are taken over on the first start.
+
 ## Installation
 
 Requires Obsidian 1.13.0 or later. Works on desktop and mobile.
 
-Download `main.js`, `manifest.json` and `styles.css` from [Releases](https://github.com/matthew-pot/text-to-media/releases), put them in `.obsidian/plugins/text-to-media/` inside your vault, and enable **Text to Media** under *Settings → Community plugins*.
+Download `main.js`, `manifest.json` and `styles.css` from [Releases](https://github.com/matthew-pot/text-to-music/releases), put them in `.obsidian/plugins/text-to-music/` inside your vault, and enable **Text to Music** under *Settings → Community plugins*.
 
 ## Services
 

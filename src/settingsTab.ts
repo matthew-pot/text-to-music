@@ -6,9 +6,9 @@
 
 import { App, PluginSettingTab, SettingDefinitionItem } from "obsidian";
 import { I18nKey, LANG_NAMES, SUPPORTED_LANGS, t } from "./i18n";
-import type TextToMediaPlugin from "./main";
+import type TextToMusicPlugin from "./main";
 import { getService, ServiceId } from "./services";
-import { COUNTRY_RE, DEFAULT_SETTINGS, TextToMediaSettings } from "./settings";
+import { COUNTRY_RE, DEFAULT_SETTINGS, TextToMusicSettings } from "./settings";
 import {
 	defaultTriggers,
 	effectiveTriggers,
@@ -22,10 +22,10 @@ import {
 /** Control keys for trigger lists: `trigger:<service>`. Not stored under these names. */
 const TRIGGER_PREFIX = "trigger:";
 
-export class TextToMediaSettingTab extends PluginSettingTab {
+export class TextToMusicSettingTab extends PluginSettingTab {
 	constructor(
 		app: App,
-		private plugin: TextToMediaPlugin,
+		private plugin: TextToMusicPlugin,
 	) {
 		super(app, plugin);
 	}
@@ -55,7 +55,7 @@ export class TextToMediaSettingTab extends PluginSettingTab {
 	getControlValue(key: string): unknown {
 		const target = this.targetOf(key);
 		if (target) return formatTriggerList(effectiveTriggers(target, this.plugin.settings.triggers));
-		return this.plugin.settings[key as keyof TextToMediaSettings];
+		return this.plugin.settings[key as keyof TextToMusicSettings];
 	}
 
 	async setControlValue(key: string, value: unknown): Promise<void> {

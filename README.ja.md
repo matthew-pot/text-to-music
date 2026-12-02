@@ -1,4 +1,4 @@
-# Text to Media
+# Text to Music
 
 [English](README.md) | **日本語**
 
@@ -14,11 +14,13 @@
 
 各サービスの公開検索で最上位の結果を選び、**その結果を保存（固定）して**プレーヤーを埋め込みます。一度固定した結果は勝手に再検索しないので、ノートは明日も今日と同じ表示です。
 
+> 旧名 **Text to Media**（0.1.1 まで）。移行するときは Text to Music を入れて有効にしてから Text to Media を削除してください。設定と保存した結果は初回起動時に引き継がれます。
+
 ## インストール
 
 Obsidian 1.13.0 以降が必要です。デスクトップとモバイルで動きます。
 
-[Releases](https://github.com/matthew-pot/text-to-media/releases) から `main.js`・`manifest.json`・`styles.css` をダウンロードし、Vault 内の `.obsidian/plugins/text-to-media/` に置いて、*設定 → コミュニティプラグイン* で **Text to Media** を有効にしてください。
+[Releases](https://github.com/matthew-pot/text-to-music/releases) から `main.js`・`manifest.json`・`styles.css` をダウンロードし、Vault 内の `.obsidian/plugins/text-to-music/` に置いて、*設定 → コミュニティプラグイン* で **Text to Music** を有効にしてください。
 
 ## 対応サービス
 

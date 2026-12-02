@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- **Renamed to Text to Music.** The plugin ID is now `text-to-music` (was `text-to-media`), and the repository moved to `matthew-pot/text-to-music`.
+- Upgrading from Text to Media: install Text to Music into `.obsidian/plugins/text-to-music/`, enable it, then disable and remove Text to Media. On its first start, Text to Music takes over the settings and saved results of Text to Media, so notes show the same players as before.
+- CSS classes now start with `ttmu-` (was `ttmd-`).
+
+Versions 0.1.0 and 0.1.1 below were released as Text to Media.
+
 ## 0.1.1
 
 Fixes found by testing inside Obsidian 1.15 (desktop).

@@ -21,7 +21,7 @@ type Piece =
 	| { kind: "player"; directive: MediaDirective };
 
 /** Class of the wrapper around re-rendered text; the processor must not re-enter it. */
-const TEXT_CLS = "ttmd-text";
+const TEXT_CLS = "ttmu-text";
 
 class PlayerBlockChild extends MarkdownRenderChild {
 	private cleanups: Array<() => void> = [];
@@ -115,7 +115,7 @@ function piecesFromDom(p: HTMLElement): Piece[] | null {
 
 /** Elements whose text is never scanned for in-sentence commands. */
 const INLINE_SKIP =
-	"code, pre, a, .math, mjx-container, .internal-embed, .markdown-embed, .frontmatter, .metadata-container, .ttmd-block";
+	"code, pre, a, .math, mjx-container, .internal-embed, .markdown-embed, .frontmatter, .metadata-container, .ttmu-block";
 
 function isSkipped(node: Node, root: HTMLElement): boolean {
 	for (let el = node.parentElement; el && el !== root; el = el.parentElement) {
@@ -207,7 +207,7 @@ export function makeReadingModeProcessor(app: App, host: RenderHost) {
 		const p = el.querySelector<HTMLElement>(":scope > p");
 		const pieces = p ? (source ? piecesFromSource(source) : piecesFromDom(p)) : null;
 		if (p && pieces) {
-			const container = createDiv({ cls: "ttmd-block" });
+			const container = createDiv({ cls: "ttmu-block" });
 			p.replaceWith(container);
 			ctx.addChild(new PlayerBlockChild(container, app, host, pieces, ctx.sourcePath));
 		}

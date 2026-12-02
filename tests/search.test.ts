@@ -10,7 +10,7 @@ void test("request URLs", () => {
 		searchRequestUrl("apple", "米津玄師 Lemon", o),
 		"https://itunes.apple.com/search?term=%E7%B1%B3%E6%B4%A5%E7%8E%84%E5%B8%AB%20Lemon&country=jp&entity=song&limit=10",
 	);
-	assert.match(searchRequestUrl("niconico", "x", o), /_sort=-viewCounter&_limit=10&_context=text-to-media$/);
+	assert.match(searchRequestUrl("niconico", "x", o), /_sort=-viewCounter&_limit=10&_context=text-to-music$/);
 	assert.equal(searchRequestUrl("rutube", "маша", o), "https://rutube.ru/api/search/video/?query=%D0%BC%D0%B0%D1%88%D0%B0");
 });
 

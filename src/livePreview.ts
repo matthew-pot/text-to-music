@@ -93,7 +93,7 @@ class MediaWidget extends WidgetType {
 	}
 
 	toDOM(view: EditorView): HTMLElement {
-		const dom = createDiv({ cls: "ttmd-block ttmd-live" });
+		const dom = createDiv({ cls: "ttmu-block ttmu-live" });
 		cleanupFor.set(dom, renderPlayer(dom, this.d, this.host));
 		// Clicking outside the player, link or buttons moves the cursor onto the line to edit it.
 		dom.addEventListener("mousedown", (ev) => {

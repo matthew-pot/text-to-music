@@ -1,6 +1,6 @@
 {
-  "name": "text-to-media",
-  "version": "0.1.1",
+  "name": "text-to-music",
+  "version": "0.2.0",
   "description": "Obsidian plugin: write a song or video title after @music, @niconico, @rutube… and play it from streaming and video sites.",
   "main": "main.js",
   "private": true,
@@ -8,8 +8,8 @@
     "dev": "node esbuild.config.mjs",
     "build": "tsc --noEmit --skipLibCheck && node esbuild.config.mjs production",
     "test": "node scripts/run-tests.mjs",
-    "sync-vault": "mkdir -p test-vault/.obsidian/plugins/text-to-media && cp main.js manifest.json styles.css test-vault/.obsidian/plugins/text-to-media/",
-    "package": "npm run build && mkdir -p dist && rm -f dist/text-to-media-$npm_package_version.zip && zip -j dist/text-to-media-$npm_package_version.zip main.js manifest.json styles.css",
+    "sync-vault": "mkdir -p test-vault/.obsidian/plugins/text-to-music && cp main.js manifest.json styles.css test-vault/.obsidian/plugins/text-to-music/",
+    "package": "npm run build && mkdir -p dist && rm -f dist/text-to-music-$npm_package_version.zip && zip -j dist/text-to-music-$npm_package_version.zip main.js manifest.json styles.css",
     "lint": "eslint ."
   },
   "license": "MIT",

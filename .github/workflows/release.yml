@@ -1,7 +1,7 @@
 # Builds the plugin from the tagged source and publishes the release.
 # Release assets get a signed build-provenance attestation, so anyone can
 # check that main.js was built here from this repository:
-#   gh attestation verify main.js --repo matthew-pot/text-to-media
+#   gh attestation verify main.js --repo matthew-pot/text-to-music
 name: Release
 
 on:
@@ -50,4 +50,4 @@ jobs:
           # Release notes: the section for this version in CHANGELOG.md
           awk -v v="## $GITHUB_REF_NAME" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
           gh release create "$GITHUB_REF_NAME" main.js manifest.json styles.css \
-            --title "Text to Media $GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+            --title "Text to Music $GITHUB_REF_NAME" --notes-file notes.md --verify-tag

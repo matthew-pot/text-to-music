@@ -1,6 +1,6 @@
 /**
  * Interprets the size words in the options after `|`. Ported unchanged from
- * Text to Map, plus the per-player sizing rules of Text to Media (spec §6.1).
+ * Text to Map, plus the per-player sizing rules of Text to Music (spec §6.1).
  * Pure functions, unit tested.
  */
 

@@ -4,7 +4,7 @@ import type { TriggerOverrides } from "./triggers";
 
 export type DeezerTheme = "auto" | "dark" | "light";
 
-export interface TextToMediaSettings {
+export interface TextToMusicSettings {
 	/** Default height of video players (px, min 200). */
 	videoHeight: number;
 	showLink: boolean;
@@ -19,7 +19,7 @@ export interface TextToMediaSettings {
 	triggers: TriggerOverrides;
 }
 
-export const DEFAULT_SETTINGS: TextToMediaSettings = {
+export const DEFAULT_SETTINGS: TextToMusicSettings = {
 	videoHeight: 360,
 	showLink: true,
 	inlineEnabled: true,
@@ -53,7 +53,7 @@ export type CacheValue = ResolvedEntry | ShortUrlEntry;
 
 /** Shape of data.json */
 export interface PluginData {
-	settings: TextToMediaSettings;
+	settings: TextToMusicSettings;
 	/** key: see cacheKey() / shortUrlKey() in search.ts */
 	resolveCache: Record<string, CacheValue>;
 }
