@@ -6,12 +6,14 @@ An [Obsidian](https://obsidian.md) plugin that takes a song or video title writt
 
 ```markdown
 @music Queen Bohemian Rhapsody
+@spotify Queen Bohemian Rhapsody
+@youtube https://music.youtube.com/watch?v=dQw4w9WgXcQ
+@amusic Queen Bohemian Rhapsody
+@nemusic Queen Bohemian Rhapsody
 @deezer Bohemian Rhapsody
 @niconico Bad Apple!! | large
 @rutube Маша и Медведь
 @bilibili BV1GJ411x7h7
-@spotify Queen Bohemian Rhapsody
-@youtube https://music.youtube.com/watch?v=dQw4w9WgXcQ
 ```
 
 The plugin searches the service's public search, takes the top hit, **saves (pins) that result**, and embeds the player. The note looks the same tomorrow as it does today: a pinned result is never searched again on its own.
@@ -29,14 +31,14 @@ Download `main.js`, `manifest.json` and `styles.css` from [Releases](https://git
 | Trigger | Service | Words | ID / URL |
 | --- | --- | --- | --- |
 | `@music` | Apple Music | Searched; top song is played | Song ID (7+ digits) or `music.apple.com` URL |
+| `@spotify` | Spotify | **Link to the search page of Spotify's web player only** (Spotify's search needs an API key) | Track ID (22 characters), `open.spotify.com` or `spotify.link` URL, or `spotify:track:…` URI (tracks, albums, playlists, artists, podcasts) |
+| `@youtube` (`@ytmusic`, `@ymusic`) | YouTube Music | **Link to YouTube Music's search page only** (YouTube's search needs an API key) | YouTube or YouTube Music URL (`youtube.com/watch`, `youtu.be`, `music.youtube.com/watch`, `/shorts/`), played with Obsidian's own YouTube embed |
+| `@amusic` | Amazon Music | **Link to Amazon Music's search page only** (no keyless search) | ASIN (`B…`, 10 characters) or `music.amazon.com` (and other Amazon Music sites) track or album URL |
+| `@nemusic` | NetEase Cloud Music | **Link to NetEase Cloud Music's search page only** | Song ID (6+ digits) or `music.163.com` song, album or playlist URL (outside mainland China many songs cannot be played) |
 | `@deezer` | Deezer | Searched; top track is played | Track ID (7+ digits) or `deezer.com` URL |
 | `@niconico` | niconico | Searched; the **most-viewed** matching video is played | `sm…` / `so…` / `nm…` or `nicovideo.jp`, `nico.ms` URL |
 | `@rutube` | Rutube | Searched; top video (no live streams, hidden or adult videos) | 32-character ID or `rutube.ru` URL |
 | `@bilibili` | Bilibili | **Link to the search page only** (Bilibili blocks keyless search) | `BV…` ID or `bilibili.com`, `b23.tv` URL |
-| `@spotify` | Spotify | **Link to the search page of Spotify's web player only** (Spotify's search needs an API key) | Track ID (22 characters), `open.spotify.com` or `spotify.link` URL, or `spotify:track:…` URI (tracks, albums, playlists, artists, podcasts) |
-| `@amusic` | Amazon Music | **Link to Amazon Music's search page only** (no keyless search) | ASIN (`B…`, 10 characters) or `music.amazon.com` (and other Amazon Music sites) track or album URL |
-| `@youtube` (`@ytmusic`, `@ymusic`) | YouTube Music | **Link to YouTube Music's search page only** (YouTube's search needs an API key) | YouTube or YouTube Music URL (`youtube.com/watch`, `youtu.be`, `music.youtube.com/watch`, `/shorts/`), played with Obsidian's own YouTube embed |
-| `@nemusic` | NetEase Cloud Music | **Link to NetEase Cloud Music's search page only** | Song ID (6+ digits) or `music.163.com` song, album or playlist URL (outside mainland China many songs cannot be played) |
 
 - A URL always plays on its own service, whatever the trigger: `@music https://www.deezer.com/track/4091937401` shows Deezer.
 - IDs are only recognised for the trigger's own service. `@music 1999` (fewer than 7 digits) is searched as words; add a word to search for a long number (`@music 1999 Prince`).

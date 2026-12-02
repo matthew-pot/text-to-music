@@ -6,12 +6,14 @@
 
 ```markdown
 @music Queen Bohemian Rhapsody
+@spotify Queen Bohemian Rhapsody
+@youtube https://music.youtube.com/watch?v=dQw4w9WgXcQ
+@amusic Queen Bohemian Rhapsody
+@nemusic Queen Bohemian Rhapsody
 @deezer Bohemian Rhapsody
 @niconico Bad Apple!! | 大きい
 @rutube Маша и Медведь
 @bilibili BV1GJ411x7h7
-@spotify Queen Bohemian Rhapsody
-@youtube https://music.youtube.com/watch?v=dQw4w9WgXcQ
 ```
 
 各サービスの公開検索で最上位の結果を選び、**その結果を保存（固定）して**プレーヤーを埋め込みます。一度固定した結果は勝手に再検索しないので、ノートは明日も今日と同じ表示です。
@@ -29,14 +31,14 @@ Obsidian 1.13.0 以降が必要です。デスクトップとモバイルで動�
 | トリガー | サービス | 言葉 | ID・URL |
 | --- | --- | --- | --- |
 | `@music` | Apple Music | 検索して最上位の曲を再生 | 曲ID（7桁以上）または `music.apple.com` のURL |
+| `@spotify` | Spotify | **Web版Spotifyの検索ページへのリンクのみ**（Spotifyの検索にはAPIキーが必要なため） | 曲ID（22文字）、`open.spotify.com`・`spotify.link` のURL、または `spotify:track:…` のURI（曲・アルバム・プレイリスト・アーティスト・ポッドキャスト） |
+| `@youtube`（`@ytmusic`・`@ymusic`） | YouTube Music | **YouTube Musicの検索ページへのリンクのみ**（YouTubeの検索にはAPIキーが必要なため） | YouTube・YouTube MusicのURL（`youtube.com/watch`・`youtu.be`・`music.youtube.com/watch`・`/shorts/`）。Obsidian標準のYouTube埋め込みで再生 |
+| `@amusic` | Amazon Music | **Amazon Musicの検索ページへのリンクのみ**（キーなしの検索がないため） | ASIN（`B…` の10文字）、または `music.amazon.com`（ほかのAmazon Musicのサイトも可）の曲・アルバムのURL |
+| `@nemusic` | NetEase Cloud Music（网易云音乐） | **NetEase Cloud Musicの検索ページへのリンクのみ** | 曲ID（6桁以上）、または `music.163.com` の曲・アルバム・プレイリストのURL（中国本土以外では再生できない曲が多い） |
 | `@deezer` | Deezer | 検索して最上位の曲を再生 | トラックID（7桁以上）または `deezer.com` のURL |
 | `@niconico` | ニコニコ動画 | 検索して**再生数が最も多い**動画を再生 | `sm…`・`so…`・`nm…` または `nicovideo.jp`・`nico.ms` のURL |
 | `@rutube` | Rutube | 検索して最上位の動画を再生（ライブ・非公開・成人向けを除く） | 32文字のID または `rutube.ru` のURL |
 | `@bilibili` | ビリビリ動画 | **検索ページへのリンクのみ**（キーなし検索が拒否されるため） | `BV…` ID または `bilibili.com`・`b23.tv` のURL |
-| `@spotify` | Spotify | **Web版Spotifyの検索ページへのリンクのみ**（Spotifyの検索にはAPIキーが必要なため） | 曲ID（22文字）、`open.spotify.com`・`spotify.link` のURL、または `spotify:track:…` のURI（曲・アルバム・プレイリスト・アーティスト・ポッドキャスト） |
-| `@amusic` | Amazon Music | **Amazon Musicの検索ページへのリンクのみ**（キーなしの検索がないため） | ASIN（`B…` の10文字）、または `music.amazon.com`（ほかのAmazon Musicのサイトも可）の曲・アルバムのURL |
-| `@youtube`（`@ytmusic`・`@ymusic`） | YouTube Music | **YouTube Musicの検索ページへのリンクのみ**（YouTubeの検索にはAPIキーが必要なため） | YouTube・YouTube MusicのURL（`youtube.com/watch`・`youtu.be`・`music.youtube.com/watch`・`/shorts/`）。Obsidian標準のYouTube埋め込みで再生 |
-| `@nemusic` | NetEase Cloud Music（网易云音乐） | **NetEase Cloud Musicの検索ページへのリンクのみ** | 曲ID（6桁以上）、または `music.163.com` の曲・アルバム・プレイリストのURL（中国本土以外では再生できない曲が多い） |
 
 - URLはトリガーに関係なくURLのサービスで再生します（`@music https://www.deezer.com/track/4091937401` は Deezer）。
 - IDはトリガー自身のサービスのものだけを認識します。`@music 1999`（7桁未満）は言葉として検索します。長い数字を検索するときは言葉を足してください（`@music 1999 Prince`）。
