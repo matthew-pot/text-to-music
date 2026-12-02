@@ -1,0 +1,362 @@
+/**
+ * Builds the DOM for one player directive (spec §8) and for in-sentence
+ * links. Shared by reading mode, Live Preview and code blocks.
+ */
+
+import { setIcon } from "obsidian";
+import { Classified, classify, classifyUrl, asUrl } from "./classify";
+import { I18nKey, Lang, t } from "./i18n";
+import type { InlineDirective, MediaDirective } from "./parser";
+import type { Resolver } from "./resolver";
+import { isSearchable } from "./search";
+import { getService, Media, MediaKind, playerUrl, searchPageUrl, ServiceId } from "./services";
+import { MUSIC_HEIGHT, parseSize, playerSize, SizeSpec } from "./size";
+import type { TextToMediaSettings } from "./settings";
+import { extractStartTime } from "./startTime";
+
+export interface RenderHost {
+	settings: TextToMediaSettings;
+	resolver: Resolver;
+	uiLang(): Lang;
+	linkLang(): Lang;
+	/** Remembers the player the user last interacted with (for commands). */
+	notePlayerUsed(service: ServiceId, query: string): void;
+}
+
+/** iframe permissions, following Apple's official embed code (spec §8.4). */
+const IFRAME_ALLOW = "autoplay *; encrypted-media *; fullscreen *; clipboard-write";
+const IFRAME_SANDBOX = [
+	"allow-scripts",
+	"allow-same-origin",
+	"allow-popups",
+	"allow-popups-to-escape-sandbox",
+	"allow-forms",
+	"allow-storage-access-by-user-activation",
+	"allow-top-navigation-by-user-activation",
+].join(" ");
+
+/** Calls `onVisible` once when the element comes within 200 px of the viewport. */
+function whenVisible(el: HTMLElement, onVisible: () => void): () => void {
+	if (typeof IntersectionObserver === "undefined") {
+		onVisible();
+		return () => {};
+	}
+	const io = new IntersectionObserver(
+		(entries) => {
+			if (entries.some((e) => e.isIntersecting)) {
+				io.disconnect();
+				onVisible();
+			}
+		},
+		{ rootMargin: "200px" },
+	);
+	io.observe(el);
+	return () => io.disconnect();
+}
+
+function isVideo(service: ServiceId, kind: MediaKind): boolean {
+	return getService(service).video || kind === "video";
+}
+
+/** Fixed height of a music player of this kind. */
+function musicHeight(service: ServiceId, kind: MediaKind): number {
+	if (service === "apple") return kind === "song" ? MUSIC_HEIGHT.appleSong : MUSIC_HEIGHT.appleList;
+	return kind === "track" || kind === "episode" ? MUSIC_HEIGHT.deezerTrack : MUSIC_HEIGHT.deezerList;
+}
+
+/** Kind of player expected before anything is resolved. */
+function expectedKind(service: ServiceId): MediaKind {
+	if (service === "apple") return "song";
+	if (service === "deezer") return "track";
+	return "video";
+}
+
+function sizeFor(spec: SizeSpec, service: ServiceId, kind: MediaKind, s: TextToMediaSettings) {
+	return playerSize(spec, { video: isVideo(service, kind), musicHeight: musicHeight(service, kind) }, s.videoHeight);
+}
+
+function deezerTheme(s: TextToMediaSettings): "dark" | "light" {
+	if (s.deezerTheme !== "auto") return s.deezerTheme;
+	return activeDocument.body.hasClass("theme-dark") ? "dark" : "light";
+}
+
+/** What a directive will show, as far as can be known without the network. */
+function plan(d: { service: ServiceId; query: string }, host: RenderHost): {
+	c: Classified;
+	service: ServiceId;
+	kind: MediaKind;
+	media: Media | null;
+} {
+	const r = host.resolver;
+	const cc = host.settings.appleCountry;
+	const c = classify(d.service, d.query, cc);
+	switch (c.type) {
+		case "media":
+			return { c, service: c.media.service, kind: c.media.kind, media: c.media };
+		case "appleId": {
+			const e = r.entry("apple", c.id);
+			return { c, service: "apple", kind: "song", media: e?.pick ?? null };
+		}
+		case "shortUrl": {
+			const target = r.shortUrlTarget(c.url);
+			const u = target ? asUrl(target) : null;
+			const resolved = u ? classifyUrl(u, cc) : null;
+			if (resolved?.type === "media") {
+				return { c, service: resolved.media.service, kind: resolved.media.kind, media: resolved.media };
+			}
+			return { c, service: c.service, kind: expectedKind(c.service), media: null };
+		}
+		case "unsupportedUrl":
+			return { c, service: d.service, kind: expectedKind(d.service), media: null };
+		case "words": {
+			const e = r.entry(c.service, c.query);
+			const kind = e?.pick.kind ?? expectedKind(c.service);
+			return { c, service: c.service, kind, media: e?.pick ?? null };
+		}
+	}
+}
+
+/** Height Live Preview should reserve for a player line (−1 when unknown/one text line). */
+export function estimatedPlayerHeight(d: MediaDirective, host: RenderHost): number {
+	if (d.query === "") return -1;
+	const p = plan(d, host);
+	if (p.c.type === "unsupportedUrl") return -1;
+	if (p.c.type === "words" && !isSearchable(p.c.service)) return -1;
+	const { rest } = extractStartTime(d.optionsText);
+	return sizeFor(parseSize(rest), p.service, p.kind, host.settings).heightPx + 30;
+}
+
+function serviceName(lang: Lang, id: ServiceId): string {
+	return t(lang, `service.${id}` as I18nKey);
+}
+
+function linkText(lang: Lang, service: ServiceId, title: string, artist?: string): string {
+	const text = artist ? t(lang, "link.titleArtist", { title, artist }) : title;
+	return t(lang, "link.withService", { text, service: serviceName(lang, service) });
+}
+
+/**
+ * Renders into `parent`. Returns a cleanup function that must be called
+ * when the element is discarded (stops observers and pending updates).
+ */
+export function renderPlayer(parent: HTMLElement, d: MediaDirective, host: RenderHost): () => void {
+	const s = host.settings;
+	const ui = host.uiLang();
+	const lang = host.linkLang();
+	const root = parent.createDiv({ cls: "ttmd-container" });
+	root.dataset.ttmdService = d.service;
+	root.dataset.ttmdQuery = d.query;
+	let alive = true;
+	const cleanups: Array<() => void> = [() => (alive = false)];
+
+	const remember = () => host.notePlayerUsed(d.service, d.query);
+	root.addEventListener("pointerdown", remember);
+	root.addEventListener("focusin", remember);
+
+	if (d.query === "") {
+		root.createDiv({ cls: "ttmd-error", text: t(ui, "error.noQuery") });
+		return () => {};
+	}
+
+	const { startSec: optionStart, rest } = extractStartTime(d.optionsText);
+	const spec = parseSize(rest);
+	const p = plan(d, host);
+	const urlStart = p.c.type === "media" ? p.c.startSec : null;
+	const startSec = optionStart ?? urlStart;
+
+	// ---- building blocks ----
+	let box: HTMLElement | null = null;
+	const linkRow = root.createDiv({ cls: "ttmd-link-row" });
+	const notes = root.createDiv({ cls: "ttmd-notes" });
+
+	const ensureBox = (service: ServiceId, kind: MediaKind): HTMLElement => {
+		if (!box) {
+			box = createDiv({ cls: "ttmd-player" });
+			root.insertBefore(box, linkRow);
+		}
+		const size = sizeFor(spec, service, kind, s);
+		box.setCssProps({ "--ttmd-height": `${size.heightPx}px`, "--ttmd-width": size.width });
+		return box;
+	};
+
+	const setLink = (text: string, href: string) => {
+		linkRow.empty();
+		linkRow.createEl("a", {
+			cls: "external-link ttmd-link",
+			text,
+			href,
+			attr: { target: "_blank", rel: "noopener noreferrer" },
+		});
+	};
+
+	const writeNotes = (service: ServiceId) => {
+		notes.empty();
+		if (spec.unrecognized) notes.createDiv({ cls: "ttmd-note", text: t(ui, "error.optionsUnreadable") });
+		if (optionStart !== null && !getService(service).video) {
+			notes.createDiv({ cls: "ttmd-note", text: t(ui, "error.startUnsupported") });
+		}
+	};
+
+	const showMedia = (m: Media, start: number | null = startSec) => {
+		if (!alive) return;
+		const b = ensureBox(m.service, m.kind);
+		b.empty();
+		const title = m.title ?? m.id;
+		b.createEl("iframe", {
+			cls: "ttmd-iframe",
+			attr: {
+				src: playerUrl(m, { theme: deezerTheme(s), startSec: getService(m.service).video ? start : null }),
+				loading: "lazy",
+				allowfullscreen: "true",
+				allow: IFRAME_ALLOW,
+				sandbox: IFRAME_SANDBOX,
+				title: t(lang, "link.withService", { text: title, service: serviceName(lang, m.service) }),
+			},
+		});
+		if (s.showLink) setLink(linkText(lang, m.service, title, m.artist), m.url);
+		else linkRow.empty();
+		writeNotes(m.service);
+	};
+
+	const showMessage = (service: ServiceId, kind: MediaKind, message: string, retry?: () => void) => {
+		if (!alive) return;
+		const b = ensureBox(service, kind);
+		b.empty();
+		const msg = b.createDiv({ cls: "ttmd-message" });
+		msg.createDiv({ text: message });
+		if (retry) {
+			const btn = msg.createEl("button", { text: t(ui, "button.retry") });
+			btn.addEventListener("click", (ev) => {
+				ev.preventDefault();
+				ev.stopPropagation();
+				retry();
+			});
+		}
+	};
+
+	const showPending = (service: ServiceId, kind: MediaKind, searching: boolean) => {
+		const b = ensureBox(service, kind);
+		b.empty();
+		const ph = b.createDiv({ cls: "ttmd-placeholder" });
+		setIcon(ph.createSpan({ cls: "ttmd-placeholder-icon" }), getService(service).icon);
+		if (searching) {
+			ph.createSpan({ cls: "ttmd-spinner" });
+			ph.createSpan({ text: t(ui, "state.searching", { service: serviceName(ui, service) }) });
+		} else {
+			ph.createSpan({ text: t(lang, "link.withService", { text: d.query, service: serviceName(lang, service) }) });
+		}
+	};
+
+	/** Runs `job` when the player box scrolls near the viewport. */
+	const lazily = (job: () => void) => {
+		if (box) cleanups.push(whenVisible(box, job));
+		else job();
+	};
+
+	const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+	// ---- by input type ----
+	const c = p.c;
+	if (p.media) {
+		showMedia(p.media);
+	} else if (c.type === "unsupportedUrl") {
+		setLink(c.url, c.url);
+		notes.createDiv({ cls: "ttmd-note", text: t(ui, "error.urlUnsupported") });
+		if (spec.unrecognized) notes.createDiv({ cls: "ttmd-note", text: t(ui, "error.optionsUnreadable") });
+	} else if (c.type === "appleId") {
+		showPending("apple", "song", false);
+		setLink(linkText(lang, "apple", c.id), `https://music.apple.com/${s.appleCountry}/song/${c.id}`);
+		writeNotes("apple");
+		lazily(() => {
+			showPending("apple", "song", true);
+			void host.resolver.resolveAppleId(c.id).then((e) => showMedia(e.pick));
+		});
+	} else if (c.type === "shortUrl") {
+		const run = (force: boolean) => {
+			showPending(c.service, p.kind, true);
+			host.resolver.resolveShortUrl(c.service, c.url, force).then(
+				(target) => {
+					const u = target ? asUrl(target) : null;
+					const r = u ? classifyUrl(u, s.appleCountry) : null;
+					if (r?.type === "media") {
+						// A start time in the resolved URL counts too; the options win.
+						showMedia(r.media, optionStart ?? r.startSec);
+					} else showMessage(c.service, p.kind, t(ui, "error.shortUrlFailed"));
+				},
+				(e) => showMessage(c.service, p.kind, t(ui, "error.shortUrlFailed") + `: ${errorText(e)}`, () => run(true)),
+			);
+		};
+		showPending(c.service, p.kind, false);
+		setLink(c.url, c.url);
+		writeNotes(c.service);
+		lazily(() => run(false));
+	} else if (c.type === "words") {
+		const service = c.service;
+		const searchUrl = searchPageUrl(service, c.query, s.appleCountry);
+		if (!isSearchable(service)) {
+			// Bilibili: words only become a link to the search page.
+			setLink(t(lang, "link.searchOn", { query: c.query, service: serviceName(lang, service) }), searchUrl);
+			writeNotes(service);
+		} else {
+			setLink(t(lang, "link.withService", { text: c.query, service: serviceName(lang, service) }), searchUrl);
+			writeNotes(service);
+			showPending(service, p.kind, false);
+			const run = (force: boolean) => {
+				showPending(service, p.kind, true);
+				host.resolver.resolveWords(service, c.query, force).then(
+					(entry) => {
+						if (entry) {
+							showMedia(entry.pick);
+							return;
+						}
+						let msg = t(ui, "error.noResults", { query: c.query, service: serviceName(ui, service) });
+						if (service === "niconico") msg += ` ${t(ui, "error.niconicoDelay")}`;
+						showMessage(service, p.kind, msg);
+					},
+					(e) =>
+						showMessage(
+							service,
+							p.kind,
+							t(ui, "error.network", { service: serviceName(ui, service), error: errorText(e) }),
+							() => run(true),
+						),
+				);
+			};
+			lazily(() => run(false));
+		}
+	}
+
+	return () => cleanups.forEach((f) => f());
+}
+
+/**
+ * In-sentence command: the written words become the link, so the sentence
+ * reads naturally. Never searches (spec §3.2): the link goes to the pinned
+ * result if there is one, otherwise to the search page.
+ */
+export function renderInlineLink(d: InlineDirective, host: RenderHost): HTMLElement {
+	const s = host.settings;
+	const lang = host.linkLang();
+	const p = plan(d, host);
+	let href: string;
+	let label: string;
+	if (p.media) {
+		href = p.media.url;
+		label = linkText(lang, p.media.service, p.media.title ?? p.media.id, p.media.artist);
+	} else {
+		const c = p.c;
+		if (c.type === "words") href = searchPageUrl(c.service, c.query, s.appleCountry);
+		else if (c.type === "appleId") href = `https://music.apple.com/${s.appleCountry}/song/${c.id}`;
+		else if (c.type === "media") href = c.media.url;
+		else href = c.url;
+		label = t(lang, "link.withService", { text: d.query, service: serviceName(lang, p.service) });
+	}
+	const a = createEl("a", {
+		cls: "external-link ttmd-inline-link",
+		href,
+		attr: { target: "_blank", rel: "noopener noreferrer", title: label, "aria-label": label },
+	});
+	setIcon(a.createSpan({ cls: "ttmd-inline-icon" }), getService(p.service).icon);
+	a.createSpan({ text: d.query });
+	return a;
+}

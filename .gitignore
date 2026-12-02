@@ -1,0 +1,8 @@
+node_modules/
+/main.js
+/data.json
+dist/
+.test-build/
+.DS_Store
+test-vault/.obsidian/*
+!test-vault/.obsidian/community-plugins.json

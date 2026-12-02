@@ -1,0 +1,201 @@
+/**
+ * The five supported services: triggers, ID patterns, search pages and
+ * embed URL builders. Pure functions only (no Obsidian imports).
+ */
+
+export type ServiceId = "apple" | "deezer" | "niconico" | "rutube" | "bilibili";
+
+export const SERVICE_IDS: readonly ServiceId[] = ["apple", "deezer", "niconico", "rutube", "bilibili"];
+
+/** What one embedded item is. Decides the default player height. */
+export type MediaKind = "song" | "track" | "album" | "playlist" | "video" | "episode" | "show" | "artist";
+
+export interface ServiceInfo {
+	id: ServiceId;
+	/** Built-in trigger names (first one is used by the insert command). */
+	triggers: string[];
+	/** Lucide icon for in-sentence links. */
+	icon: "music" | "play";
+	/** Video services accept a start time. */
+	video: boolean;
+	/** Natural-language words are searched (false: link to the search page only). */
+	searchable: boolean;
+	/** Full-match ID pattern (only for the trigger's own service). */
+	idPattern: RegExp;
+}
+
+export const SERVICES: Record<ServiceId, ServiceInfo> = {
+	apple: {
+		id: "apple",
+		triggers: ["music"],
+		icon: "music",
+		video: false,
+		searchable: true,
+		idPattern: /^\d{7,}$/,
+	},
+	deezer: {
+		id: "deezer",
+		triggers: ["deezer"],
+		icon: "music",
+		video: false,
+		searchable: true,
+		idPattern: /^\d{7,}$/,
+	},
+	niconico: {
+		id: "niconico",
+		triggers: ["niconico"],
+		icon: "play",
+		video: true,
+		searchable: true,
+		idPattern: /^(sm|so|nm)\d+$/i,
+	},
+	rutube: {
+		id: "rutube",
+		triggers: ["rutube"],
+		icon: "play",
+		video: true,
+		searchable: true,
+		idPattern: /^[0-9a-fA-F]{32}$/,
+	},
+	bilibili: {
+		id: "bilibili",
+		triggers: ["bilibili"],
+		icon: "play",
+		video: true,
+		searchable: false,
+		idPattern: /^BV[0-9A-Za-z]{10}$/,
+	},
+};
+
+export function getService(id: ServiceId): ServiceInfo {
+	return SERVICES[id];
+}
+
+/**
+ * One playable item. `embedUrl` is the player URL without the start time;
+ * Deezer URLs carry the theme placeholder `{theme}` (filled in at render
+ * time, so the player follows Obsidian's light/dark switch).
+ */
+export interface Media {
+	service: ServiceId;
+	kind: MediaKind;
+	id: string;
+	/** Canonical page on the service (for the link row and in-sentence links). */
+	url: string;
+	embedUrl: string;
+	title?: string;
+	artist?: string;
+}
+
+/** A search result as stored in the cache (spec §7.1). */
+export interface Candidate extends Media {
+	/** Seconds, when known. */
+	duration?: number;
+}
+
+export const THEME_PLACEHOLDER = "{theme}";
+
+export function searchPageUrl(service: ServiceId, query: string, appleCountry: string): string {
+	const q = encodeURIComponent(query);
+	switch (service) {
+		case "apple":
+			return `https://music.apple.com/${appleCountry}/search?term=${q}`;
+		case "deezer":
+			return `https://www.deezer.com/search/${q}`;
+		case "niconico":
+			return `https://www.nicovideo.jp/search/${q}`;
+		case "rutube":
+			return `https://rutube.ru/search/?query=${q}`;
+		case "bilibili":
+			return `https://search.bilibili.com/all?keyword=${q}`;
+	}
+}
+
+// ---- builders shared by URL/ID classification and the search resolvers ----
+
+export function appleSongMedia(cc: string, collectionId: string | number, trackId: string | number, title?: string, artist?: string): Media {
+	return {
+		service: "apple",
+		kind: "song",
+		id: String(trackId),
+		url: `https://music.apple.com/${cc}/album/${collectionId}?i=${trackId}`,
+		embedUrl: `https://embed.music.apple.com/${cc}/album/${collectionId}?i=${trackId}`,
+		title,
+		artist,
+	};
+}
+
+/** Apple Music song ID without its album: the `/song/` embed (verified 200). */
+export function appleSongOnlyMedia(cc: string, trackId: string): Media {
+	return {
+		service: "apple",
+		kind: "song",
+		id: trackId,
+		url: `https://music.apple.com/${cc}/song/${trackId}`,
+		embedUrl: `https://embed.music.apple.com/${cc}/song/${trackId}`,
+	};
+}
+
+export function deezerMedia(kind: MediaKind, id: string, title?: string, artist?: string): Media {
+	return {
+		service: "deezer",
+		kind,
+		id,
+		url: `https://www.deezer.com/${kind}/${id}`,
+		embedUrl: `https://widget.deezer.com/widget/${THEME_PLACEHOLDER}/${kind}/${id}`,
+		title,
+		artist,
+	};
+}
+
+export function niconicoMedia(id: string, title?: string): Media {
+	const vid = id.toLowerCase();
+	return {
+		service: "niconico",
+		kind: "video",
+		id: vid,
+		url: `https://www.nicovideo.jp/watch/${vid}`,
+		embedUrl: `https://embed.nicovideo.jp/watch/${vid}`,
+		title,
+	};
+}
+
+export function rutubeMedia(id: string, title?: string, artist?: string): Media {
+	const vid = id.toLowerCase();
+	return {
+		service: "rutube",
+		kind: "video",
+		id: vid,
+		url: `https://rutube.ru/video/${vid}/`,
+		embedUrl: `https://rutube.ru/play/embed/${vid}`,
+		title,
+		artist,
+	};
+}
+
+export function bilibiliMedia(bvid: string, page = 1): Media {
+	const p = Number.isFinite(page) && page >= 1 ? Math.floor(page) : 1;
+	return {
+		service: "bilibili",
+		kind: "video",
+		id: bvid,
+		url: `https://www.bilibili.com/video/${bvid}/${p > 1 ? `?p=${p}` : ""}`,
+		embedUrl: `https://player.bilibili.com/player.html?bvid=${bvid}&page=${p}&autoplay=0`,
+	};
+}
+
+/**
+ * Final player URL: theme for Deezer, start time for the video services
+ * (niconico `from`, Rutube and Bilibili `t`). Apple Music and Deezer have no
+ * start offset, so `startSec` is ignored for them.
+ */
+export function playerUrl(m: Media, opts: { theme: "dark" | "light"; startSec: number | null }): string {
+	let url = m.embedUrl.split(THEME_PLACEHOLDER).join(opts.theme);
+	if (opts.startSec !== null && opts.startSec > 0 && getService(m.service).video) {
+		const param = m.service === "niconico" ? "from" : "t";
+		const u = new URL(url);
+		u.searchParams.set(param, String(Math.floor(opts.startSec)));
+		url = u.toString();
+	}
+	return url;
+}

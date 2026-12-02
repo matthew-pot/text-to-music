@@ -1,0 +1,59 @@
+import type { Lang } from "./i18n";
+import type { Candidate } from "./services";
+import type { TriggerOverrides } from "./triggers";
+
+export type DeezerTheme = "auto" | "dark" | "light";
+
+export interface TextToMediaSettings {
+	/** Default height of video players (px, min 200). */
+	videoHeight: number;
+	showLink: boolean;
+	/** `@cmd(words)` inside sentences (link only). */
+	inlineEnabled: boolean;
+	linkLang: "auto" | Lang;
+	/** ISO 3166-1 alpha-2, lower case: the Apple Music storefront. */
+	appleCountry: string;
+	deezerTheme: DeezerTheme;
+	rutubeAllowAdult: boolean;
+	/** Trigger names the user changed, per service. Others use the built-in names. */
+	triggers: TriggerOverrides;
+}
+
+export const DEFAULT_SETTINGS: TextToMediaSettings = {
+	videoHeight: 360,
+	showLink: true,
+	inlineEnabled: true,
+	linkLang: "auto",
+	appleCountry: "jp",
+	deezerTheme: "auto",
+	rutubeAllowAdult: false,
+	triggers: {},
+};
+
+export const COUNTRY_RE = /^[a-z]{2}$/;
+
+/** A pinned search result (spec §7.1). */
+export interface ResolvedEntry {
+	pick: Candidate;
+	/** Up to 10, from the original search (or the latest "Search again"). */
+	candidates: Candidate[];
+	/** ISO date */
+	resolvedAt: string;
+	/** True if chosen by the user. */
+	manual: boolean;
+}
+
+/** A resolved short link: where it points. */
+export interface ShortUrlEntry {
+	target: string;
+	resolvedAt: string;
+}
+
+export type CacheValue = ResolvedEntry | ShortUrlEntry;
+
+/** Shape of data.json */
+export interface PluginData {
+	settings: TextToMediaSettings;
+	/** key: see cacheKey() / shortUrlKey() in search.ts */
+	resolveCache: Record<string, CacheValue>;
+}

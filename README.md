@@ -1,0 +1,127 @@
+# Text to Media
+
+**English** | [日本語](README.ja.md)
+
+An [Obsidian](https://obsidian.md) plugin that takes a song or video title written in plain words and shows the service's official player inside your note. No API key, no account and no server of its own.
+
+```markdown
+@music 米津玄師 Lemon
+@deezer Lemon Kenshi Yonezu
+@niconico 初音ミク マトリョシカ | large
+@rutube Маша и Медведь
+@bilibili BV1GJ411x7h7
+```
+
+The plugin searches the service's public search, takes the top hit, **saves (pins) that result**, and embeds the player. The note looks the same tomorrow as it does today: a pinned result is never searched again on its own.
+
+## Installation
+
+Requires Obsidian 1.13.0 or later. Works on desktop and mobile.
+
+Download `main.js`, `manifest.json` and `styles.css` from [Releases](https://github.com/matthew-pot/text-to-media/releases), put them in `.obsidian/plugins/text-to-media/` inside your vault, and enable **Text to Media** under *Settings → Community plugins*.
+
+## Services
+
+| Trigger | Service | Words | ID / URL |
+| --- | --- | --- | --- |
+| `@music` | Apple Music | Searched; top song is played | Song ID (7+ digits) or `music.apple.com` URL |
+| `@deezer` | Deezer | Searched; top track is played | Track ID (7+ digits) or `deezer.com` URL |
+| `@niconico` | niconico | Searched; the **most-viewed** matching video is played | `sm…` / `so…` / `nm…` or `nicovideo.jp`, `nico.ms` URL |
+| `@rutube` | Rutube | Searched; top video (no live streams, hidden or adult videos) | 32-character ID or `rutube.ru` URL |
+| `@bilibili` | Bilibili | **Link to the search page only** (Bilibili blocks keyless search) | `BV…` ID or `bilibili.com`, `b23.tv` URL |
+
+- A URL always plays on its own service, whatever the trigger: `@music https://www.deezer.com/track/1355376732` shows Deezer.
+- IDs are only recognised for the trigger's own service. `@music 1999` (fewer than 7 digits) is searched as words; add a word to search for a long number (`@music 1999 Prince`).
+- Short links (`nico.ms/…`, `b23.tv/…`, `link.deezer.com/…`) are followed once and the result is saved.
+- Apple Music uses the store of the country set in the settings (default `jp`). Without a signed-in session, Apple Music may play 30-second previews.
+- niconico's search index is rebuilt once a day, so videos posted in the last 24 hours cannot be found yet.
+
+## Usage
+
+Write `@<trigger>`, a half-width space and the title **at the start of a line**.
+
+```markdown
+@music 米津玄師 Lemon
+@niconico https://nico.ms/sm23225630?from=30
+\@music This line stays plain text
+```
+
+- `@` is only recognised at the very start of a top-level paragraph line (not in list items, headings or quotes — use the in-sentence form there). Write `\@music` to keep a line as plain text.
+- Works in Reading view and Live Preview. In Live Preview, put the cursor on the line to edit it.
+- The same thing can be written as a code block: line 1 is the title, line 2 (optional) the options.
+
+````markdown
+```music
+米津玄師 Lemon
+width half
+```
+````
+
+### Inside a sentence
+
+Put the words in brackets after the trigger to use it in the middle of a sentence. It becomes a small link (no player), to the saved result if there is one, otherwise to the service's search page. In-sentence links never search on their own.
+
+```markdown
+Listen to @music(米津玄師 Lemon) while reading.
+今日は@niconico（マトリョシカ）を見た。
+```
+
+- Half-width `( )` and full-width `（ ）` brackets both work, and spaces between the trigger and the bracket are allowed: `@music (Lemon)`.
+- Because of that, a line that starts with `@music (` is always the in-sentence form: `@music (They Long to Be) Close to You` links only “They Long to Be”. Reword such a title (`@music Carpenters Close to You`).
+- Ignored right after letters, digits, `.` `/` `@` and similar (e-mail addresses, URLs), inside code, math and links, and when written as `\@music(…)`.
+- Turn it off with *Commands inside sentences* in the settings.
+
+### Options
+
+Add `|` after the title and write the options in plain words. Words from any supported language are accepted, whatever language Obsidian is set to.
+
+| Option | Examples |
+| --- | --- |
+| Size | `small`, `large`, `extra large`, `小さい`, `大きい`, `特大` |
+| Height / width | `height 400`, `400`, `width 60%`, `width 600px`, `width half`, `幅半分` |
+| Start time (video only) | `from 1:30`, `start 90`, `at 1m30s`, `1分30秒から`, `从1分30秒`, `с 1:30` |
+
+- Video players (niconico, Rutube, Bilibili) use the *Video player height* setting (360px) by default; small 200px, large 500px, extra large 800px.
+- Music players have fixed heights per kind (Apple Music song 175px, album/playlist 450px; Deezer track 150px, album/playlist 380px). The width options apply; an explicit `height N` overrides the height.
+- A start time written in the options overrides one in the URL (`?t=`, `?from=`). Apple Music and Deezer have no start time; a short note says so.
+- To use `|` inside a title, write `\|`.
+
+### Choosing a different result
+
+The top hit is not always the one you want (covers, the most-viewed video…). Put the cursor on the line (or click the player in Reading view) and run **Choose a different result**. Up to 10 results from the original search are listed; pick one and it is saved for that line. **Search again for this line** refreshes the list first.
+
+## Commands
+
+| Command | |
+| --- | --- |
+| Insert media | Pick a service and insert `@<trigger> ` |
+| Choose a different result | Pick another of the saved search results |
+| Search again for this line | Search again, then pick |
+| Clear media cache | Forget every saved result (players search again) |
+
+## Settings
+
+- **Display:** video player height, link under players, commands inside sentences, link text language.
+- **Services:** Apple Music country, Deezer player theme (auto follows Obsidian's theme), Rutube adult videos.
+- **Triggers:** change the trigger names per service (comma-separated, case-insensitive). Duplicates across services are rejected; a reset button restores the defaults.
+- **Saved results:** how many results are saved, with a button to clear them.
+
+## Privacy
+
+Each time a player is resolved, the search words are sent to the selected service (Apple/iTunes, Deezer, niconico, Rutube). Bilibili words are only put into a link. No API keys and no other servers are used. Saved results live in the plugin's `data.json` in your vault. The players themselves are loaded from each service's site, which applies its own privacy policy.
+
+## Development
+
+```sh
+npm install
+npm run dev     # watch build
+npm test        # unit tests (node:test)
+npm run lint    # Obsidian's ESLint rules
+npm run build   # type-check + production build
+```
+
+`npm run sync-vault` copies the build into `test-vault/`, which contains a note with the acceptance examples.
+
+## License
+
+[MIT](LICENSE)
