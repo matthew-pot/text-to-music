@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.2
+
+- Fixes the scorecard warning "A `require()` style import is forbidden": Electron (used to open links in the default browser) is now loaded with `import()`, only on desktop and only when a link is clicked. No change in behaviour.
+- The lint setup now checks this rule too, so it cannot come back unnoticed.
+
 ## 0.6.1
 
 - The examples in the settings (*How triggers work*, *Commands inside sentences*) and in the "put the cursor on a media line" notice now show the trigger names you set, instead of always `@music`.

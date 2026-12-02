@@ -7,18 +7,15 @@
 
 import { Platform } from "obsidian";
 
-interface ElectronShell {
-	shell?: { openExternal(url: string): Promise<void> };
-}
-
-export function openInDefaultBrowser(url: string): void {
+export async function openInDefaultBrowser(url: string): Promise<void> {
 	if (!/^https?:\/\//i.test(url)) return;
 	if (Platform.isDesktopApp) {
 		try {
-			// Electron only exists on desktop, so it is loaded when needed.
-			const electron = require("electron") as ElectronShell;
-			if (electron.shell) {
-				void electron.shell.openExternal(url);
+			// Electron only exists on desktop: imported here, when needed, so
+			// that the plugin still loads on mobile.
+			const { shell } = await import("electron");
+			if (shell) {
+				await shell.openExternal(url);
 				return;
 			}
 		} catch {
@@ -44,5 +41,5 @@ export function handleOwnLinkClick(ev: MouseEvent): void {
 	if (!a || !href || !/^https?:\/\//i.test(href)) return;
 	ev.preventDefault();
 	ev.stopPropagation();
-	openInDefaultBrowser(href);
+	void openInDefaultBrowser(href);
 }

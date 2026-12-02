@@ -15,6 +15,9 @@ const ctx = await esbuild.context({
 	],
 	format: "cjs",
 	target: "es2020",
+	// Obsidian loads plugins as CommonJS, where a native import() cannot
+	// find modules such as "electron": turn import() into require().
+	supported: { "dynamic-import": false },
 	logLevel: "info",
 	sourcemap: prod ? false : "inline",
 	treeShaking: true,
