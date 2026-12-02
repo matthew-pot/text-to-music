@@ -2,7 +2,7 @@
 
 [English](README.md) | **日本語**
 
-ノートに曲名や動画のタイトルを普通の言葉で書くと、そのサービスの公式プレーヤーをノートの中に表示する [Obsidian](https://obsidian.md) プラグインです。APIキー・アカウント・独自サーバーは不要です。
+ノートの中で音楽を再生する [Obsidian](https://obsidian.md) プラグインです。`@music` と曲名を書くと Apple Music のプレーヤーが出ます。ほかのトリガーで Spotify（`@spotify`）、YouTube Music（`@youtube`）、Amazon Music（`@amusic`）、NetEase Cloud Music（`@nemusic`）、Deezer（`@deezer`）、ニコニコ動画（`@niconico`）、Rutube（`@rutube`）、ビリビリ動画（`@bilibili`）を使えます。APIキー・アカウント・独自サーバーは不要です。
 
 ```markdown
 @music Bohemian Rhapsody
@@ -16,7 +16,7 @@
 @bilibili BV1GJ411x7h7
 ```
 
-各サービスの公開検索で最上位の結果を選び、**その結果を保存（固定）して**プレーヤーを埋め込みます。一度固定した結果は勝手に再検索しないので、ノートは明日も今日と同じ表示です。
+Apple Music・Deezer・ニコニコ動画・Rutube では、サービスを検索して最上位の結果を選び、**その結果を保存（固定）して**公式プレーヤーを表示します。一度固定した結果は勝手に再検索しないので、ノートは明日も今日と同じ表示です。Spotify・YouTube Music・Amazon Music・NetEase Cloud Music・ビリビリ動画は APIキーなしでは検索できないため、曲名はそのサービスの検索ページへのリンクになり、そのページのプレビュー付きのカードで表示します。曲のリンクを書けば、どのサービスでも公式プレーヤーで再生できます。
 
 > 旧名 **Text to Media**（0.1.1 まで）。移行するときは Text to Music を入れて有効にしてから Text to Media を削除してください。設定と保存した結果は初回起動時に引き継がれます。
 

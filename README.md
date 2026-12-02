@@ -2,7 +2,7 @@
 
 **English** | [日本語](README.ja.md)
 
-An [Obsidian](https://obsidian.md) plugin that takes a song or video title written in plain words and shows the service's official player inside your note. No API key, no account and no server of its own.
+An [Obsidian](https://obsidian.md) plugin that plays music in your notes: write `@music` and a song title, and Apple Music's player appears. Other triggers use Spotify (`@spotify`), YouTube Music (`@youtube`), Amazon Music (`@amusic`), NetEase Cloud Music (`@nemusic`), Deezer (`@deezer`), niconico (`@niconico`), Rutube (`@rutube`) and Bilibili (`@bilibili`). No API key, no account and no server of its own.
 
 ```markdown
 @music Bohemian Rhapsody
@@ -16,7 +16,7 @@ An [Obsidian](https://obsidian.md) plugin that takes a song or video title writt
 @bilibili BV1GJ411x7h7
 ```
 
-The plugin searches the service's public search, takes the top hit, **saves (pins) that result**, and embeds the player. The note looks the same tomorrow as it does today: a pinned result is never searched again on its own.
+For Apple Music, Deezer, niconico and Rutube, the plugin searches the service, takes the top hit, **saves (pins) that result** and shows the official player. The note looks the same tomorrow as it does today: a pinned result is never searched again on its own. Spotify, YouTube Music, Amazon Music, NetEase Cloud Music and Bilibili cannot be searched without an API key, so the title becomes a link to their search page, shown as a card with a preview of that page. A link to a song plays in the official player on every service.
 
 > Formerly **Text to Media** (until 0.1.1). Upgrading: install Text to Music, enable it, then remove Text to Media; settings and saved results are taken over on the first start.
 
