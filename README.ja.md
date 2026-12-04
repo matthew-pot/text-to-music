@@ -4,6 +4,8 @@
 
 ノートの中で音楽を再生する [Obsidian](https://obsidian.md) プラグインです。`@music` と曲名を書くと Apple Music のプレーヤーが出ます。ほかのトリガーで Spotify（`@spotify`）、YouTube Music（`@youtube`）、Amazon Music（`@amusic`）、NetEase Cloud Music（`@nemusic`）、Deezer（`@deezer`）、ニコニコ動画（`@niconico`）、Rutube（`@rutube`）、ビリビリ動画（`@bilibili`）を使えます。APIキー・アカウント・独自サーバーは不要です。
 
+![Obsidian のノートに @music Bohemian Rhapsody と @music Adele Hello を書くと Apple Music のプレーヤーが出る様子](docs/demo.gif)
+
 ```markdown
 @music Bohemian Rhapsody
 @spotify Get Lucky

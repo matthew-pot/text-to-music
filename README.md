@@ -4,6 +4,8 @@
 
 An [Obsidian](https://obsidian.md) plugin that plays music in your notes: write `@music` and a song title, and Apple Music's player appears. Other triggers use Spotify (`@spotify`), YouTube Music (`@youtube`), Amazon Music (`@amusic`), NetEase Cloud Music (`@nemusic`), Deezer (`@deezer`), niconico (`@niconico`), Rutube (`@rutube`) and Bilibili (`@bilibili`). No API key, no account and no server of its own.
 
+![Typing @music Bohemian Rhapsody and @music Adele Hello in an Obsidian note shows Apple Music players](docs/demo.gif)
+
 ```markdown
 @music Bohemian Rhapsody
 @spotify Get Lucky
